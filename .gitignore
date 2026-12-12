@@ -1,0 +1,9 @@
+node_modules
+.next
+out
+.DS_Store
+*.tsbuildinfo
+next-env.d.ts
+.env*.local
+stitch_flexwealth_portfolio_management/
+stitch_flexwealth_portfolio_management.zip

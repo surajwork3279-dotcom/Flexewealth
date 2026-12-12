@@ -1,0 +1,81 @@
+import type { Metadata } from "next";
+import Link from "next/link";
+
+export const metadata: Metadata = {
+  title: "Terms & Conditions — Flexwealth | Real Estate Portfolio Management",
+  description:
+    "Terms governing the use of Flexwealth advisory materials, consultation scheduling, and real estate portfolio management engagements.",
+};
+
+const TERMS_SECTIONS = [
+  {
+    title: "1. Advisory Scope & No Public Offer",
+    body: "Materials published on this website—including journal notes, mandate frameworks, and asset class overviews—are provided for informational purposes only and do not constitute a public solicitation, legal opinion, or tax advice. Formal advisory, transaction structuring, or property management engagements commence strictly under a signed bilateral mandate agreement.",
+  },
+  {
+    title: "2. Conflict-Free Representation",
+    body: "Flexwealth maintains strict separation between asset-owner monetization mandates and corporate tenant representation mandates. Any potential conflict of interest is disclosed transparently in writing prior to executing a transaction or lease advisory engagement.",
+  },
+  {
+    title: "3. Independent Legal & Tax Verification",
+    body: "While Flexwealth coordinates technical, title, and compliance due diligence with qualified domain specialists across Gurgaon and Delhi NCR, clients are advised to rely on formal written opinions from appointed legal counsel and chartered accountants prior to executing conveyance deeds or capital commitments.",
+  },
+  {
+    title: "4. Intellectual Property",
+    body: "All branding, written frameworks, visual systems, and editorial content on this site belong to Flexwealth (A Flexettle Initiative) and may not be reproduced or redistributed commercially without prior written consent.",
+  },
+  {
+    title: "5. Governing Law & Jurisdiction",
+    body: "These terms and any disputes arising out of the use of this website are governed by the laws of India, subject to the exclusive jurisdiction of the competent courts in Gurugram (Gurgaon), Haryana.",
+  },
+];
+
+export default function TermsAndConditionsPage() {
+  return (
+    <main className="flex-1 bg-light-surface">
+      <section className="bg-light-surface py-14 md:py-16 border-b border-light-outline-variant">
+        <div className="max-w-4xl mx-auto px-5 md:px-page-margin flex flex-col gap-3">
+          <Link
+            href="/"
+            className="inline-flex items-center gap-1.5 font-label text-label-md text-light-on-surface-variant hover:text-light-primary transition-colors duration-state-change w-fit mb-2"
+          >
+            <span
+              className="material-symbols-outlined text-[16px]"
+              aria-hidden="true"
+            >
+              arrow_back
+            </span>
+            <span>Back to Home</span>
+          </Link>
+          <p className="font-label text-label-md tracking-wider uppercase text-light-primary">
+            LEGAL &amp; ENGAGEMENT TERMS
+          </p>
+          <h1 className="font-headline text-display-lg-mobile md:text-headline-lg text-light-on-surface">
+            Terms &amp; Conditions
+          </h1>
+          <p className="font-mono text-label-sm text-light-on-surface-variant tabular-nums">
+            Last Updated: December 2026 • Flexwealth (A Flexettle Initiative)
+          </p>
+        </div>
+      </section>
+
+      <section className="bg-light-surface-container-low py-14 md:py-16">
+        <div className="max-w-4xl mx-auto px-5 md:px-page-margin flex flex-col gap-6">
+          {TERMS_SECTIONS.map((section) => (
+            <article
+              key={section.title}
+              className="rounded-md bg-light-surface border border-light-outline-variant p-6 md:p-8 flex flex-col gap-3"
+            >
+              <h2 className="font-headline text-headline-sm text-light-on-surface">
+                {section.title}
+              </h2>
+              <p className="font-body text-body-md text-light-on-surface-variant text-pretty">
+                {section.body}
+              </p>
+            </article>
+          ))}
+        </div>
+      </section>
+    </main>
+  );
+}
