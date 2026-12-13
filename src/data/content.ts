@@ -76,7 +76,7 @@ export const WHATSAPP_URL =
 export const ECOSYSTEM_URLS = {
   flexettle: "https://flexettle.vercel.app/",
   flexespace: "https://flexespace.vercel.app/",
-  flexwealth: "https://flexewealth.vercel.app/",
+  flexwealth: "https://flexewealth.com/",
 } as const;
 
 export const CLIENT_MANDATES: MandateCard[] = [

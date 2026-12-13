@@ -1,0 +1,33 @@
+# Flexewealth
+
+> Boutique Real Estate Portfolio Management for Family Offices, High-Net-Worth Individuals (HNIs), Private & Strategic Investors, and Corporates in Gurugram & Delhi NCR, led by Founder & Principal Portfolio Manager Suraj Sharma.
+
+Flexewealth (A Flexettle Initiative · Gangaur Realtech and Relocations Pvt Ltd) brings institutional discipline, zero inventory bias, and principal-level accountability to private and corporate real estate portfolios across Commercial Office & Institutional assets, Residential Plots & Land, and Farms & Resorts.
+
+## Core Service Pillars
+
+- **Real Estate Investments:** Transaction Structuring & Execution, Strategic Entry Advisory, and Planned Exit Strategy grounded in micro-market benchmarks, cap-rate analysis, and legal title hygiene.
+- **Property Monetization:** Full-cycle yield optimization through our signature Invest to Lease, Leased to Divest, and Divest to Reinvest frameworks.
+- **Property Management & Asset Stewardship:** Proactive Property Upkeep (preventive maintenance, inspections, vendor supervision, compliance) and strictly separated, conflict-free Corporate Tenant Representation.
+
+## Key URLs
+
+- [Home](https://flexewealth.com/): Overview of client mandates, three service pillars, managed asset classes, principal note, live 1-on-1 video consultation booking, and FAQs.
+- [Flexewealth Journal & Blogs](https://flexewealth.com/blogs): Institutional insights on Gurugram commercial real estate, rental yields, title due diligence, and asset care.
+- [Careers](https://flexewealth.com/careers): Advisory, underwriting, tenant representation, and property operations opportunities in Gurugram.
+- [Privacy Policy](https://flexewealth.com/privacy-policy): Confidentiality protocols and client data governance.
+- [Terms & Conditions](https://flexewealth.com/terms-and-conditions): Advisory engagement and conflict-free representation terms.
+- [Sitemap](https://flexewealth.com/sitemap.xml): Full XML sitemap of public pages and published journal articles.
+
+## Contact & Offices
+
+- **Principal:** Suraj Sharma, Founder & Principal Portfolio Manager
+- **Phone / WhatsApp:** +91 98995 57876 (https://wa.me/919899557876)
+- **Corporate Office:** 1st Floor, Plot No 44, Sector 44, near HUDA City Centre, Gurugram, Haryana, India 122003
+- **Registered Office:** 505, 5th Floor, Eros City Square, Sector 49, Rosewood City, Gurugram, Haryana, India 122018
+
+## Flex Family Ecosystem
+
+- [Flexettle](https://flexettle.vercel.app/): Corporate Real Estate Advisory for multinational enterprises and expatriate leaders across Gurugram & Delhi NCR.
+- [Flexespaces](https://flexespace.vercel.app/): Managed Coworking & Coliving Spaces operations arm.
+- [Flexewealth](https://flexewealth.com/): Private & Corporate Real Estate Portfolio Management.

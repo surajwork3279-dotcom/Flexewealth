@@ -28,7 +28,15 @@ const sourceCodePro = Source_Code_Pro({
   display: "swap",
 });
 
+const SITE_URL = (
+  process.env.NEXT_PUBLIC_SITE_URL?.trim() || "https://flexewealth.com"
+).replace(/\/+$/, "");
+
 export const metadata: Metadata = {
+  metadataBase: new URL(SITE_URL),
+  alternates: {
+    canonical: "./",
+  },
   title:
     "Flexewealth — Real Estate Portfolio Management | Gurugram & Delhi NCR",
   description:

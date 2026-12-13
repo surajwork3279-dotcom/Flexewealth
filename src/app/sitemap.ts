@@ -1,7 +1,9 @@
 import type { MetadataRoute } from "next";
 import { getPublishedBlogs } from "@/lib/blogs/storage";
 
-const SITE_URL = "https://flexewealth.vercel.app";
+const SITE_URL = (
+  process.env.NEXT_PUBLIC_SITE_URL?.trim() || "https://flexewealth.com"
+).replace(/\/+$/, "");
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const staticRoutes: MetadataRoute.Sitemap = [
