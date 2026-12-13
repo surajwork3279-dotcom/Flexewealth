@@ -38,6 +38,8 @@ export interface EcosystemItem {
   badge: string;
   title: string;
   description: string;
+  href: string;
+  linkLabel: string;
   featured?: boolean;
 }
 
@@ -70,6 +72,12 @@ export interface JournalPost {
 
 export const WHATSAPP_URL =
   "https://api.whatsapp.com/send?phone=919899557876&text=Hi+there%2C+I+want+to+know+about+your+services%21";
+
+export const ECOSYSTEM_URLS = {
+  flexettle: "https://flexettle.vercel.app/",
+  flexespace: "https://flexespace.vercel.app/",
+  flexwealth: "https://flexewealth.vercel.app/",
+} as const;
 
 export const CLIENT_MANDATES: MandateCard[] = [
   {
@@ -234,6 +242,8 @@ export const ECOSYSTEM_PILLARS: EcosystemItem[] = [
     title: "Flexettle",
     description:
       "Our corporate real estate advisory practice—serving multinational enterprises, corporate occupiers, and expatriate leaders across Gurgaon and Delhi NCR with commercial leasing and workplace strategy.",
+    href: ECOSYSTEM_URLS.flexettle,
+    linkLabel: "Visit Flexettle",
   },
   {
     icon: "workspaces",
@@ -241,6 +251,8 @@ export const ECOSYSTEM_PILLARS: EcosystemItem[] = [
     title: "Flexspaces",
     description:
       "Our active space-operations arm—managing and running co-working offices and co-living residences day to day, giving us hands-on mastery over occupancy, tenant experience, and asset upkeep.",
+    href: ECOSYSTEM_URLS.flexespace,
+    linkLabel: "Visit Flexspaces",
   },
   {
     icon: "account_balance",
@@ -248,6 +260,8 @@ export const ECOSYSTEM_PILLARS: EcosystemItem[] = [
     title: "Flexwealth",
     description:
       "Our dedicated portfolio stewardship practice—combining Flexettle’s corporate intelligence and Flexspaces’ operational discipline to compound private and corporate real estate wealth.",
+    href: ECOSYSTEM_URLS.flexwealth,
+    linkLabel: "Visit Flexwealth",
     featured: true,
   },
 ];

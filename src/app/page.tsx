@@ -591,6 +591,24 @@ export default async function HomePage() {
                       {pillar.description}
                     </p>
                   </div>
+                  <footer className="pt-4 border-t border-light-outline-variant">
+                    <a
+                      href={pillar.href}
+                      target={pillar.featured ? undefined : "_blank"}
+                      rel={pillar.featured ? undefined : "noopener noreferrer"}
+                      className="inline-flex items-center gap-1.5 font-label text-label-lg text-light-primary hover:text-light-primary-hover transition-colors duration-state-change"
+                    >
+                      <span data-design-text-token="label-lg">
+                        {pillar.linkLabel}
+                      </span>
+                      <span
+                        className="material-symbols-outlined text-[16px]"
+                        aria-hidden="true"
+                      >
+                        open_in_new
+                      </span>
+                    </a>
+                  </footer>
                 </article>
               ))}
             </div>

@@ -1,4 +1,4 @@
-import { WHATSAPP_URL } from "@/data/content";
+import { ECOSYSTEM_URLS, WHATSAPP_URL } from "@/data/content";
 
 export function EcosystemBar() {
   return (
@@ -14,7 +14,7 @@ export function EcosystemBar() {
           </span>
 
           <a
-            href="https://flexettle.com"
+            href={ECOSYSTEM_URLS.flexettle}
             target="_blank"
             rel="noopener noreferrer"
             className="inline-flex items-center gap-1 font-body text-body-sm text-light-on-surface-variant hover:text-light-primary transition-colors duration-state-change"
@@ -37,7 +37,7 @@ export function EcosystemBar() {
           </span>
 
           <a
-            href="https://flexespaces.com"
+            href={ECOSYSTEM_URLS.flexespace}
             target="_blank"
             rel="noopener noreferrer"
             className="inline-flex items-center gap-1 font-body text-body-sm text-light-on-surface-variant hover:text-light-primary transition-colors duration-state-change"

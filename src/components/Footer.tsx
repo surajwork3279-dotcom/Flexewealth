@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { WHATSAPP_URL } from "@/data/content";
+import { ECOSYSTEM_URLS, WHATSAPP_URL } from "@/data/content";
 
 export function Footer() {
   return (
@@ -148,22 +148,38 @@ export function Footer() {
             </h3>
             <ul className="flex flex-col gap-3">
               <li>
-                <Link
-                  href="/#principal"
-                  className="font-body text-body-sm text-light-on-surface-variant hover:text-light-primary transition-colors duration-state-change"
+                <a
+                  href={ECOSYSTEM_URLS.flexettle}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1 font-body text-body-sm text-light-on-surface-variant hover:text-light-primary transition-colors duration-state-change"
                   data-design-text-token="body-sm"
                 >
-                  Corporate Real Estate Advisory — Flexettle.com
-                </Link>
+                  <span>Corporate Real Estate Advisory — Flexettle.com</span>
+                  <span
+                    className="material-symbols-outlined text-[14px]"
+                    aria-hidden="true"
+                  >
+                    open_in_new
+                  </span>
+                </a>
               </li>
               <li>
-                <Link
-                  href="/#principal"
-                  className="font-body text-body-sm text-light-on-surface-variant hover:text-light-primary transition-colors duration-state-change"
+                <a
+                  href={ECOSYSTEM_URLS.flexespace}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1 font-body text-body-sm text-light-on-surface-variant hover:text-light-primary transition-colors duration-state-change"
                   data-design-text-token="body-sm"
                 >
-                  Managed Coworking &amp; Coliving — Flexspaces
-                </Link>
+                  <span>Managed Coworking &amp; Coliving — Flexspaces</span>
+                  <span
+                    className="material-symbols-outlined text-[14px]"
+                    aria-hidden="true"
+                  >
+                    open_in_new
+                  </span>
+                </a>
               </li>
             </ul>
             <div className="flex flex-wrap items-center gap-4 pt-3">
