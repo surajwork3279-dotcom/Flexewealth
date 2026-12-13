@@ -2,6 +2,7 @@
 
 import { usePathname } from "next/navigation";
 import { EcosystemBar } from "./EcosystemBar";
+import { FloatingWhatsAppButton } from "./FloatingWhatsAppButton";
 import { Header } from "./Header";
 import { Footer } from "./Footer";
 
@@ -19,6 +20,7 @@ export function SiteChrome({ children }: { children: React.ReactNode }) {
       <Header />
       <div className="flex-1 flex flex-col">{children}</div>
       <Footer />
+      <FloatingWhatsAppButton />
     </div>
   );
 }
