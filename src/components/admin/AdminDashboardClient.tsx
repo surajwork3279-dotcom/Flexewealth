@@ -420,6 +420,10 @@ export function AdminDashboardClient({
                           <img
                             src={post.coverImage}
                             alt={post.title}
+                            width={320}
+                            height={200}
+                            loading="lazy"
+                            decoding="async"
                             className="w-full h-full object-cover"
                           />
                         ) : (

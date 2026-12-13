@@ -72,7 +72,7 @@ export function ClientMandatesSection() {
                     aria-expanded={isOpen}
                     aria-controls={mandate.id}
                     onClick={() => toggleCard(mandate.id)}
-                    className="mandate-read-more w-full flex items-center justify-between gap-1.5 py-1 font-label text-label-lg text-light-primary hover:text-light-primary-hover transition-colors duration-state-change"
+                    className="mandate-read-more w-full min-h-[44px] flex items-center justify-between gap-1.5 py-2 font-label text-label-lg text-light-primary hover:text-light-primary-hover transition-colors duration-state-change"
                   >
                     <span
                       className="mandate-btn-label pointer-events-none"

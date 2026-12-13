@@ -106,6 +106,10 @@ export function BlogsCatalogClient({ posts }: { posts: BlogPost[] }) {
                       <img
                         src={post.coverImage}
                         alt={post.title}
+                        width={1200}
+                        height={750}
+                        loading="lazy"
+                        decoding="async"
                         className="w-full aspect-[16/10] object-cover"
                       />
                     ) : (

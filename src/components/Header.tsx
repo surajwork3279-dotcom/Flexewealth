@@ -95,7 +95,7 @@ export function Header() {
             data-component-id="button-primary"
             data-component-type="button"
             data-component-variant="primary"
-            className="inline-flex shrink-0 items-center justify-center gap-2 rounded bg-light-primary hover:bg-light-primary-hover text-light-on-primary px-3 sm:px-5 py-2.5 min-h-10 font-label text-[13px] leading-5 sm:text-label-lg whitespace-nowrap transition-colors duration-state-change ease-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary"
+            className="inline-flex shrink-0 items-center justify-center gap-2 rounded bg-light-primary hover:bg-light-primary-hover text-light-on-primary px-3 sm:px-5 py-2.5 min-h-11 font-label text-[13px] leading-5 sm:text-label-lg whitespace-nowrap transition-colors duration-state-change ease-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary"
           >
             <span data-design-text-token="label-lg">Book a Video Call</span>
           </Link>
@@ -111,7 +111,7 @@ export function Header() {
             aria-label="Toggle navigation menu"
             aria-expanded={mobileMenuOpen}
             onClick={() => setMobileMenuOpen((prev) => !prev)}
-            className="lg:hidden inline-flex items-center justify-center w-10 h-10 rounded bg-light-surface text-light-on-surface border border-light-outline-variant transition-colors duration-state-change ease-state-change hover:border-light-primary hover:bg-light-surface-container-low"
+            className="lg:hidden inline-flex items-center justify-center w-11 h-11 rounded bg-light-surface text-light-on-surface border border-light-outline-variant transition-colors duration-state-change ease-state-change hover:border-light-primary hover:bg-light-surface-container-low"
           >
             <span
               className="material-symbols-outlined text-[20px]"

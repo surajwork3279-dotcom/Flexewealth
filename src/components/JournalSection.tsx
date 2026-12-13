@@ -98,6 +98,10 @@ export function JournalSection({ posts }: JournalSectionProps) {
                         <img
                           src={post.coverImage}
                           alt={post.title}
+                          width={1200}
+                          height={750}
+                          loading="lazy"
+                          decoding="async"
                           className="w-full aspect-[16/10] object-cover"
                         />
                       ) : (
@@ -175,7 +179,7 @@ export function JournalSection({ posts }: JournalSectionProps) {
                       aria-expanded={isOpen}
                       aria-controls={`blog-detail-${post.id}`}
                       onClick={() => togglePost(post.id)}
-                      className="mandate-read-more w-full flex items-center justify-between gap-1.5 py-1 font-label text-label-lg text-light-primary hover:text-light-primary-hover transition-colors duration-state-change"
+                      className="mandate-read-more w-full min-h-[44px] flex items-center justify-between gap-1.5 py-2 font-label text-label-lg text-light-primary hover:text-light-primary-hover transition-colors duration-state-change"
                     >
                       <span
                         className="mandate-btn-label pointer-events-none"

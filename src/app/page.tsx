@@ -18,8 +18,12 @@ export default async function HomePage() {
       {/* Section 1: Hero Section */}
       <section className="relative w-full md:min-h-[calc(100svh-7.25rem)] flex items-center justify-center overflow-hidden bg-light-surface pt-10 pb-24 md:py-24 border-b border-light-outline-variant">
         <img
-          src="/images/hero-bg.png"
+          src="/images/hero-bg.webp"
           alt=""
+          width={1376}
+          height={768}
+          fetchPriority="high"
+          decoding="async"
           aria-hidden="true"
           className="absolute inset-0 w-full h-full object-cover object-center opacity-25 pointer-events-none"
         />
@@ -206,6 +210,10 @@ export default async function HomePage() {
                   <img
                     src={asset.image}
                     alt={asset.alt}
+                    width={1200}
+                    height={800}
+                    loading="lazy"
+                    decoding="async"
                     className="w-full aspect-[4/3] object-cover"
                   />
                 </div>
@@ -320,6 +328,10 @@ export default async function HomePage() {
                   <img
                     src="/images/principal-suraj-sharma.jpg"
                     alt="Suraj Sharma, Founder and Principal Portfolio Manager at Flexewealth"
+                    width={900}
+                    height={1200}
+                    loading="lazy"
+                    decoding="async"
                     className="w-full aspect-[3/4] object-cover object-top rounded-t-md"
                   />
                 </div>

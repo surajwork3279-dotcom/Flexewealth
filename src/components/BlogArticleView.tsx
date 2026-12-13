@@ -136,6 +136,9 @@ export function BlogArticleView({
               <img
                 src={post.coverImage}
                 alt={post.title || "Blog cover"}
+                width={1280}
+                height={720}
+                decoding="async"
                 className="w-full aspect-[16/9] object-cover"
               />
             </div>

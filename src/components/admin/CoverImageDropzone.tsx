@@ -96,6 +96,9 @@ export function CoverImageDropzone({
             <img
               src={value}
               alt="Blog cover preview"
+              width={1280}
+              height={720}
+              decoding="async"
               className="w-full aspect-[16/9] object-cover"
             />
             {uploading && (
