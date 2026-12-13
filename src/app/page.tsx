@@ -8,8 +8,10 @@ import {
   SERVICE_PILLARS,
   WHY_FLEXWEALTH,
 } from "@/data/content";
+import { getPublishedBlogs } from "@/lib/blogs/storage";
 
-export default function HomePage() {
+export default async function HomePage() {
+  const publishedBlogs = await getPublishedBlogs();
   return (
     <main id="top" className="flex-1">
       {/* Section 1: Hero Section */}
@@ -715,7 +717,7 @@ export default function HomePage() {
       </section>
 
       {/* Section 9: Blog / Insights */}
-      <JournalSection />
+      <JournalSection posts={publishedBlogs} />
     </main>
   );
 }

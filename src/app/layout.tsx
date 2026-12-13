@@ -5,8 +5,7 @@ import {
   Source_Code_Pro,
 } from "next/font/google";
 import "./globals.css";
-import { Header } from "@/components/Header";
-import { Footer } from "@/components/Footer";
+import { SiteChrome } from "@/components/SiteChrome";
 
 const redHatText = Red_Hat_Text({
   subsets: ["latin"],
@@ -53,11 +52,7 @@ export default function RootLayout({
         />
       </head>
       <body className="bg-light-background text-light-on-background font-body antialiased selection:bg-light-primary-container selection:text-light-on-primary-container">
-        <div className="min-h-screen flex flex-col">
-          <Header />
-          <div className="flex-1 flex flex-col">{children}</div>
-          <Footer />
-        </div>
+        <SiteChrome>{children}</SiteChrome>
       </body>
     </html>
   );
