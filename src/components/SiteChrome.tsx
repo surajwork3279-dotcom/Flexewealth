@@ -1,6 +1,7 @@
 "use client";
 
 import { usePathname } from "next/navigation";
+import { EcosystemBar } from "./EcosystemBar";
 import { Header } from "./Header";
 import { Footer } from "./Footer";
 
@@ -14,6 +15,7 @@ export function SiteChrome({ children }: { children: React.ReactNode }) {
 
   return (
     <div className="min-h-screen flex flex-col">
+      <EcosystemBar />
       <Header />
       <div className="flex-1 flex flex-col">{children}</div>
       <Footer />

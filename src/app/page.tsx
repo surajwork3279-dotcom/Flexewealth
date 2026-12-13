@@ -15,7 +15,7 @@ export default async function HomePage() {
   return (
     <main id="top" className="flex-1">
       {/* Section 1: Hero Section */}
-      <section className="relative w-full min-h-[calc(100svh-5rem)] flex items-center justify-center overflow-hidden bg-light-surface py-16 md:py-24 border-b border-light-outline-variant">
+      <section className="relative w-full min-h-[calc(100svh-7.25rem)] flex items-center justify-center overflow-hidden bg-light-surface py-16 md:py-24 border-b border-light-outline-variant">
         <img
           src="/images/hero-bg.png"
           alt=""
