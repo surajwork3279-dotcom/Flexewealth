@@ -13,14 +13,14 @@ export default function HomePage() {
   return (
     <main id="top" className="flex-1">
       {/* Section 1: Hero Section */}
-      <section className="relative overflow-hidden bg-light-surface py-16 md:py-24 border-b border-light-outline-variant">
+      <section className="relative w-full min-h-[calc(100svh-5rem)] flex items-center justify-center overflow-hidden bg-light-surface py-16 md:py-24 border-b border-light-outline-variant">
         <img
           src="/images/hero-bg.png"
           alt=""
           aria-hidden="true"
           className="absolute inset-0 w-full h-full object-cover object-center opacity-25 pointer-events-none"
         />
-        <div className="relative z-10 max-w-5xl mx-auto px-5 md:px-page-margin text-center flex flex-col items-center gap-6">
+        <div className="relative z-10 w-full max-w-5xl mx-auto px-5 md:px-page-margin text-center flex flex-col items-center gap-6">
           <div className="flex items-center justify-center gap-2.5">
             <span
               data-component-id="badge-dot"
