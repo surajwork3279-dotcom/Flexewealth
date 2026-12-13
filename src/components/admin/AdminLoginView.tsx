@@ -41,12 +41,22 @@ export function AdminLoginView() {
     <div className="min-h-screen bg-light-surface-container-low flex flex-col">
       <header className="bg-light-surface border-b border-light-outline-variant">
         <div className="max-w-7xl mx-auto px-5 md:px-page-margin h-20 flex items-center justify-between">
-          <Link href="/" className="flex flex-col">
-            <span className="font-headline text-title-lg tracking-tight text-light-on-surface font-semibold">
-              FLEXWEALTH
+          <Link href="/" className="flex items-center gap-3">
+            <span className="w-9 h-9 rounded bg-light-primary text-light-on-primary flex items-center justify-center shrink-0">
+              <span
+                className="material-symbols-outlined text-[20px]"
+                aria-hidden="true"
+              >
+                account_balance
+              </span>
             </span>
-            <span className="font-body text-body-sm text-light-on-surface-variant">
-              Admin Console
+            <span className="flex flex-col">
+              <span className="font-headline text-title-lg font-semibold tracking-tight leading-none text-light-on-surface">
+                FLEXEWEALTH
+              </span>
+              <span className="font-label text-label-sm text-light-on-surface-variant tracking-wider uppercase leading-tight mt-0.5">
+                ADMIN CONSOLE
+              </span>
             </span>
           </Link>
           <Link
@@ -82,7 +92,7 @@ export function AdminLoginView() {
               Sign in to Admin Console
             </h1>
             <p className="font-body text-body-md text-light-on-surface-variant">
-              Authenticate to manage Flexwealth Journal posts, drafts, and live
+              Authenticate to manage Flexewealth Journal posts, drafts, and live
               publishing.
             </p>
           </div>

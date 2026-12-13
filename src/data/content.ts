@@ -237,31 +237,31 @@ export const WHY_FLEXWEALTH: WhyFlexwealthItem[] = [
 
 export const ECOSYSTEM_PILLARS: EcosystemItem[] = [
   {
-    icon: "apartment",
+    icon: "domain",
     badge: "Corporate Advisory",
     title: "Flexettle",
     description:
-      "Our corporate real estate advisory practice—serving multinational enterprises, corporate occupiers, and expatriate leaders across Gurgaon and Delhi NCR with commercial leasing and workplace strategy.",
+      "Our corporate real estate advisory practice—serving multinational enterprises, corporate occupiers, and expatriate leaders across Gurugram and Delhi NCR with commercial leasing and workplace strategy.",
     href: ECOSYSTEM_URLS.flexettle,
     linkLabel: "Visit Flexettle",
   },
   {
-    icon: "workspaces",
+    icon: "corporate_fare",
     badge: "Managed Spaces",
-    title: "Flexspaces",
+    title: "Flexespaces",
     description:
       "Our active space-operations arm—managing and running co-working offices and co-living residences day to day, giving us hands-on mastery over occupancy, tenant experience, and asset upkeep.",
     href: ECOSYSTEM_URLS.flexespace,
-    linkLabel: "Visit Flexspaces",
+    linkLabel: "Visit Flexespaces",
   },
   {
     icon: "account_balance",
     badge: "Portfolio Management",
-    title: "Flexwealth",
+    title: "Flexewealth",
     description:
-      "Our dedicated portfolio stewardship practice—combining Flexettle’s corporate intelligence and Flexspaces’ operational discipline to compound private and corporate real estate wealth.",
+      "Our dedicated portfolio stewardship practice—combining Flexettle’s corporate intelligence and Flexespaces’ operational discipline to compound private and corporate real estate wealth.",
     href: ECOSYSTEM_URLS.flexwealth,
-    linkLabel: "Visit Flexwealth",
+    linkLabel: "Visit Flexewealth",
     featured: true,
   },
 ];
@@ -269,11 +269,11 @@ export const ECOSYSTEM_PILLARS: EcosystemItem[] = [
 export const FAQ_ITEMS: FaqItem[] = [
   {
     question:
-      "Q1: How is Flexwealth different from a traditional real estate broker or property dealer?",
+      "Q1: How is Flexewealth different from a traditional real estate broker or property dealer?",
     defaultOpen: true,
     answerParts: [
       {
-        text: "Traditional brokers focus on closing isolated transactions and moving on. Flexwealth operates as a full-lifecycle portfolio manager—aligning entry price, lease structure, physical asset upkeep, and eventual divestment into one cohesive financial strategy tailored to your yield and liquidity goals.",
+        text: "Traditional brokers focus on closing isolated transactions and moving on. Flexewealth operates as a full-lifecycle portfolio manager—aligning entry price, lease structure, physical asset upkeep, and eventual divestment into one cohesive financial strategy tailored to your yield and liquidity goals.",
       },
     ],
   },
@@ -322,12 +322,12 @@ export const FAQ_ITEMS: FaqItem[] = [
     ],
   },
   {
-    question: "Q5: Which geographies does Flexwealth cover?",
+    question: "Q5: Which geographies does Flexewealth cover?",
     answerParts: [
       {
         text: "Our core on-ground execution and deep micro-market intelligence are centered in ",
       },
-      { text: "Gurgaon (Gurugram) and Delhi NCR", strong: true },
+      { text: "Gurugram and Delhi NCR", strong: true },
       {
         text: ", serving domestic as well as NRI, expatriate, and multinational corporate capital investing or operating in the region.",
       },
@@ -345,7 +345,7 @@ export const JOURNAL_POSTS: JournalPost[] = [
     author: "Suraj Sharma",
     authorRole: "Founder & Principal Portfolio Manager",
     image: "/images/commercial-office.jpg",
-    alt: "Commercial office towers in Gurgaon",
+    alt: "Commercial office towers in Gurugram",
     title: 'Why "Leased-to-Divest" Beats Selling a Vacant Property',
     excerpt:
       "How locking in a strong corporate tenant and clean lease terms before selling can lift your final exit valuation.",
@@ -355,7 +355,7 @@ export const JOURNAL_POSTS: JournalPost[] = [
       {
         heading: "Shifting from Square-Foot Pricing to Yield Valuation",
         paragraphs: [
-          "When an owner puts a vacant commercial floor or bare-shell office on the market in Gurgaon, buyers inevitably anchor negotiations around distressed replacement cost and perceived holding risk. Every month the unit sits empty erodes bargaining power and invites opportunistic discounting.",
+          "When an owner puts a vacant commercial floor or bare-shell office on the market in Gurugram, buyers inevitably anchor negotiations around distressed replacement cost and perceived holding risk. Every month the unit sits empty erodes bargaining power and invites opportunistic discounting.",
           "By contrast, a property stabilized under our Leased-to-Divest mandate changes the buyer profile entirely. Instead of competing for speculative buyers, the asset becomes eligible for Family Offices, NRI investors, and yield-mandated acquirers who price real estate as a fixed-income instrument backed by physical collateral.",
         ],
       },
@@ -399,13 +399,13 @@ export const JOURNAL_POSTS: JournalPost[] = [
       {
         heading: "Why Title Hygiene Precedes Price Negotiation",
         paragraphs: [
-          "In Delhi NCR, land and plotted residential developments can compound strongly over multi-year cycles—yet an overlooked title defect or zoning ambiguity can lock up capital indefinitely. At Flexwealth, legal and technical verification always runs ahead of earnest money commitments.",
+          "In Delhi NCR, land and plotted residential developments can compound strongly over multi-year cycles—yet an overlooked title defect or zoning ambiguity can lock up capital indefinitely. At Flexewealth, legal and technical verification always runs ahead of earnest money commitments.",
         ],
       },
       {
         heading: "The Five Non-Negotiable Verification Gates",
         paragraphs: [
-          "Before advancing any land or plotted acquisition in Gurgaon or surrounding NCR corridors, our underwriting protocol audits five distinct layers:",
+          "Before advancing any land or plotted acquisition in Gurugram or surrounding NCR corridors, our underwriting protocol audits five distinct layers:",
         ],
         bullets: [
           "1. Unbroken 30-Year Chain of Title: Trace conveyance deeds, mutation entries (Jamabandi / Intekal), and non-encumbrance certificates to confirm zero litigation or undisclosed co-ownership claims.",
@@ -445,7 +445,7 @@ export const JOURNAL_POSTS: JournalPost[] = [
       {
         heading: "Institutional Stewardship in Daily Practice",
         paragraphs: [
-          "Drawing on our operational experience across managed workspaces and residences through Flexspaces, our Property Management mandate structures upkeep around measurable discipline:",
+          "Drawing on our operational experience across managed workspaces and residences through Flexespaces, our Property Management mandate structures upkeep around measurable discipline:",
         ],
         bullets: [
           "Quarterly Technical Inspections: Documented photo audits covering MEP systems, waterproofing, fire-safety readiness, and facade/common-area standards.",

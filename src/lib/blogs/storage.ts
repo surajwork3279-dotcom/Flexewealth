@@ -98,7 +98,10 @@ async function ensurePostgresTable(): Promise<void> {
 }
 
 function mapPgRow(row: Record<string, unknown>): BlogPost {
-  const rawCategory = String(row.category ?? "Real Estate Investments");
+  const rawCategory = String(row.category ?? "Real Estate Investments").replace(
+    /^Gurgaon Real Estates$/i,
+    "Gurugram Real Estates"
+  );
   const category: BlogCategory = isValidCategory(rawCategory)
     ? rawCategory
     : "Real Estate Investments";
@@ -271,7 +274,10 @@ export function normalizeBlogInput(raw: Partial<BlogPostInput>): BlogPostInput {
   const authorRole =
     String(raw.authorRole ?? "Founder & Principal Portfolio Manager").trim() ||
     "Founder & Principal Portfolio Manager";
-  const rawCategory = String(raw.category ?? "Real Estate Investments");
+  const rawCategory = String(raw.category ?? "Real Estate Investments").replace(
+    /^Gurgaon Real Estates$/i,
+    "Gurugram Real Estates"
+  );
   const category: BlogCategory = isValidCategory(rawCategory)
     ? rawCategory
     : "Real Estate Investments";

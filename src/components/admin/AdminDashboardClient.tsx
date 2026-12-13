@@ -153,13 +153,23 @@ export function AdminDashboardClient({
             <button
               type="button"
               onClick={() => setView("list")}
-              className="flex flex-col text-left focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-light-primary rounded-sm"
+              className="flex items-center gap-3 text-left focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-light-primary rounded-sm"
             >
-              <span className="font-headline text-title-lg tracking-tight text-light-on-surface font-semibold">
-                FLEXWEALTH
+              <span className="w-9 h-9 rounded bg-light-primary text-light-on-primary flex items-center justify-center shrink-0">
+                <span
+                  className="material-symbols-outlined text-[20px]"
+                  aria-hidden="true"
+                >
+                  account_balance
+                </span>
               </span>
-              <span className="font-body text-body-sm text-light-on-surface-variant hidden sm:block">
-                Admin Console
+              <span className="flex flex-col">
+                <span className="font-headline text-title-lg font-semibold tracking-tight leading-none text-light-on-surface">
+                  FLEXEWEALTH
+                </span>
+                <span className="hidden sm:block font-label text-label-sm text-light-on-surface-variant tracking-wider uppercase leading-tight mt-0.5">
+                  ADMIN CONSOLE
+                </span>
               </span>
             </button>
 
@@ -257,7 +267,7 @@ export function AdminDashboardClient({
                   Blogs Management
                 </h1>
                 <p className="font-body text-body-md text-light-on-surface-variant">
-                  Create, edit, preview, and publish Flexwealth Journal articles
+                  Create, edit, preview, and publish Flexewealth Journal articles
                   with instant live cache revalidation.
                 </p>
               </div>
@@ -373,7 +383,7 @@ export function AdminDashboardClient({
                   No blog posts match your filters
                 </h2>
                 <p className="font-body text-body-md text-light-on-surface-variant max-w-md">
-                  Adjust your search or create a new Flexwealth Journal entry.
+                  Adjust your search or create a new Flexewealth Journal entry.
                 </p>
                 <div className="flex items-center gap-3 mt-1">
                   <button
@@ -619,7 +629,7 @@ export function AdminDashboardClient({
                   <strong className="font-semibold text-light-on-surface">
                     &ldquo;{deleteTarget.title}&rdquo;
                   </strong>{" "}
-                  and immediately update the public Flexwealth Journal.
+                  and immediately update the public Flexewealth Journal.
                 </p>
               </div>
             </div>

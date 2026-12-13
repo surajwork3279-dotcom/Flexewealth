@@ -3,9 +3,9 @@ import { ECOSYSTEM_URLS, WHATSAPP_URL } from "@/data/content";
 
 export function Footer() {
   return (
-    <footer className="bg-light-surface text-light-on-surface border-t border-light-outline-variant py-16">
-      <div className="max-w-7xl mx-auto px-5 md:px-page-margin">
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-10 pb-12 border-b border-light-outline-variant">
+    <footer className="bg-light-surface text-light-on-surface border-t border-light-outline-variant">
+      <div className="max-w-7xl mx-auto px-5 md:px-page-margin pt-16 pb-24 sm:pb-12">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-10 lg:gap-12 pb-12 border-b border-light-outline-variant">
           {/* Column 1: ASSOCIATE WITH US */}
           <div className="flex flex-col gap-4">
             <h3
@@ -119,6 +119,15 @@ export function Footer() {
               </li>
               <li>
                 <Link
+                  href="/blogs"
+                  className="font-body text-body-sm text-light-on-surface-variant hover:text-light-primary transition-colors duration-state-change"
+                  data-design-text-token="body-sm"
+                >
+                  Blogs
+                </Link>
+              </li>
+              <li>
+                <Link
                   href="/#faqs"
                   className="font-body text-body-sm text-light-on-surface-variant hover:text-light-primary transition-colors duration-state-change"
                   data-design-text-token="body-sm"
@@ -155,7 +164,7 @@ export function Footer() {
                   className="inline-flex items-center gap-1 font-body text-body-sm text-light-on-surface-variant hover:text-light-primary transition-colors duration-state-change"
                   data-design-text-token="body-sm"
                 >
-                  <span>Corporate Real Estate Advisory — Flexettle.com</span>
+                  <span>Corporate Real Estate Advisory — Flexettle</span>
                   <span
                     className="material-symbols-outlined text-[14px]"
                     aria-hidden="true"
@@ -172,7 +181,7 @@ export function Footer() {
                   className="inline-flex items-center gap-1 font-body text-body-sm text-light-on-surface-variant hover:text-light-primary transition-colors duration-state-change"
                   data-design-text-token="body-sm"
                 >
-                  <span>Managed Coworking &amp; Coliving — Flexspaces</span>
+                  <span>Managed Coworking &amp; Coliving — Flexespaces</span>
                   <span
                     className="material-symbols-outlined text-[14px]"
                     aria-hidden="true"
@@ -236,21 +245,21 @@ export function Footer() {
                   Corporate Office:
                 </strong>{" "}
                 1st Floor, Plot No 44, Sector 44, near HUDA City Centre,
-                Gurgaon, HARYANA, INDIA 122003
+                Gurugram, Haryana, India 122003
               </p>
               <p data-design-text-token="body-sm">
                 <strong className="font-semibold text-light-on-surface">
                   Registered Office:
                 </strong>{" "}
                 505, 5th Floor, Eros City Square, Sector 49, Rosewood City,
-                Gurgaon, HARYANA, INDIA 122018
+                Gurugram, Haryana, India 122018
               </p>
               <p data-design-text-token="body-sm">
                 <a
                   href={WHATSAPP_URL}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="font-label text-label-md text-light-primary hover:text-light-primary-hover tabular-nums transition-colors duration-state-change"
+                  className="font-label text-label-md text-light-primary hover:text-light-primary-hover hover:underline tabular-nums transition-colors duration-state-change"
                 >
                   WhatsApp: +91 98995 57876
                 </a>
@@ -260,21 +269,22 @@ export function Footer() {
         </div>
 
         {/* Bottom Legal Bar */}
-        <div className="pt-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 font-body text-body-sm text-light-on-surface-variant">
+        <div className="pt-8 sm:pr-20 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 font-body text-body-sm text-light-on-surface-variant">
           <p data-design-text-token="body-sm">
-            © 2026 Flexwealth (A Flexettle Initiative). All rights reserved.
+            © 2026 Flexewealth (A Flexettle Initiative · Gangaur Realtech and
+            Relocations Pvt Ltd). All rights reserved.
           </p>
           <div className="flex items-center gap-6">
             <Link
               href="/privacy-policy"
-              className="hover:text-light-on-surface transition-colors duration-state-change"
+              className="hover:text-light-primary transition-colors duration-state-change"
               data-design-text-token="body-sm"
             >
               Privacy Policy
             </Link>
             <Link
               href="/terms-and-conditions"
-              className="hover:text-light-on-surface transition-colors duration-state-change"
+              className="hover:text-light-primary transition-colors duration-state-change"
               data-design-text-token="body-sm"
             >
               Terms &amp; Conditions

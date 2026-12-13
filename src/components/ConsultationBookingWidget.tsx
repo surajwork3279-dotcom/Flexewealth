@@ -1,9 +1,7 @@
 "use client";
 
-import { FormEvent, useState } from "react";
+import { FormEvent, useEffect, useState } from "react";
 import { WHATSAPP_URL } from "@/data/content";
-
-const DATE_OPTIONS = ["Mon, 14 Dec", "Tue, 15 Dec", "Wed, 16 Dec"];
 
 const TIME_OPTIONS = [
   { label: "11:00 AM", value: "11:00 AM IST" },
@@ -19,8 +17,41 @@ const MANDATE_OPTIONS = [
   "Family Office / HNI Portfolio Review",
 ];
 
+const WEEKDAYS = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
+const MONTHS = [
+  "Jan",
+  "Feb",
+  "Mar",
+  "Apr",
+  "May",
+  "Jun",
+  "Jul",
+  "Aug",
+  "Sep",
+  "Oct",
+  "Nov",
+  "Dec",
+];
+
+function getUpcomingConsultationDates(count = 3): string[] {
+  const results: string[] = [];
+  const cursor = new Date();
+  cursor.setHours(12, 0, 0, 0);
+
+  while (results.length < count) {
+    cursor.setDate(cursor.getDate() + 1);
+    if (cursor.getDay() === 0) continue; // Skip Sundays (Mon-Sat only)
+    const dayName = WEEKDAYS[cursor.getDay()];
+    const dayNum = String(cursor.getDate()).padStart(2, "0");
+    const monthName = MONTHS[cursor.getMonth()];
+    results.push(`${dayName}, ${dayNum} ${monthName}`);
+  }
+  return results;
+}
+
 export function ConsultationBookingWidget() {
-  const [selectedDate, setSelectedDate] = useState(DATE_OPTIONS[0]);
+  const [dateOptions, setDateOptions] = useState<string[]>([]);
+  const [selectedDate, setSelectedDate] = useState<string>("");
   const [selectedTime, setSelectedTime] = useState(TIME_OPTIONS[0].value);
   const [clientName, setClientName] = useState("");
   const [clientEmail, setClientEmail] = useState("");
@@ -29,14 +60,22 @@ export function ConsultationBookingWidget() {
     null
   );
 
+  // Compute upcoming Mon–Sat dates on client mount to stay fresh with zero hydration mismatch
+  useEffect(() => {
+    const upcoming = getUpcomingConsultationDates(3);
+    setDateOptions(upcoming);
+    setSelectedDate(upcoming[0] ?? "");
+  }, []);
+
   const handleSubmit = (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     const name = clientName.trim();
     const email = clientEmail.trim();
+    const chosenDate = selectedDate || dateOptions[0] || "the next available slot";
     if (!name || !email) return;
 
     setConfirmationSummary(
-      `Thank you, ${name}. Your 30-minute private video consultation with Suraj Sharma is scheduled for ${selectedDate} at ${selectedTime} (${clientMandate}). A calendar invite has been sent to ${email}.`
+      `Thank you, ${name}. Your 30-minute private video consultation with Suraj Sharma is scheduled for ${chosenDate} at ${selectedTime} (${clientMandate}). A calendar invite has been sent to ${email}.`
     );
   };
 
@@ -71,9 +110,9 @@ export function ConsultationBookingWidget() {
               With Suraj Sharma • Principal Portfolio Manager
             </p>
           </div>
-          <div className="w-10 h-10 rounded bg-light-primary-container text-light-on-primary-container flex items-center justify-center shrink-0">
+          <div className="w-10 h-10 rounded bg-light-primary-container text-light-primary flex items-center justify-center shrink-0">
             <span
-              className="material-symbols-outlined text-[22px]"
+              className="material-symbols-outlined text-[20px]"
               aria-hidden="true"
             >
               calendar_month
@@ -96,24 +135,33 @@ export function ConsultationBookingWidget() {
               Select a Date
             </span>
             <div className="grid grid-cols-3 gap-2.5">
-              {DATE_OPTIONS.map((date) => {
-                const isSelected = selectedDate === date;
-                return (
-                  <button
-                    key={date}
-                    type="button"
-                    data-date={date}
-                    onClick={() => setSelectedDate(date)}
-                    className={`booking-date-btn rounded border px-3 py-2.5 text-center font-label text-label-md tabular-nums transition-colors duration-state-change ${
-                      isSelected
-                        ? "border-light-primary bg-light-primary-container text-light-on-primary-container"
-                        : "border-light-outline-variant bg-light-surface text-light-on-surface hover:border-light-outline"
-                    }`}
-                  >
-                    {date}
-                  </button>
-                );
-              })}
+              {dateOptions.length === 0
+                ? [0, 1, 2].map((idx) => (
+                    <div
+                      key={idx}
+                      aria-hidden="true"
+                      className="rounded border border-light-outline-variant bg-light-surface-container-low min-h-[42px]"
+                    />
+                  ))
+                : dateOptions.map((date) => {
+                    const isSelected = selectedDate === date;
+                    return (
+                      <button
+                        key={date}
+                        type="button"
+                        data-date={date}
+                        aria-pressed={isSelected}
+                        onClick={() => setSelectedDate(date)}
+                        className={`booking-date-btn rounded border px-3 py-2.5 text-center font-label text-label-md tabular-nums transition-colors duration-state-change ${
+                          isSelected
+                            ? "border-light-primary bg-light-primary text-light-on-primary"
+                            : "border-light-outline-variant bg-light-surface text-light-on-surface hover:border-light-primary"
+                        }`}
+                      >
+                        {date}
+                      </button>
+                    );
+                  })}
             </div>
           </div>
 
@@ -133,11 +181,12 @@ export function ConsultationBookingWidget() {
                     key={slot.value}
                     type="button"
                     data-time={slot.value}
+                    aria-pressed={isSelected}
                     onClick={() => setSelectedTime(slot.value)}
                     className={`booking-time-btn rounded border px-3 py-2 text-center font-label text-label-md tabular-nums transition-colors duration-state-change ${
                       isSelected
-                        ? "border-light-primary bg-light-primary-container text-light-on-primary-container"
-                        : "border-light-outline-variant bg-light-surface text-light-on-surface hover:border-light-outline"
+                        ? "border-light-primary bg-light-primary text-light-on-primary"
+                        : "border-light-outline-variant bg-light-surface text-light-on-surface hover:border-light-primary"
                     }`}
                   >
                     {slot.label}
@@ -163,6 +212,7 @@ export function ConsultationBookingWidget() {
                 </label>
                 <input
                   id="client-name"
+                  name="name"
                   type="text"
                   required
                   value={clientName}
@@ -180,6 +230,7 @@ export function ConsultationBookingWidget() {
                 </label>
                 <input
                   id="client-email"
+                  name="email"
                   type="email"
                   required
                   value={clientEmail}
@@ -198,6 +249,7 @@ export function ConsultationBookingWidget() {
               </label>
               <select
                 id="client-mandate"
+                name="mandate"
                 value={clientMandate}
                 onChange={(e) => setClientMandate(e.target.value)}
                 className="w-full rounded border border-light-outline-variant bg-light-surface px-3.5 py-2.5 font-body text-body-md text-light-on-surface focus:border-light-primary focus:ring-1 focus:ring-light-primary"
@@ -214,7 +266,7 @@ export function ConsultationBookingWidget() {
               data-component-id="button-primary"
               data-component-type="button"
               data-component-variant="primary"
-              className="mt-2 w-full inline-flex items-center justify-center gap-2 rounded bg-light-primary text-light-on-primary px-4 sm:px-6 py-3 font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-light-primary-hover focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary"
+              className="mt-2 w-full inline-flex items-center justify-center gap-2 rounded bg-light-primary hover:bg-light-primary-hover text-light-on-primary px-6 py-3 min-h-11 font-label text-label-lg transition-colors duration-state-change ease-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary"
             >
               <span
                 className="material-symbols-outlined text-[18px]"
@@ -287,7 +339,7 @@ export function ConsultationBookingWidget() {
           href={WHATSAPP_URL}
           target="_blank"
           rel="noopener noreferrer"
-          className="inline-flex items-center justify-center gap-2 rounded bg-light-surface text-light-on-surface border border-light-outline-variant px-4 py-2.5 font-label text-label-lg hover:border-light-primary hover:text-light-primary transition-colors duration-state-change shrink-0"
+          className="inline-flex items-center justify-center gap-2 rounded bg-light-surface text-light-on-surface border border-light-outline-variant px-4 py-2.5 min-h-10 font-label text-label-lg hover:border-light-primary hover:text-light-primary transition-colors duration-state-change shrink-0"
         >
           <span
             className="material-symbols-outlined text-[18px] text-light-primary"

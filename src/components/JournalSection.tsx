@@ -32,7 +32,7 @@ export function JournalSection({ posts }: JournalSectionProps) {
   return (
     <section
       id="blog"
-      className="bg-light-surface py-16 md:py-section-lg border-t border-light-outline-variant"
+      className="bg-light-surface py-section-sm lg:py-section-lg"
     >
       <div className="max-w-7xl mx-auto px-5 md:px-page-margin">
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
@@ -47,13 +47,13 @@ export function JournalSection({ posts }: JournalSectionProps) {
               className="font-headline text-headline-lg-mobile md:text-headline-lg text-light-on-surface text-balance"
               data-design-text-token="headline-lg"
             >
-              Latest from the Flexwealth Journal.
+              Latest from the Flexewealth Journal.
             </h2>
             <p
               className="font-body text-body-lg text-light-on-surface-variant text-pretty"
               data-design-text-token="body-lg"
             >
-              Practical notes on Gurgaon commercial real estate, rental yields,
+              Practical notes on Gurugram commercial real estate, rental yields,
               and long-term portfolio care.
             </p>
           </div>
@@ -169,22 +169,22 @@ export function JournalSection({ posts }: JournalSectionProps) {
                       </div>
                     </div>
                   </div>
-                  <footer className="px-6 py-4 border-t border-light-outline-variant">
+                  <div className="px-6 py-4 border-t border-light-outline-variant">
                     <button
                       type="button"
                       aria-expanded={isOpen}
                       aria-controls={`blog-detail-${post.id}`}
                       onClick={() => togglePost(post.id)}
-                      className="mandate-read-more inline-flex items-center gap-1.5 font-label text-label-lg text-light-primary hover:text-light-primary-hover transition-colors duration-state-change"
+                      className="mandate-read-more w-full flex items-center justify-between gap-1.5 py-1 font-label text-label-lg text-light-primary hover:text-light-primary-hover transition-colors duration-state-change"
                     >
                       <span
-                        className="mandate-btn-label"
+                        className="mandate-btn-label pointer-events-none"
                         data-design-text-token="label-lg"
                       >
                         {isOpen ? "Show less" : "Read more"}
                       </span>
                       <span
-                        className={`material-symbols-outlined text-[18px] mandate-btn-icon transition-transform duration-state-change ${
+                        className={`material-symbols-outlined text-[18px] mandate-btn-icon pointer-events-none transition-transform duration-state-change ${
                           isOpen ? "rotate-180" : ""
                         }`}
                         aria-hidden="true"
@@ -192,7 +192,7 @@ export function JournalSection({ posts }: JournalSectionProps) {
                         expand_more
                       </span>
                     </button>
-                  </footer>
+                  </div>
                 </article>
               );
             })}

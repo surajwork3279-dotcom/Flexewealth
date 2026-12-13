@@ -1,6 +1,6 @@
 export const BLOG_CATEGORIES = [
   "Commercial Properties",
-  "Gurgaon Real Estates",
+  "Gurugram Real Estates",
   "MNC's and Corporates",
   "Property Monetization",
   "Real Estate Investments",

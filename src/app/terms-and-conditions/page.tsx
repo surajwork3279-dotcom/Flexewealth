@@ -2,9 +2,9 @@ import type { Metadata } from "next";
 import Link from "next/link";
 
 export const metadata: Metadata = {
-  title: "Terms & Conditions — Flexwealth | Real Estate Portfolio Management",
+  title: "Terms & Conditions — Flexewealth | Real Estate Portfolio Management",
   description:
-    "Terms governing the use of Flexwealth advisory materials, consultation scheduling, and real estate portfolio management engagements.",
+    "Terms governing the use of Flexewealth advisory materials, consultation scheduling, and real estate portfolio management engagements.",
 };
 
 const TERMS_SECTIONS = [
@@ -14,30 +14,30 @@ const TERMS_SECTIONS = [
   },
   {
     title: "2. Conflict-Free Representation",
-    body: "Flexwealth maintains strict separation between asset-owner monetization mandates and corporate tenant representation mandates. Any potential conflict of interest is disclosed transparently in writing prior to executing a transaction or lease advisory engagement.",
+    body: "Flexewealth maintains strict separation between asset-owner monetization mandates and corporate tenant representation mandates. Any potential conflict of interest is disclosed transparently in writing prior to executing a transaction or lease advisory engagement.",
   },
   {
     title: "3. Independent Legal & Tax Verification",
-    body: "While Flexwealth coordinates technical, title, and compliance due diligence with qualified domain specialists across Gurgaon and Delhi NCR, clients are advised to rely on formal written opinions from appointed legal counsel and chartered accountants prior to executing conveyance deeds or capital commitments.",
+    body: "While Flexewealth coordinates technical, title, and compliance due diligence with qualified domain specialists across Gurugram and Delhi NCR, clients are advised to rely on formal written opinions from appointed legal counsel and chartered accountants prior to executing conveyance deeds or capital commitments.",
   },
   {
     title: "4. Intellectual Property",
-    body: "All branding, written frameworks, visual systems, and editorial content on this site belong to Flexwealth (A Flexettle Initiative) and may not be reproduced or redistributed commercially without prior written consent.",
+    body: "All branding, written frameworks, visual systems, and editorial content on this site belong to Flexewealth (A Flexettle Initiative · Gangaur Realtech and Relocations Pvt Ltd) and may not be reproduced or redistributed commercially without prior written consent.",
   },
   {
     title: "5. Governing Law & Jurisdiction",
-    body: "These terms and any disputes arising out of the use of this website are governed by the laws of India, subject to the exclusive jurisdiction of the competent courts in Gurugram (Gurgaon), Haryana.",
+    body: "These terms and any disputes arising out of the use of this website are governed by the laws of India, subject to the exclusive jurisdiction of the competent courts in Gurugram, Haryana.",
   },
 ];
 
 export default function TermsAndConditionsPage() {
   return (
     <main className="flex-1 bg-light-surface">
-      <section className="bg-light-surface py-14 md:py-16 border-b border-light-outline-variant">
+      <section className="bg-light-surface py-section-sm lg:py-section-lg border-b border-light-outline-variant">
         <div className="max-w-4xl mx-auto px-5 md:px-page-margin flex flex-col gap-3">
           <Link
             href="/"
-            className="inline-flex items-center gap-1.5 font-label text-label-md text-light-on-surface-variant hover:text-light-primary transition-colors duration-state-change w-fit mb-2"
+            className="inline-flex items-center gap-1.5 font-label text-label-md text-light-primary hover:text-light-primary-hover transition-colors duration-state-change w-fit mb-2"
           >
             <span
               className="material-symbols-outlined text-[16px]"
@@ -54,17 +54,17 @@ export default function TermsAndConditionsPage() {
             Terms &amp; Conditions
           </h1>
           <p className="font-mono text-label-sm text-light-on-surface-variant tabular-nums">
-            Last Updated: December 2026 • Flexwealth (A Flexettle Initiative)
+            Last Updated: December 2026 • Flexewealth (A Flexettle Initiative)
           </p>
         </div>
       </section>
 
-      <section className="bg-light-surface-container-low py-14 md:py-16">
+      <section className="bg-light-surface-container-low py-section-sm lg:py-section-lg">
         <div className="max-w-4xl mx-auto px-5 md:px-page-margin flex flex-col gap-6">
           {TERMS_SECTIONS.map((section) => (
             <article
               key={section.title}
-              className="rounded-md bg-light-surface border border-light-outline-variant p-6 md:p-8 flex flex-col gap-3"
+              className="rounded-lg bg-light-surface border border-light-outline-variant p-6 md:p-8 flex flex-col gap-3"
             >
               <h2 className="font-headline text-headline-sm text-light-on-surface">
                 {section.title}

@@ -2,15 +2,15 @@ import type { Metadata } from "next";
 import Link from "next/link";
 
 export const metadata: Metadata = {
-  title: "Privacy Policy — Flexwealth | Real Estate Portfolio Management",
+  title: "Privacy Policy — Flexewealth | Real Estate Portfolio Management",
   description:
-    "How Flexwealth (A Flexettle Initiative) safeguards client confidentiality, consultation records, and personal data.",
+    "How Flexewealth (A Flexettle Initiative) safeguards client confidentiality, consultation records, and personal data.",
 };
 
 const POLICY_SECTIONS = [
   {
     title: "1. Confidentiality & Institutional Discretion",
-    body: "Flexwealth (A Flexettle Initiative) treats client confidentiality as a foundational obligation. Information shared during portfolio consultations, mandate scoping, property evaluations, or direct correspondence is used solely to advise you and coordinate requested services across Gurgaon and Delhi NCR.",
+    body: "Flexewealth (A Flexettle Initiative) treats client confidentiality as a foundational obligation. Information shared during portfolio consultations, mandate scoping, property evaluations, or direct correspondence is used solely to advise you and coordinate requested services across Gurugram and Delhi NCR.",
   },
   {
     title: "2. Information We Collect",
@@ -22,22 +22,22 @@ const POLICY_SECTIONS = [
   },
   {
     title: "4. Data Retention & Security",
-    body: "Mandate documentation and consultation records are maintained under restricted principal-level access controls. You may request access to, correction of, or deletion of your contact information at any time by reaching out to our Gurgaon corporate office.",
+    body: "Mandate documentation and consultation records are maintained under restricted principal-level access controls. You may request access to, correction of, or deletion of your contact information at any time by reaching out to our Gurugram corporate office.",
   },
   {
     title: "5. Contact for Privacy Matters",
-    body: "Corporate Office: 1st Floor, Plot No 44, Sector 44, near HUDA City Centre, Gurgaon, Haryana, India 122003. Registered Office: 505, 5th Floor, Eros City Square, Sector 49, Rosewood City, Gurgaon, Haryana, India 122018.",
+    body: "Corporate Office: 1st Floor, Plot No 44, Sector 44, near HUDA City Centre, Gurugram, Haryana, India 122003. Registered Office: 505, 5th Floor, Eros City Square, Sector 49, Rosewood City, Gurugram, Haryana, India 122018.",
   },
 ];
 
 export default function PrivacyPolicyPage() {
   return (
     <main className="flex-1 bg-light-surface">
-      <section className="bg-light-surface py-14 md:py-16 border-b border-light-outline-variant">
+      <section className="bg-light-surface py-section-sm lg:py-section-lg border-b border-light-outline-variant">
         <div className="max-w-4xl mx-auto px-5 md:px-page-margin flex flex-col gap-3">
           <Link
             href="/"
-            className="inline-flex items-center gap-1.5 font-label text-label-md text-light-on-surface-variant hover:text-light-primary transition-colors duration-state-change w-fit mb-2"
+            className="inline-flex items-center gap-1.5 font-label text-label-md text-light-primary hover:text-light-primary-hover transition-colors duration-state-change w-fit mb-2"
           >
             <span
               className="material-symbols-outlined text-[16px]"
@@ -54,17 +54,17 @@ export default function PrivacyPolicyPage() {
             Privacy Policy
           </h1>
           <p className="font-mono text-label-sm text-light-on-surface-variant tabular-nums">
-            Effective Date: December 2026 • Flexwealth (A Flexettle Initiative)
+            Effective Date: December 2026 • Flexewealth (A Flexettle Initiative)
           </p>
         </div>
       </section>
 
-      <section className="bg-light-surface-container-low py-14 md:py-16">
+      <section className="bg-light-surface-container-low py-section-sm lg:py-section-lg">
         <div className="max-w-4xl mx-auto px-5 md:px-page-margin flex flex-col gap-6">
           {POLICY_SECTIONS.map((section) => (
             <article
               key={section.title}
-              className="rounded-md bg-light-surface border border-light-outline-variant p-6 md:p-8 flex flex-col gap-3"
+              className="rounded-lg bg-light-surface border border-light-outline-variant p-6 md:p-8 flex flex-col gap-3"
             >
               <h2 className="font-headline text-headline-sm text-light-on-surface">
                 {section.title}

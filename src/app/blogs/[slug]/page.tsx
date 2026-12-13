@@ -23,10 +23,10 @@ export async function generateMetadata({
   const { slug } = await params;
   const post = await getPublishedBlogBySlug(slug);
   if (!post) {
-    return { title: "Article Not Found — Flexwealth Journal" };
+    return { title: "Article Not Found — Flexewealth Journal" };
   }
   return {
-    title: post.metaTitle || `${post.title} — Flexwealth Journal`,
+    title: post.metaTitle || `${post.title} — Flexewealth Journal`,
     description: post.metaDescription || post.excerpt,
   };
 }

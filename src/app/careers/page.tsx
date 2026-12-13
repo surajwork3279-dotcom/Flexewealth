@@ -1,19 +1,20 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { WHATSAPP_URL } from "@/data/content";
 
 export const metadata: Metadata = {
-  title: "Careers — Flexwealth | Real Estate Portfolio Management",
+  title: "Careers — Flexewealth | Real Estate Portfolio Management",
   description:
-    "Explore institutional real estate advisory, asset management, and underwriting roles with Flexwealth in Gurgaon, Delhi NCR.",
+    "Explore institutional real estate advisory, asset management, and underwriting roles with Flexewealth in Gurugram, Delhi NCR.",
 };
+
+const WHATSAPP_NUMBER = "919899557876";
 
 const OPEN_TRACKS = [
   {
     icon: "analytics",
     badge: "Advisory & Underwriting",
     title: "Real Estate Investment Analyst",
-    location: "Sector 44, Gurgaon",
+    location: "Sector 44, Gurugram",
     summary:
       "Build micro-market rent benchmarks, cap-rate models, and title/compliance checklists supporting Family Office and HNI acquisition mandates.",
   },
@@ -21,7 +22,7 @@ const OPEN_TRACKS = [
     icon: "handshake",
     badge: "Corporate Leasing",
     title: "Associate — Tenant Representation",
-    location: "Sector 44, Gurgaon",
+    location: "Sector 44, Gurugram",
     summary:
       "Lead space discovery, lease financial comparisons, and commercial negotiations for multinational corporate occupiers across Delhi NCR.",
   },
@@ -29,21 +30,28 @@ const OPEN_TRACKS = [
     icon: "engineering",
     badge: "Asset Stewardship",
     title: "Property Operations & Upkeep Lead",
-    location: "Gurgaon & Delhi NCR",
+    location: "Gurugram & Delhi NCR",
     summary:
       "Oversee preventive maintenance, vendor SLAs, technical audits, and tenant renewals across our managed commercial and luxury residential portfolio.",
   },
 ];
 
+function buildRoleWhatsAppHref(roleTitle: string): string {
+  const message = `Hi, I would like to express interest in the ${roleTitle} opportunity at Flexewealth.`;
+  return `https://api.whatsapp.com/send?phone=${WHATSAPP_NUMBER}&text=${encodeURIComponent(
+    message
+  )}`;
+}
+
 export default function CareersPage() {
   return (
     <main className="flex-1 bg-light-surface">
-      <section className="bg-light-surface py-14 md:py-section-lg border-b border-light-outline-variant">
+      <section className="bg-light-surface py-section-sm lg:py-section-lg border-b border-light-outline-variant">
         <div className="max-w-7xl mx-auto px-5 md:px-page-margin">
           <div className="max-w-3xl flex flex-col gap-3">
             <Link
               href="/"
-              className="inline-flex items-center gap-1.5 font-label text-label-md text-light-on-surface-variant hover:text-light-primary transition-colors duration-state-change w-fit mb-2"
+              className="inline-flex items-center gap-1.5 font-label text-label-md text-light-primary hover:text-light-primary-hover transition-colors duration-state-change w-fit mb-2"
             >
               <span
                 className="material-symbols-outlined text-[16px]"
@@ -54,13 +62,13 @@ export default function CareersPage() {
               <span>Back to Home</span>
             </Link>
             <p className="font-label text-label-md tracking-wider uppercase text-light-primary">
-              CAREERS AT FLEXWEALTH
+              CAREERS AT FLEXEWEALTH
             </p>
             <h1 className="font-headline text-display-lg-mobile md:text-display-lg text-light-on-surface text-balance">
               Build an Institutional Career in Private Real Estate Stewardship.
             </h1>
             <p className="font-body text-body-lg text-light-on-surface-variant text-pretty">
-              We operate a lean, principal-led practice in Gurgaon where rigor,
+              We operate a lean, principal-led practice in Gurugram where rigor,
               discretion, and long-term client alignment matter far more than
               transactional volume.
             </p>
@@ -68,7 +76,7 @@ export default function CareersPage() {
         </div>
       </section>
 
-      <section className="bg-light-surface-container-low py-14 md:py-section-lg border-b border-light-outline-variant">
+      <section className="bg-light-surface-container-low py-section-sm lg:py-section-lg border-b border-light-outline-variant">
         <div className="max-w-7xl mx-auto px-5 md:px-page-margin">
           <div className="max-w-3xl mb-10 flex flex-col gap-2">
             <p className="font-label text-label-md tracking-wider uppercase text-light-primary">
@@ -83,13 +91,13 @@ export default function CareersPage() {
             {OPEN_TRACKS.map((role) => (
               <article
                 key={role.title}
-                className="rounded-md bg-light-surface border border-light-outline-variant p-6 flex flex-col justify-between gap-5 h-full"
+                className="rounded-lg bg-light-surface border border-light-outline-variant p-6 flex flex-col justify-between gap-5 h-full"
               >
                 <div className="flex flex-col gap-3">
                   <div className="flex items-center justify-between gap-3">
-                    <div className="w-10 h-10 rounded bg-light-primary-container text-light-on-primary-container flex items-center justify-center">
+                    <div className="w-10 h-10 rounded bg-light-primary-container text-light-primary flex items-center justify-center shrink-0">
                       <span
-                        className="material-symbols-outlined text-[22px]"
+                        className="material-symbols-outlined text-[20px]"
                         aria-hidden="true"
                       >
                         {role.icon}
@@ -115,9 +123,9 @@ export default function CareersPage() {
                     {role.summary}
                   </p>
                 </div>
-                <footer className="pt-4 border-t border-light-outline-variant">
+                <div className="pt-4 border-t border-light-outline-variant">
                   <a
-                    href={WHATSAPP_URL}
+                    href={buildRoleWhatsAppHref(role.title)}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="inline-flex items-center gap-1.5 font-label text-label-lg text-light-primary hover:text-light-primary-hover transition-colors duration-state-change"
@@ -130,7 +138,7 @@ export default function CareersPage() {
                       arrow_forward
                     </span>
                   </a>
-                </footer>
+                </div>
               </article>
             ))}
           </div>

@@ -2,6 +2,24 @@
 @tailwind components;
 @tailwind utilities;
 
+html {
+  scroll-behavior: smooth;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
 .material-symbols-outlined,
 .material-symbols-rounded,
 .material-symbols-sharp,
@@ -29,7 +47,7 @@ details summary::-webkit-details-marker {
 .blog-prose {
   color: #505f76;
   font-family: var(--font-instrument-sans), "Instrument Sans", sans-serif;
-  font-size: 17px;
+  font-size: 16px;
   line-height: 28px;
 }
 
@@ -156,7 +174,7 @@ details summary::-webkit-details-marker {
   width: 100%;
   max-width: 100%;
   height: auto;
-  border-radius: 8px;
+  border-radius: 12px;
   border: 1px solid #e2e8f0;
   margin-top: 1.5rem;
   margin-bottom: 1.5rem;

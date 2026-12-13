@@ -4,9 +4,9 @@ import { BlogsCatalogClient } from "@/components/BlogsCatalogClient";
 import { getPublishedBlogs } from "@/lib/blogs/storage";
 
 export const metadata: Metadata = {
-  title: "Flexwealth Journal & Blogs — Insights | Gurgaon & Delhi NCR",
+  title: "Flexewealth Journal & Blogs — Insights | Gurugram & Delhi NCR",
   description:
-    "Practical notes on Gurgaon commercial real estate, rental yields, title due diligence, and long-term portfolio stewardship from Flexwealth.",
+    "Practical notes on Gurugram commercial real estate, rental yields, title due diligence, and long-term portfolio stewardship from Flexewealth.",
 };
 
 export default async function BlogsIndexPage() {
@@ -14,12 +14,12 @@ export default async function BlogsIndexPage() {
 
   return (
     <main className="flex-1 bg-light-surface flex flex-col">
-      <section className="bg-light-surface py-14 md:py-section-lg border-b border-light-outline-variant">
+      <section className="bg-light-surface py-section-sm lg:py-section-lg border-b border-light-outline-variant">
         <div className="max-w-7xl mx-auto px-5 md:px-page-margin">
           <div className="max-w-3xl flex flex-col gap-3">
             <Link
               href="/"
-              className="inline-flex items-center gap-1.5 font-label text-label-md text-light-on-surface-variant hover:text-light-primary transition-colors duration-state-change w-fit mb-2"
+              className="inline-flex items-center gap-1.5 font-label text-label-md text-light-primary hover:text-light-primary-hover transition-colors duration-state-change w-fit mb-2"
             >
               <span
                 className="material-symbols-outlined text-[16px]"
@@ -27,7 +27,7 @@ export default async function BlogsIndexPage() {
               >
                 arrow_back
               </span>
-              <span>Back to Flexwealth Home</span>
+              <span>Back to Flexewealth Home</span>
             </Link>
             <p
               className="font-label text-label-md tracking-wider uppercase text-light-primary"
@@ -39,13 +39,13 @@ export default async function BlogsIndexPage() {
               className="font-headline text-display-lg-mobile md:text-display-lg text-light-on-surface text-balance"
               data-design-text-token="display-lg"
             >
-              The Flexwealth Journal.
+              The Flexewealth Journal.
             </h1>
             <p
               className="font-body text-body-lg text-light-on-surface-variant text-pretty"
               data-design-text-token="body-lg"
             >
-              Practical institutional notes on Gurgaon commercial real estate,
+              Practical institutional notes on Gurugram commercial real estate,
               yield structuring, title compliance, and long-term asset
               stewardship.
             </p>

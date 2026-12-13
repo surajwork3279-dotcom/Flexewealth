@@ -7,7 +7,7 @@ import { getStorageMode, listAllBlogsUncached } from "@/lib/blogs/storage";
 export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
-  title: "Admin Console — Flexwealth Blogs Management",
+  title: "Admin Console — Flexewealth Blogs Management",
   robots: { index: false, follow: false },
 };
 

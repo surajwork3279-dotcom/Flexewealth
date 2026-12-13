@@ -451,7 +451,7 @@ export function BlogEditorView({
                   Cover Image
                 </h2>
                 <p className="font-body text-body-sm text-light-on-surface-variant">
-                  Displayed on the Flexwealth Journal grid and the top of the
+                  Displayed on the Flexewealth Journal grid and the top of the
                   article page.
                 </p>
               </div>
@@ -590,7 +590,7 @@ export function BlogEditorView({
                     value={tagDraft}
                     onChange={(e) => setTagDraft(e.target.value)}
                     onKeyDown={handleTagKeyDown}
-                    placeholder="Type a tag and press Enter (e.g., Gurgaon, Commercial Yield)"
+                    placeholder="Type a tag and press Enter (e.g., Gurugram, Commercial Yield)"
                     className="w-full rounded border border-light-outline-variant bg-light-surface px-3.5 py-2 font-body text-body-md text-light-on-surface placeholder:text-light-on-surface-variant focus:border-light-primary focus:ring-1 focus:ring-light-primary"
                   />
                   <button

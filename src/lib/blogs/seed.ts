@@ -13,16 +13,16 @@ export const SEED_BLOG_POSTS: BlogPost[] = [
     author: "Suraj Sharma",
     authorRole: "Founder & Principal Portfolio Manager",
     category: "Property Monetization",
-    tags: ["Yield Strategy", "Commercial Leasing", "Exit Valuation", "Gurgaon"],
+    tags: ["Yield Strategy", "Commercial Leasing", "Exit Valuation", "Gurugram"],
     readTime: "5 min read",
     publishDate: "2026-12-08",
     metaTitle:
-      'Why "Leased-to-Divest" Beats Selling a Vacant Property | Flexwealth',
+      'Why "Leased-to-Divest" Beats Selling a Vacant Property | Flexewealth',
     metaDescription:
-      "How locking in a vetted corporate tenant, clean lock-in period, and documented rent escalations lifts commercial exit valuations in Gurgaon.",
+      "How locking in a vetted corporate tenant, clean lock-in period, and documented rent escalations lifts commercial exit valuations in Gurugram.",
     content: `
       <h2>Shifting from Square-Foot Pricing to Yield Valuation</h2>
-      <p>Buyers pay a premium for predictable cash flow. When an owner puts a vacant commercial floor or bare-shell office on the market in Gurgaon, buyers inevitably anchor negotiations around distressed replacement cost and perceived holding risk. Every month the unit sits empty erodes bargaining power and invites opportunistic discounting.</p>
+      <p>Buyers pay a premium for predictable cash flow. When an owner puts a vacant commercial floor or bare-shell office on the market in Gurugram, buyers inevitably anchor negotiations around distressed replacement cost and perceived holding risk. Every month the unit sits empty erodes bargaining power and invites opportunistic discounting.</p>
       <p>By contrast, a property stabilized under our <strong>Leased-to-Divest</strong> mandate changes the buyer profile entirely. Instead of competing for speculative buyers, the asset becomes eligible for Family Offices, NRI investors, and yield-mandated acquirers who price real estate as a fixed-income instrument backed by physical collateral.</p>
       <h2>The Three Lease Covenants That Drive Exit Multiples</h2>
       <p>Not all leases create equal valuation uplift. Institutional and HNI buyers scrutinize the underlying paper with the same discipline applied to corporate credit:</p>
@@ -67,13 +67,13 @@ export const SEED_BLOG_POSTS: BlogPost[] = [
     faqs: [
       {
         question:
-          "How long does it typically take to stabilize a Grade-A Gurgaon office before divestment?",
+          "How long does it typically take to stabilize a Grade-A Gurugram office before divestment?",
         answer:
           "Depending on asset readiness (bare-shell vs. warm-shell) and micro-market demand along Golf Course Road or Cyber City, tenant placement and lease registration typically take 60 to 120 days.",
       },
       {
         question:
-          "Does Flexwealth handle both the leasing and the subsequent divestment?",
+          "Does Flexewealth handle both the leasing and the subsequent divestment?",
         answer:
           "Yes. Under our Property Monetization pillar, we structure the lease specifically for future buyer bankability, register the deed, and then run a confidential divestment process once cash flows are stabilized.",
       },
@@ -97,14 +97,14 @@ export const SEED_BLOG_POSTS: BlogPost[] = [
     readTime: "4 min read",
     publishDate: "2026-12-02",
     metaTitle:
-      "5 Title & Compliance Checks Before Buying Land in NCR | Flexwealth",
+      "5 Title & Compliance Checks Before Buying Land in NCR | Flexewealth",
     metaDescription:
       "Verify 30-year chain of title, zoning and RERA approvals, authority no-dues, boundary demarcation, and bankability before acquiring land in Delhi NCR.",
     content: `
       <h2>Why Title Hygiene Precedes Price Negotiation</h2>
       <p>From chain-of-title verification and RERA status to local authority dues and access road clearances, catching a compliance gap before signing saves years of legal friction later. In Delhi NCR, land and plotted residential developments can compound strongly over multi-year cycles—yet an overlooked title defect or zoning ambiguity can lock up capital indefinitely.</p>
       <h2>The Five Non-Negotiable Verification Gates</h2>
-      <p>Before advancing any land or plotted acquisition in Gurgaon or surrounding NCR corridors, our underwriting protocol audits five distinct layers:</p>
+      <p>Before advancing any land or plotted acquisition in Gurugram or surrounding NCR corridors, our underwriting protocol audits five distinct layers:</p>
       <ol>
         <li><strong>Unbroken 30-Year Chain of Title:</strong> Trace conveyance deeds, mutation entries (Jamabandi / Intekal), and non-encumbrance certificates to confirm zero litigation or undisclosed co-ownership claims.</li>
         <li><strong>Licensing &amp; Zoning Alignment:</strong> Verify DTCP, HSVP, and RERA registration status, master-plan land use conformity, and sanctioned FAR / ground coverage norms.</li>
@@ -139,10 +139,10 @@ export const SEED_BLOG_POSTS: BlogPost[] = [
     author: "Suraj Sharma",
     authorRole: "Founder & Principal Portfolio Manager",
     category: "Commercial Properties",
-    tags: ["Asset Care", "Property Management", "Rental Yield", "Gurgaon"],
+    tags: ["Asset Care", "Property Management", "Rental Yield", "Gurugram"],
     readTime: "6 min read",
     publishDate: "2026-11-24",
-    metaTitle: "How Proactive Upkeep Protects Your Rental Yield | Flexwealth",
+    metaTitle: "How Proactive Upkeep Protects Your Rental Yield | Flexewealth",
     metaDescription:
       "Discover how quarterly technical audits, vetted vendor SLAs, and proactive tenant management preserve rental yields and long-term asset value.",
     content: `
@@ -150,7 +150,7 @@ export const SEED_BLOG_POSTS: BlogPost[] = [
       <p>Well-maintained properties renew faster and experience fewer vacancy gaps. Many private landlords treat property maintenance as a reactive expense—intervening only after a tenant escalates an HVAC breakdown, water seepage issue, or electrical fault. Over a five-year hold, this reactive posture quietly erodes portfolio returns.</p>
       <p>A single avoidable two-month vacancy caused by a frustrated corporate tenant choosing not to renew erases roughly <strong>16% of annual gross rental income</strong>—far exceeding the cost of scheduled preventive care.</p>
       <h2>Institutional Stewardship in Daily Practice</h2>
-      <p>Drawing on our operational experience across managed workspaces and residences through Flexspaces, our Property Management mandate structures upkeep around measurable discipline:</p>
+      <p>Drawing on our operational experience across managed workspaces and residences through Flexespaces, our Property Management mandate structures upkeep around measurable discipline:</p>
       <ul>
         <li><strong>Quarterly Technical Inspections:</strong> Documented photo audits covering MEP systems, waterproofing, fire-safety readiness, and facade standards.</li>
         <li><strong>Pre-Vetted Vendor SLAs:</strong> Fast turnaround on repairs with transparent cost benchmarking and zero mark-up opacity.</li>
@@ -164,7 +164,7 @@ export const SEED_BLOG_POSTS: BlogPost[] = [
     faqs: [
       {
         question:
-          "How frequently do owners receive property health updates under Flexwealth management?",
+          "How frequently do owners receive property health updates under Flexewealth management?",
         answer:
           "Owners receive structured quarterly inspection reports with photographs, maintenance ledger summaries, and upcoming lease milestone reminders—plus real-time escalation for any urgent work.",
       },

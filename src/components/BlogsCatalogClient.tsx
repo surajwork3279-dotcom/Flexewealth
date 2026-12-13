@@ -27,7 +27,7 @@ export function BlogsCatalogClient({ posts }: { posts: BlogPost[] }) {
   }, [posts, selectedCategory, searchQuery]);
 
   return (
-    <section className="bg-light-surface-container-low py-14 md:py-section-lg flex-1">
+    <section className="bg-light-surface-container-low py-section-sm lg:py-section-lg flex-1">
       <div className="max-w-7xl mx-auto px-5 md:px-page-margin flex flex-col gap-8">
         {/* Filter Bar */}
         <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
@@ -164,7 +164,7 @@ export function BlogsCatalogClient({ posts }: { posts: BlogPost[] }) {
                     </p>
                   </div>
                 </div>
-                <footer className="px-6 py-4 border-t border-light-outline-variant flex items-center justify-between gap-3">
+                <div className="px-6 py-4 border-t border-light-outline-variant flex items-center justify-between gap-3">
                   <span className="font-mono text-label-sm text-light-on-surface-variant tabular-nums">
                     {formatPublishDate(post.publishDate)}
                   </span>
@@ -180,7 +180,7 @@ export function BlogsCatalogClient({ posts }: { posts: BlogPost[] }) {
                       arrow_forward
                     </span>
                   </Link>
-                </footer>
+                </div>
               </article>
             ))}
           </div>

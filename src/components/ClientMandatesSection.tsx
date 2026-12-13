@@ -13,7 +13,7 @@ export function ClientMandatesSection() {
   return (
     <section
       id="who-we-serve"
-      className="bg-light-surface-container-low py-14 md:py-section-lg border-b border-light-outline-variant"
+      className="bg-light-surface-container-low py-section-sm lg:py-section-lg border-b border-light-outline-variant"
     >
       <div className="max-w-7xl mx-auto px-5 md:px-page-margin">
         <div className="max-w-3xl mb-10 flex flex-col gap-3">
@@ -40,12 +40,12 @@ export function ClientMandatesSection() {
                 data-component-id="card-action"
                 data-component-type="card"
                 data-component-variant="action"
-                className="rounded-md bg-light-surface border border-light-outline-variant p-6 flex flex-col justify-between gap-5 h-full"
+                className="rounded-lg bg-light-surface border border-light-outline-variant p-6 flex flex-col justify-between gap-5 h-full"
               >
                 <div className="flex flex-col gap-4">
-                  <div className="w-10 h-10 rounded bg-light-primary-container text-light-on-primary-container flex items-center justify-center">
+                  <div className="w-10 h-10 rounded bg-light-primary-container text-light-primary flex items-center justify-center shrink-0">
                     <span
-                      className="material-symbols-outlined text-[22px]"
+                      className="material-symbols-outlined text-[20px]"
                       aria-hidden="true"
                     >
                       {mandate.icon}
@@ -66,22 +66,22 @@ export function ClientMandatesSection() {
                     {mandate.detail}
                   </p>
                 </div>
-                <footer className="pt-4 border-t border-light-outline-variant">
+                <div className="pt-4 border-t border-light-outline-variant">
                   <button
                     type="button"
                     aria-expanded={isOpen}
                     aria-controls={mandate.id}
                     onClick={() => toggleCard(mandate.id)}
-                    className="mandate-read-more inline-flex items-center gap-1.5 font-label text-label-lg text-light-primary hover:text-light-primary-hover transition-colors duration-state-change"
+                    className="mandate-read-more w-full flex items-center justify-between gap-1.5 py-1 font-label text-label-lg text-light-primary hover:text-light-primary-hover transition-colors duration-state-change"
                   >
                     <span
-                      className="mandate-btn-label"
+                      className="mandate-btn-label pointer-events-none"
                       data-design-text-token="label-lg"
                     >
                       {isOpen ? "Show less" : "Read more"}
                     </span>
                     <span
-                      className={`material-symbols-outlined text-[18px] mandate-btn-icon transition-transform duration-state-change ${
+                      className={`material-symbols-outlined text-[18px] mandate-btn-icon pointer-events-none transition-transform duration-state-change ${
                         isOpen ? "rotate-180" : ""
                       }`}
                       aria-hidden="true"
@@ -89,7 +89,7 @@ export function ClientMandatesSection() {
                       expand_more
                     </span>
                   </button>
-                </footer>
+                </div>
               </article>
             );
           })}

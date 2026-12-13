@@ -30,9 +30,9 @@ const sourceCodePro = Source_Code_Pro({
 
 export const metadata: Metadata = {
   title:
-    "Flexwealth — Real Estate Portfolio Management | Gurgaon & Delhi NCR",
+    "Flexewealth — Real Estate Portfolio Management | Gurugram & Delhi NCR",
   description:
-    "Flexwealth advises Family Offices, HNIs, Private Investors, and Corporates on strategic real estate investments, yield monetization, and end-to-end asset stewardship in Gurgaon and Delhi NCR.",
+    "Flexewealth advises Family Offices, HNIs, Private Investors, and Corporates on strategic real estate investments, yield monetization, and end-to-end asset stewardship in Gurugram and Delhi NCR.",
 };
 
 export default function RootLayout({
@@ -47,11 +47,11 @@ export default function RootLayout({
     >
       <head>
         <link
-          href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block"
+          href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap"
           rel="stylesheet"
         />
       </head>
-      <body className="bg-light-background text-light-on-background font-body antialiased selection:bg-light-primary-container selection:text-light-on-primary-container">
+      <body className="bg-light-surface text-light-on-surface font-body antialiased min-h-screen flex flex-col selection:bg-light-primary-container selection:text-light-on-primary-container">
         <SiteChrome>{children}</SiteChrome>
       </body>
     </html>

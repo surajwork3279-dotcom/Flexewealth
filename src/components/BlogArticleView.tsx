@@ -28,19 +28,19 @@ export function BlogArticleView({
         <header className="bg-light-surface py-12 md:py-16 border-b border-light-outline-variant">
           <div className="max-w-4xl mx-auto px-5 md:px-page-margin flex flex-col gap-5">
             {isPreview ? (
-              <span className="inline-flex items-center gap-1.5 font-label text-label-md text-light-on-surface-variant w-fit">
+              <span className="inline-flex items-center gap-1.5 font-label text-label-md text-light-primary w-fit">
                 <span
                   className="material-symbols-outlined text-[16px]"
                   aria-hidden="true"
                 >
                   arrow_back
                 </span>
-                <span>Back to Flexwealth Journal</span>
+                <span>Back to Flexewealth Journal</span>
               </span>
             ) : (
               <Link
                 href="/blogs"
-                className="inline-flex items-center gap-1.5 font-label text-label-md text-light-on-surface-variant hover:text-light-primary transition-colors duration-state-change w-fit"
+                className="inline-flex items-center gap-1.5 font-label text-label-md text-light-primary hover:text-light-primary-hover transition-colors duration-state-change w-fit"
               >
                 <span
                   className="material-symbols-outlined text-[16px]"
@@ -48,7 +48,7 @@ export function BlogArticleView({
                 >
                   arrow_back
                 </span>
-                <span>Back to Flexwealth Journal</span>
+                <span>Back to Flexewealth Journal</span>
               </Link>
             )}
 
@@ -207,11 +207,11 @@ export function BlogArticleView({
 
       {/* Related Articles */}
       {!isPreview && relatedPosts.length > 0 && (
-        <section className="bg-light-surface-container-low py-14 md:py-16 border-t border-light-outline-variant">
+        <section className="bg-light-surface-container-low py-section-sm lg:py-section-lg border-t border-light-outline-variant">
           <div className="max-w-4xl mx-auto px-5 md:px-page-margin">
             <div className="flex items-center justify-between gap-4 mb-8">
               <h2 className="font-headline text-headline-sm text-light-on-surface">
-                More from the Flexwealth Journal
+                More from the Flexewealth Journal
               </h2>
               <Link
                 href="/blogs"
@@ -224,7 +224,7 @@ export function BlogArticleView({
               {relatedPosts.slice(0, 2).map((related) => (
                 <article
                   key={related.slug}
-                  className="rounded-md bg-light-surface border border-light-outline-variant p-6 flex flex-col justify-between gap-4"
+                  className="rounded-lg bg-light-surface border border-light-outline-variant p-6 flex flex-col justify-between gap-4"
                 >
                   <div className="flex flex-col gap-2.5">
                     <div className="flex items-center justify-between gap-2">

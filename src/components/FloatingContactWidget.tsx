@@ -1,5 +1,6 @@
 "use client";
 
+import { usePathname } from "next/navigation";
 import { useCallback, useEffect, useRef, useState } from "react";
 
 const AUTO_COLLAPSE_MS = 5000;
@@ -12,7 +13,9 @@ function sanitizeDigits(value: string | undefined, fallback: string): string {
 }
 
 export function FloatingContactWidget() {
+  const pathname = usePathname();
   const [isOpen, setIsOpen] = useState(false);
+  const containerRef = useRef<HTMLDivElement | null>(null);
   const timerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const isHoveringRef = useRef(false);
 
@@ -45,6 +48,12 @@ export function FloatingContactWidget() {
     }, AUTO_COLLAPSE_MS);
   }, [clearCollapseTimer]);
 
+  // Collapse immediately on route change
+  useEffect(() => {
+    clearCollapseTimer();
+    setIsOpen(false);
+  }, [pathname, clearCollapseTimer]);
+
   // Start / clear the 5s auto-collapse timer whenever isOpen changes
   useEffect(() => {
     if (isOpen && !isHoveringRef.current) {
@@ -57,18 +66,38 @@ export function FloatingContactWidget() {
     };
   }, [isOpen, startCollapseTimer, clearCollapseTimer]);
 
-  // Allow dismissing with Escape key
+  // Escape key & click-outside collapse
   useEffect(() => {
     if (!isOpen) return;
+
     const handleKeyDown = (e: KeyboardEvent) => {
       if (e.key === "Escape") {
         clearCollapseTimer();
         setIsOpen(false);
       }
     };
+
+    const handleMouseDown = (e: MouseEvent) => {
+      if (
+        containerRef.current &&
+        !containerRef.current.contains(e.target as Node)
+      ) {
+        clearCollapseTimer();
+        setIsOpen(false);
+      }
+    };
+
     window.addEventListener("keydown", handleKeyDown);
-    return () => window.removeEventListener("keydown", handleKeyDown);
+    document.addEventListener("mousedown", handleMouseDown);
+    return () => {
+      window.removeEventListener("keydown", handleKeyDown);
+      document.removeEventListener("mousedown", handleMouseDown);
+    };
   }, [isOpen, clearCollapseTimer]);
+
+  if (pathname?.startsWith("/admin")) {
+    return null;
+  }
 
   const handleToggle = () => {
     setIsOpen((prev) => {
@@ -95,7 +124,6 @@ export function FloatingContactWidget() {
   };
 
   const handleChildClick = () => {
-    // Restart timer cleanly after interacting with a child action
     if (isOpen) {
       startCollapseTimer();
     }
@@ -103,7 +131,8 @@ export function FloatingContactWidget() {
 
   return (
     <div
-      className="fixed bottom-6 right-6 z-50 flex flex-col items-end gap-3"
+      ref={containerRef}
+      className="fixed bottom-5 right-5 sm:bottom-6 sm:right-6 z-50 flex flex-col items-end gap-3"
       onMouseEnter={handlePointerEnter}
       onMouseLeave={handlePointerLeave}
     >
@@ -187,7 +216,7 @@ export function FloatingContactWidget() {
         aria-label="Contact options"
         aria-expanded={isOpen}
         aria-controls="floating-contact-actions"
-        className="inline-flex items-center justify-center w-14 h-14 rounded-full bg-light-primary text-light-on-primary shadow-md transition-[background-color,transform] duration-state-change ease-state-change hover:bg-light-primary-hover focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary"
+        className="inline-flex items-center justify-center w-12 h-12 sm:w-14 sm:h-14 rounded-full bg-light-primary hover:bg-light-primary-hover text-light-on-primary shadow-md transition-[background-color,transform] duration-state-change ease-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary"
       >
         <span
           className={`material-symbols-outlined text-[24px] transition-transform duration-state-change ease-state-change ${

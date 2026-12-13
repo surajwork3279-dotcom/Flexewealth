@@ -12,10 +12,11 @@ import { getPublishedBlogs } from "@/lib/blogs/storage";
 
 export default async function HomePage() {
   const publishedBlogs = await getPublishedBlogs();
+
   return (
     <main id="top" className="flex-1">
       {/* Section 1: Hero Section */}
-      <section className="relative w-full min-h-[calc(100svh-7.25rem)] flex items-center justify-center overflow-hidden bg-light-surface py-16 md:py-24 border-b border-light-outline-variant">
+      <section className="relative w-full md:min-h-[calc(100svh-7.25rem)] flex items-center justify-center overflow-hidden bg-light-surface pt-10 pb-24 md:py-24 border-b border-light-outline-variant">
         <img
           src="/images/hero-bg.png"
           alt=""
@@ -23,22 +24,12 @@ export default async function HomePage() {
           className="absolute inset-0 w-full h-full object-cover object-center opacity-25 pointer-events-none"
         />
         <div className="relative z-10 w-full max-w-5xl mx-auto px-5 md:px-page-margin text-center flex flex-col items-center gap-6">
-          <div className="flex items-center justify-center gap-2.5">
-            <span
-              data-component-id="badge-dot"
-              data-component-type="badge"
-              data-component-variant="dot"
-              role="status"
-              aria-label="Active Practice"
-              className="inline-block w-2 h-2 rounded-full bg-light-primary"
-            />
-            <p
-              className="font-label text-label-md tracking-wider uppercase text-light-primary"
-              data-design-text-token="label-md"
-            >
-              REAL ESTATE PORTFOLIO MANAGEMENT • GURGAON &amp; DELHI NCR
-            </p>
-          </div>
+          <span
+            className="inline-flex items-center px-3 py-1 rounded-full bg-light-primary-container text-light-on-primary-container font-label text-label-md"
+            data-design-text-token="label-md"
+          >
+            Real Estate Portfolio Management · Gurugram &amp; Delhi NCR
+          </span>
 
           <h1
             className="font-headline text-display-lg-mobile md:text-display-lg text-light-on-surface text-balance max-w-4xl"
@@ -52,7 +43,7 @@ export default async function HomePage() {
             className="font-body text-body-lg text-light-on-surface-variant max-w-2xl text-pretty"
             data-design-text-token="body-lg"
           >
-            Flexwealth advises Family Offices, HNIs, Private Investors, and
+            Flexewealth advises Family Offices, HNIs, Private Investors, and
             Corporates on strategic real estate investments, yield monetization,
             and end-to-end asset stewardship—turning physical real estate into a
             compounding, hands-free financial asset.
@@ -65,7 +56,7 @@ export default async function HomePage() {
               data-component-id="button-with-icon"
               data-component-type="button"
               data-component-variant="with-icon"
-              className="inline-flex items-center justify-center gap-2 rounded bg-light-primary text-light-on-primary px-6 py-3.5 font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-light-primary-hover focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary"
+              className="inline-flex items-center justify-center gap-2 rounded bg-light-primary hover:bg-light-primary-hover text-light-on-primary px-6 py-3 min-h-11 font-label text-label-lg transition-colors duration-state-change ease-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary"
             >
               <span
                 className="material-symbols-outlined text-[18px]"
@@ -84,13 +75,13 @@ export default async function HomePage() {
       {/* Section 2: Who We Serve */}
       <ClientMandatesSection />
 
-      {/* Section 3: Core Services (The Three Pillars of Flexwealth) */}
+      {/* Section 3: Core Services (The Three Pillars of Flexewealth) */}
       <section
         id="services"
-        className="bg-light-surface py-16 md:py-section-lg border-b border-light-outline-variant"
+        className="bg-light-surface py-section-sm lg:py-section-lg border-b border-light-outline-variant"
       >
         <div className="max-w-7xl mx-auto px-5 md:px-page-margin">
-          <div className="max-w-3xl mb-14 flex flex-col gap-3">
+          <div className="max-w-3xl mb-12 flex flex-col gap-3">
             <p
               className="font-label text-label-md tracking-wider uppercase text-light-primary"
               data-design-text-token="label-md"
@@ -151,12 +142,14 @@ export default async function HomePage() {
                       key={item.title}
                       className="rounded-md bg-light-surface-container-low border border-light-outline-variant p-5 flex gap-4"
                     >
-                      <span
-                        className="material-symbols-outlined text-[22px] text-light-primary shrink-0 mt-0.5"
-                        aria-hidden="true"
-                      >
-                        {item.icon}
-                      </span>
+                      <div className="w-10 h-10 rounded bg-light-primary-container text-light-primary flex items-center justify-center shrink-0">
+                        <span
+                          className="material-symbols-outlined text-[20px]"
+                          aria-hidden="true"
+                        >
+                          {item.icon}
+                        </span>
+                      </div>
                       <div className="flex flex-col gap-1">
                         <h4
                           className="font-title text-title-md text-light-on-surface"
@@ -185,7 +178,7 @@ export default async function HomePage() {
       {/* Asset Classes We Manage */}
       <section
         id="asset-classes"
-        className="bg-light-surface py-16 md:py-section-lg border-b border-light-outline-variant"
+        className="bg-light-surface-container-low py-section-sm lg:py-section-lg border-b border-light-outline-variant"
       >
         <div className="max-w-7xl mx-auto px-5 md:px-page-margin">
           <div className="max-w-3xl mb-12 flex flex-col gap-3">
@@ -230,10 +223,10 @@ export default async function HomePage() {
         </div>
       </section>
 
-      {/* Section 4: Why Flexwealth */}
+      {/* Section 4: Why Flexewealth */}
       <section
         id="why-flexwealth"
-        className="bg-light-surface-container-low py-16 md:py-section-lg border-b border-light-outline-variant"
+        className="bg-light-surface py-section-sm lg:py-section-lg border-b border-light-outline-variant"
       >
         <div className="max-w-7xl mx-auto px-5 md:px-page-margin">
           <div className="max-w-3xl mb-12 flex flex-col gap-3">
@@ -241,7 +234,7 @@ export default async function HomePage() {
               className="font-label text-label-md tracking-wider uppercase text-light-primary"
               data-design-text-token="label-md"
             >
-              WHY FLEXWEALTH
+              WHY FLEXEWEALTH
             </p>
             <h2
               className="font-headline text-headline-lg-mobile md:text-headline-lg text-light-on-surface text-balance"
@@ -255,7 +248,7 @@ export default async function HomePage() {
             >
               Most real estate agencies focus on closing as many deals as
               possible, pushing whatever properties pay the highest commission.
-              Flexwealth works the opposite way:{" "}
+              Flexewealth works the opposite way:{" "}
               <strong className="font-semibold text-light-on-surface">
                 personal, long-term care for your properties
               </strong>
@@ -268,15 +261,17 @@ export default async function HomePage() {
             {WHY_FLEXWEALTH.map((item) => (
               <article
                 key={item.title}
-                className="rounded-md bg-light-surface border border-light-outline-variant p-7 flex flex-col gap-3 h-full"
+                className="rounded-lg bg-light-surface border border-light-outline-variant p-6 flex flex-col gap-4 h-full"
               >
-                <div className="flex items-center gap-3">
-                  <span
-                    className="material-symbols-outlined text-[22px] text-light-primary"
-                    aria-hidden="true"
-                  >
-                    {item.icon}
-                  </span>
+                <div className="flex items-center gap-3.5">
+                  <div className="w-10 h-10 rounded bg-light-primary-container text-light-primary flex items-center justify-center shrink-0">
+                    <span
+                      className="material-symbols-outlined text-[20px]"
+                      aria-hidden="true"
+                    >
+                      {item.icon}
+                    </span>
+                  </div>
                   <h3
                     className="font-title text-title-lg text-light-on-surface"
                     data-design-text-token="title-lg"
@@ -309,7 +304,7 @@ export default async function HomePage() {
       {/* Section 5: Meet the Principal, Vision & Mission */}
       <section
         id="principal"
-        className="bg-light-surface py-16 md:py-section-lg border-b border-light-outline-variant"
+        className="bg-light-surface-container-low py-section-sm lg:py-section-lg border-b border-light-outline-variant"
       >
         <div className="max-w-7xl mx-auto px-5 md:px-page-margin">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
@@ -324,12 +319,12 @@ export default async function HomePage() {
                 <div className="bg-light-surface-container-low p-3 pb-0">
                   <img
                     src="/images/principal-suraj-sharma.jpg"
-                    alt="Suraj Sharma, Founder and Principal Portfolio Manager at Flexwealth"
+                    alt="Suraj Sharma, Founder and Principal Portfolio Manager at Flexewealth"
                     className="w-full aspect-[3/4] object-cover object-top rounded-t-md"
                   />
                 </div>
                 <div className="p-6 flex flex-col gap-4">
-                  <header className="flex flex-col gap-1">
+                  <div className="flex flex-col gap-1">
                     <h3
                       className="font-headline text-headline-sm text-light-on-surface"
                       data-design-text-token="headline-sm"
@@ -340,7 +335,7 @@ export default async function HomePage() {
                       className="font-title text-title-md text-light-primary"
                       data-design-text-token="title-md"
                     >
-                      Founder &amp; Principal Portfolio Manager, Flexwealth
+                      Founder &amp; Principal Portfolio Manager, Flexewealth
                     </p>
                     <p
                       className="font-body text-body-sm text-light-on-surface-variant flex items-center gap-1.5 mt-1"
@@ -352,10 +347,10 @@ export default async function HomePage() {
                       >
                         location_on
                       </span>
-                      Gurgaon, Delhi NCR
+                      Gurugram, Delhi NCR
                     </p>
-                  </header>
-                  <footer className="pt-4 border-t border-light-outline-variant flex flex-wrap items-center gap-4">
+                  </div>
+                  <div className="pt-4 border-t border-light-outline-variant flex flex-wrap items-center gap-4">
                     <a
                       href="https://www.linkedin.com/company/flexettle"
                       target="_blank"
@@ -386,7 +381,7 @@ export default async function HomePage() {
                         Book a Video Call with Suraj
                       </span>
                     </a>
-                  </footer>
+                  </div>
                 </div>
               </article>
             </div>
@@ -408,7 +403,7 @@ export default async function HomePage() {
                 </h2>
               </div>
 
-              <blockquote className="rounded-md bg-light-surface-container-low border border-light-outline-variant p-7 flex flex-col gap-5">
+              <blockquote className="rounded-md bg-light-surface border border-light-outline-variant p-7 flex flex-col gap-5">
                 <p
                   className="font-body text-body-lg text-light-on-surface text-pretty"
                   data-design-text-token="body-lg"
@@ -423,14 +418,15 @@ export default async function HomePage() {
                   className="font-body text-body-lg text-light-on-surface text-pretty"
                   data-design-text-token="body-lg"
                 >
-                  I started <strong className="font-semibold">Flexwealth</strong>{" "}
-                  to bring institutional discipline and personal accountability
-                  to private and corporate real estate portfolios. Whether we
-                  are evaluating your very first commercial acquisition,
-                  structuring a &apos;Leased-to-Divest&apos; exit, or overseeing
-                  the day-to-day upkeep of a prime asset, my commitment is
-                  simple: I treat every square foot in your portfolio with the
-                  exact rigor, caution, and ambition I apply to my own capital.
+                  I started{" "}
+                  <strong className="font-semibold">Flexewealth</strong> to
+                  bring institutional discipline and personal accountability to
+                  private and corporate real estate portfolios. Whether we are
+                  evaluating your very first commercial acquisition, structuring
+                  a &apos;Leased-to-Divest&apos; exit, or overseeing the
+                  day-to-day upkeep of a prime asset, my commitment is simple: I
+                  treat every square foot in your portfolio with the exact
+                  rigor, caution, and ambition I apply to my own capital.
                 </p>
                 <p
                   className="font-body text-body-lg text-light-on-surface text-pretty"
@@ -440,29 +436,31 @@ export default async function HomePage() {
                   dedicated execution. I invite you to schedule a private video
                   call so we can discuss your portfolio goals directly.”
                 </p>
-                <footer className="pt-3 border-t border-light-outline-variant">
+                <div className="pt-3 border-t border-light-outline-variant">
                   <p
                     className="font-title text-title-md text-light-on-surface"
                     data-design-text-token="title-md"
                   >
                     — Suraj Sharma,{" "}
                     <span className="font-normal text-light-on-surface-variant">
-                      Founder, Flexwealth
+                      Founder, Flexewealth
                     </span>
                   </p>
-                </footer>
+                </div>
               </blockquote>
 
               {/* Vision & Mission Side-by-Side Cards */}
               <div className="grid grid-cols-1 md:grid-cols-2 gap-6 pt-2 items-stretch">
-                <article className="rounded-md bg-light-surface border border-light-outline-variant p-6 flex flex-col gap-2.5 h-full">
-                  <div className="flex items-center gap-2">
-                    <span
-                      className="material-symbols-outlined text-[20px] text-light-primary"
-                      aria-hidden="true"
-                    >
-                      visibility
-                    </span>
+                <article className="rounded-lg bg-light-surface border border-light-outline-variant p-6 flex flex-col gap-3 h-full">
+                  <div className="flex items-center gap-3">
+                    <div className="w-10 h-10 rounded bg-light-primary-container text-light-primary flex items-center justify-center shrink-0">
+                      <span
+                        className="material-symbols-outlined text-[20px]"
+                        aria-hidden="true"
+                      >
+                        visibility
+                      </span>
+                    </div>
                     <h3
                       className="font-title text-title-lg text-light-on-surface"
                       data-design-text-token="title-lg"
@@ -482,14 +480,16 @@ export default async function HomePage() {
                   </p>
                 </article>
 
-                <article className="rounded-md bg-light-surface border border-light-outline-variant p-6 flex flex-col gap-2.5 h-full">
-                  <div className="flex items-center gap-2">
-                    <span
-                      className="material-symbols-outlined text-[20px] text-light-primary"
-                      aria-hidden="true"
-                    >
-                      compass_calibration
-                    </span>
+                <article className="rounded-lg bg-light-surface border border-light-outline-variant p-6 flex flex-col gap-3 h-full">
+                  <div className="flex items-center gap-3">
+                    <div className="w-10 h-10 rounded bg-light-primary-container text-light-primary flex items-center justify-center shrink-0">
+                      <span
+                        className="material-symbols-outlined text-[20px]"
+                        aria-hidden="true"
+                      >
+                        compass_calibration
+                      </span>
+                    </div>
                     <h3
                       className="font-title text-title-lg text-light-on-surface"
                       data-design-text-token="title-lg"
@@ -532,7 +532,7 @@ export default async function HomePage() {
                 className="font-body text-body-md text-light-on-surface-variant text-pretty"
                 data-design-text-token="body-md"
               >
-                Led by Suraj Sharma, Flexwealth draws institutional market
+                Led by Suraj Sharma, Flexewealth draws institutional market
                 intelligence and operational rigor from two established sister
                 businesses in the Flex Family.
               </p>
@@ -545,23 +545,17 @@ export default async function HomePage() {
                   data-component-id="card-elevated"
                   data-component-type="card"
                   data-component-variant="elevated"
-                  className={`rounded-md p-6 flex flex-col justify-between gap-4 h-full border ${
+                  className={`rounded-lg p-6 flex flex-col justify-between gap-4 h-full border bg-light-surface ${
                     pillar.featured
-                      ? "bg-light-surface border-light-primary"
-                      : "bg-light-surface-container-low border-light-outline-variant"
+                      ? "border-light-primary"
+                      : "border-light-outline-variant hover:border-light-primary transition-colors duration-state-change"
                   }`}
                 >
                   <div className="flex flex-col gap-3">
                     <div className="flex items-center justify-between gap-3">
-                      <div
-                        className={`w-10 h-10 rounded flex items-center justify-center ${
-                          pillar.featured
-                            ? "bg-light-primary-container text-light-on-primary-container"
-                            : "bg-light-surface border border-light-outline-variant text-light-primary"
-                        }`}
-                      >
+                      <div className="w-10 h-10 rounded bg-light-primary-container text-light-primary flex items-center justify-center shrink-0">
                         <span
-                          className="material-symbols-outlined text-[22px]"
+                          className="material-symbols-outlined text-[20px]"
                           aria-hidden="true"
                         >
                           {pillar.icon}
@@ -571,7 +565,7 @@ export default async function HomePage() {
                         className={`inline-flex items-center rounded-full px-3 py-1 font-label text-label-md ${
                           pillar.featured
                             ? "bg-light-primary-container text-light-on-primary-container"
-                            : "bg-light-surface border border-light-outline-variant text-light-on-surface-variant"
+                            : "bg-light-surface-container-low border border-light-outline-variant text-light-on-surface-variant"
                         }`}
                         data-design-text-token="label-md"
                       >
@@ -591,7 +585,7 @@ export default async function HomePage() {
                       {pillar.description}
                     </p>
                   </div>
-                  <footer className="pt-4 border-t border-light-outline-variant">
+                  <div className="pt-4 border-t border-light-outline-variant">
                     <a
                       href={pillar.href}
                       target={pillar.featured ? undefined : "_blank"}
@@ -608,7 +602,7 @@ export default async function HomePage() {
                         open_in_new
                       </span>
                     </a>
-                  </footer>
+                  </div>
                 </article>
               ))}
             </div>
@@ -619,7 +613,7 @@ export default async function HomePage() {
       {/* Section 7: Book a Video Call */}
       <section
         id="book-call"
-        className="bg-light-surface py-16 md:py-section-lg border-b border-light-outline-variant"
+        className="bg-light-surface py-section-sm lg:py-section-lg border-b border-light-outline-variant"
       >
         <div className="max-w-7xl mx-auto px-5 md:px-page-margin">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
@@ -669,7 +663,7 @@ export default async function HomePage() {
       {/* Section 8: Frequently Asked Questions */}
       <section
         id="faqs"
-        className="bg-light-surface-container-low py-16 md:py-section-lg"
+        className="bg-light-surface-container-low py-section-sm lg:py-section-lg border-b border-light-outline-variant"
       >
         <div className="max-w-4xl mx-auto px-5 md:px-page-margin">
           <div className="mb-10 flex flex-col gap-3">
