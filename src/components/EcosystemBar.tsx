@@ -2,7 +2,7 @@ import { ECOSYSTEM_URLS } from "@/data/content";
 
 export function EcosystemBar() {
   return (
-    <div className="bg-light-surface-container-low border-b border-light-outline-variant">
+    <div className="hidden md:block bg-light-surface-container-low border-b border-light-outline-variant">
       <div className="max-w-7xl mx-auto px-5 md:px-page-margin py-2 flex flex-wrap items-center justify-between gap-x-6 gap-y-1.5">
         {/* Flexettle Ecosystem Sister Verticals */}
         <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
