@@ -1,6 +1,8 @@
 import type { MetadataRoute } from "next";
 import { getPublishedBlogs } from "@/lib/blogs/storage";
 
+export const dynamic = "force-dynamic";
+
 const SITE_URL = (
   process.env.NEXT_PUBLIC_SITE_URL?.trim() || "https://flexewealth.com"
 ).replace(/\/+$/, "");

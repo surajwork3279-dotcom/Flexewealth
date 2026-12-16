@@ -28,6 +28,6 @@ Flexewealth (A Flexettle Initiative · Gangaur Realtech and Relocations Pvt Ltd)
 
 ## Flex Family Ecosystem
 
-- [Flexettle](https://flexettle.vercel.app/): Corporate Real Estate Advisory for multinational enterprises and expatriate leaders across Gurugram & Delhi NCR.
-- [Flexespaces](https://flexespace.vercel.app/): Managed Coworking & Coliving Spaces operations arm.
+- [Flexettle](https://flexettle.com/): Corporate Real Estate Advisory for multinational enterprises and expatriate leaders across Gurugram & Delhi NCR.
+- [Flexespaces](https://flexespaces.com/): Managed Coworking & Coliving Spaces operations arm.
 - [Flexewealth](https://flexewealth.com/): Private & Corporate Real Estate Portfolio Management.

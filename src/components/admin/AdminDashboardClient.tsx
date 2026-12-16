@@ -25,8 +25,7 @@ interface ToastMessage {
 }
 
 const STORAGE_LABELS: Record<StorageMode, string> = {
-  "neon-postgres": "Neon Postgres",
-  "vercel-blob": "Vercel Blob",
+  postgresql: "PostgreSQL",
   "local-json": "Local JSON",
 };
 

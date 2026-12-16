@@ -74,8 +74,8 @@ export const WHATSAPP_URL =
   "https://api.whatsapp.com/send?phone=919899557876&text=Hi+there%2C+I+want+to+know+about+your+services%21";
 
 export const ECOSYSTEM_URLS = {
-  flexettle: "https://flexettle.vercel.app/",
-  flexespace: "https://flexespace.vercel.app/",
+  flexettle: "https://flexettle.com/",
+  flexespace: "https://flexespaces.com/",
   flexwealth: "https://flexewealth.com/",
 } as const;
 

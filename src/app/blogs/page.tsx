@@ -3,6 +3,8 @@ import Link from "next/link";
 import { BlogsCatalogClient } from "@/components/BlogsCatalogClient";
 import { getPublishedBlogs } from "@/lib/blogs/storage";
 
+export const dynamic = "force-dynamic";
+
 export const metadata: Metadata = {
   title: "Flexewealth Journal & Blogs — Insights | Gurugram & Delhi NCR",
   description:

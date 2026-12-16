@@ -1,8 +1,7 @@
 import crypto from "crypto";
 import fs from "fs/promises";
 import path from "path";
-import { neon } from "@neondatabase/serverless";
-import { list, put } from "@vercel/blob";
+import { Pool } from "pg";
 import { revalidatePath, revalidateTag, unstable_cache } from "next/cache";
 import { SEED_BLOG_POSTS } from "./seed";
 import {
@@ -18,83 +17,121 @@ import {
 
 export const BLOGS_CACHE_TAG = "blogs";
 const LOCAL_DATA_FILE = path.join(process.cwd(), "data", "blogs.json");
-const BLOB_DATA_PATHNAME = "flexwealth-cms/blogs.json";
 
-export type StorageMode = "neon-postgres" | "vercel-blob" | "local-json";
-
-export function getStorageMode(): StorageMode {
-  if (process.env.DATABASE_URL?.trim() || process.env.POSTGRES_URL?.trim()) {
-    return "neon-postgres";
-  }
-  if (process.env.BLOB_READ_WRITE_TOKEN?.trim()) {
-    return "vercel-blob";
-  }
-  return "local-json";
-}
+export type StorageMode = "postgresql" | "local-json";
 
 function getPostgresUrl(): string | null {
-  return process.env.DATABASE_URL?.trim() || process.env.POSTGRES_URL?.trim() || null;
+  return (
+    process.env.DATABASE_URL?.trim() ||
+    process.env.POSTGRES_URL?.trim() ||
+    null
+  );
 }
 
-let pgSchemaReady = false;
+export function getStorageMode(): StorageMode {
+  return getPostgresUrl() ? "postgresql" : "local-json";
+}
 
-function getSqlClient() {
-  const url = getPostgresUrl();
-  if (!url) {
-    throw new Error("DATABASE_URL is not configured.");
+// Lazy singleton pg Pool (safe at build time when DATABASE_URL is unset)
+const globalForPg = globalThis as unknown as {
+  __flexewealthPgPool?: Pool;
+  __flexewealthPgInitPromise?: Promise<void>;
+};
+
+function getPool(): Pool {
+  if (!globalForPg.__flexewealthPgPool) {
+    const connectionString = getPostgresUrl();
+    if (!connectionString) {
+      throw new Error("DATABASE_URL is not configured.");
+    }
+    globalForPg.__flexewealthPgPool = new Pool({
+      connectionString,
+      max: 10,
+      idleTimeoutMillis: 30000,
+      connectionTimeoutMillis: 10000,
+    });
   }
-  return neon(url);
+  return globalForPg.__flexewealthPgPool;
 }
 
 async function ensurePostgresTable(): Promise<void> {
-  if (pgSchemaReady) return;
-  const sql = getSqlClient();
-  await sql`
-    CREATE TABLE IF NOT EXISTS flexwealth_blogs (
-      id TEXT PRIMARY KEY,
-      title TEXT NOT NULL,
-      slug TEXT NOT NULL UNIQUE,
-      status TEXT NOT NULL DEFAULT 'draft',
-      featured BOOLEAN NOT NULL DEFAULT FALSE,
-      cover_image TEXT NOT NULL DEFAULT '',
-      excerpt TEXT NOT NULL DEFAULT '',
-      author TEXT NOT NULL DEFAULT 'Suraj Sharma',
-      author_role TEXT NOT NULL DEFAULT 'Founder & Principal Portfolio Manager',
-      category TEXT NOT NULL DEFAULT 'Real Estate Investments',
-      tags JSONB NOT NULL DEFAULT '[]'::jsonb,
-      read_time TEXT NOT NULL DEFAULT '4 min read',
-      publish_date TEXT NOT NULL,
-      meta_title TEXT NOT NULL DEFAULT '',
-      meta_description TEXT NOT NULL DEFAULT '',
-      content TEXT NOT NULL DEFAULT '',
-      faqs JSONB NOT NULL DEFAULT '[]'::jsonb,
-      created_at TEXT NOT NULL,
-      updated_at TEXT NOT NULL
-    )
-  `;
-
-  const countRows = await sql`SELECT COUNT(*)::int AS cnt FROM flexwealth_blogs`;
-  const count = Number(countRows[0]?.cnt ?? 0);
-  if (count === 0) {
-    for (const post of SEED_BLOG_POSTS) {
-      await sql`
-        INSERT INTO flexwealth_blogs (
-          id, title, slug, status, featured, cover_image, excerpt,
-          author, author_role, category, tags, read_time, publish_date,
-          meta_title, meta_description, content, faqs, created_at, updated_at
-        ) VALUES (
-          ${post.id}, ${post.title}, ${post.slug}, ${post.status}, ${post.featured},
-          ${post.coverImage}, ${post.excerpt}, ${post.author}, ${post.authorRole},
-          ${post.category}, ${JSON.stringify(post.tags)}::jsonb, ${post.readTime},
-          ${post.publishDate}, ${post.metaTitle}, ${post.metaDescription},
-          ${post.content}, ${JSON.stringify(post.faqs)}::jsonb,
-          ${post.createdAt}, ${post.updatedAt}
+  if (!globalForPg.__flexewealthPgInitPromise) {
+    globalForPg.__flexewealthPgInitPromise = (async () => {
+      const pool = getPool();
+      await pool.query(`
+        CREATE TABLE IF NOT EXISTS flexwealth_blogs (
+          id TEXT PRIMARY KEY,
+          title TEXT NOT NULL,
+          slug TEXT NOT NULL UNIQUE,
+          status TEXT NOT NULL DEFAULT 'draft',
+          featured BOOLEAN NOT NULL DEFAULT FALSE,
+          cover_image TEXT NOT NULL DEFAULT '',
+          excerpt TEXT NOT NULL DEFAULT '',
+          author TEXT NOT NULL DEFAULT 'Suraj Sharma',
+          author_role TEXT NOT NULL DEFAULT 'Founder & Principal Portfolio Manager',
+          category TEXT NOT NULL DEFAULT 'Real Estate Investments',
+          tags JSONB NOT NULL DEFAULT '[]'::jsonb,
+          read_time TEXT NOT NULL DEFAULT '4 min read',
+          publish_date TEXT NOT NULL,
+          meta_title TEXT NOT NULL DEFAULT '',
+          meta_description TEXT NOT NULL DEFAULT '',
+          content TEXT NOT NULL DEFAULT '',
+          faqs JSONB NOT NULL DEFAULT '[]'::jsonb,
+          created_at TEXT NOT NULL,
+          updated_at TEXT NOT NULL
         )
-        ON CONFLICT (id) DO NOTHING
-      `;
-    }
+      `);
+
+      const { rows } = await pool.query<{ cnt: number }>(
+        "SELECT COUNT(*)::int AS cnt FROM flexwealth_blogs"
+      );
+      const count = Number(rows[0]?.cnt ?? 0);
+      if (count === 0) {
+        for (const post of SEED_BLOG_POSTS) {
+          await pool.query(
+            `
+            INSERT INTO flexwealth_blogs (
+              id, title, slug, status, featured, cover_image, excerpt,
+              author, author_role, category, tags, read_time, publish_date,
+              meta_title, meta_description, content, faqs, created_at, updated_at
+            ) VALUES (
+              $1, $2, $3, $4, $5,
+              $6, $7, $8, $9, $10,
+              $11::jsonb, $12, $13, $14, $15,
+              $16, $17::jsonb, $18, $19
+            )
+            ON CONFLICT (id) DO NOTHING
+            `,
+            [
+              post.id,
+              post.title,
+              post.slug,
+              post.status,
+              post.featured,
+              post.coverImage,
+              post.excerpt,
+              post.author,
+              post.authorRole,
+              post.category,
+              JSON.stringify(post.tags),
+              post.readTime,
+              post.publishDate,
+              post.metaTitle,
+              post.metaDescription,
+              post.content,
+              JSON.stringify(post.faqs),
+              post.createdAt,
+              post.updatedAt,
+            ]
+          );
+        }
+      }
+    })().catch((err) => {
+      globalForPg.__flexewealthPgInitPromise = undefined;
+      throw err;
+    });
   }
-  pgSchemaReady = true;
+  await globalForPg.__flexewealthPgInitPromise;
 }
 
 function mapPgRow(row: Record<string, unknown>): BlogPost {
@@ -154,7 +191,7 @@ function sortBlogs(posts: BlogPost[]): BlogPost[] {
   });
 }
 
-// ---------- Local JSON Adapter ----------
+// ---------- Local JSON Fallback Adapter (Dev Only when DATABASE_URL is unset) ----------
 async function readLocalBlogs(): Promise<BlogPost[]> {
   try {
     const raw = await fs.readFile(LOCAL_DATA_FILE, "utf8");
@@ -163,7 +200,6 @@ async function readLocalBlogs(): Promise<BlogPost[]> {
       return sortBlogs(parsed);
     }
   } catch {
-    // Seed local JSON on first run if filesystem is writable
     try {
       await fs.mkdir(path.dirname(LOCAL_DATA_FILE), { recursive: true });
       await fs.writeFile(
@@ -172,66 +208,33 @@ async function readLocalBlogs(): Promise<BlogPost[]> {
         "utf8"
       );
     } catch {
-      // Read-only filesystem (e.g., Vercel without DB/Blob env vars)
+      // Fall back to in-memory seed if filesystem is not writable
     }
   }
   return sortBlogs(SEED_BLOG_POSTS);
 }
 
 async function writeLocalBlogs(posts: BlogPost[]): Promise<void> {
-  try {
-    await fs.mkdir(path.dirname(LOCAL_DATA_FILE), { recursive: true });
-    await fs.writeFile(LOCAL_DATA_FILE, JSON.stringify(posts, null, 2), "utf8");
-  } catch (err) {
-    const code = (err as NodeJS.ErrnoException)?.code;
-    if (code === "EROFS" || code === "EACCES" || code === "EPERM") {
-      throw new Error(
-        "Read-only production filesystem detected. Connect Neon Postgres (DATABASE_URL) or Vercel Blob (BLOB_READ_WRITE_TOKEN) in your Vercel Project Environment Variables to persist blog updates."
-      );
-    }
-    throw err;
-  }
+  await fs.mkdir(path.dirname(LOCAL_DATA_FILE), { recursive: true });
+  await fs.writeFile(LOCAL_DATA_FILE, JSON.stringify(posts, null, 2), "utf8");
 }
 
-// ---------- Vercel Blob JSON Adapter ----------
-async function readBlobBlogs(): Promise<BlogPost[]> {
-  const { blobs } = await list({ prefix: BLOB_DATA_PATHNAME });
-  const match = blobs.find((b) => b.pathname === BLOB_DATA_PATHNAME);
-  if (!match) {
-    await writeBlobBlogs(SEED_BLOG_POSTS);
-    return sortBlogs(SEED_BLOG_POSTS);
-  }
-  const res = await fetch(match.url, { cache: "no-store" });
-  if (!res.ok) {
-    return sortBlogs(SEED_BLOG_POSTS);
-  }
-  const parsed = (await res.json()) as BlogPost[];
-  return Array.isArray(parsed) ? sortBlogs(parsed) : sortBlogs(SEED_BLOG_POSTS);
-}
-
-async function writeBlobBlogs(posts: BlogPost[]): Promise<void> {
-  await put(BLOB_DATA_PATHNAME, JSON.stringify(posts, null, 2), {
-    access: "public",
-    addRandomSuffix: false,
-    allowOverwrite: true,
-    contentType: "application/json",
-  });
-}
-
-// ---------- Unified Raw Operations ----------
+// ---------- Unified Operations ----------
 export async function listAllBlogsUncached(): Promise<BlogPost[]> {
-  const mode = getStorageMode();
-  if (mode === "neon-postgres") {
-    await ensurePostgresTable();
-    const sql = getSqlClient();
-    const rows = await sql`
-      SELECT * FROM flexwealth_blogs
-      ORDER BY publish_date DESC, updated_at DESC
-    `;
-    return rows.map((r) => mapPgRow(r as Record<string, unknown>));
-  }
-  if (mode === "vercel-blob") {
-    return readBlobBlogs();
+  if (getStorageMode() === "postgresql") {
+    try {
+      await ensurePostgresTable();
+      const pool = getPool();
+      const { rows } = await pool.query(
+        "SELECT * FROM flexwealth_blogs ORDER BY publish_date DESC, updated_at DESC"
+      );
+      return rows.map((r) => mapPgRow(r as Record<string, unknown>));
+    } catch (err) {
+      if (process.env.NEXT_PHASE === "phase-production-build") {
+        return sortBlogs(SEED_BLOG_POSTS);
+      }
+      throw err;
+    }
   }
   return readLocalBlogs();
 }
@@ -372,27 +375,44 @@ export async function createBlogPost(
     updatedAt: now,
   };
 
-  const mode = getStorageMode();
-  if (mode === "neon-postgres") {
+  if (getStorageMode() === "postgresql") {
     await ensurePostgresTable();
-    const sql = getSqlClient();
-    await sql`
+    const pool = getPool();
+    await pool.query(
+      `
       INSERT INTO flexwealth_blogs (
         id, title, slug, status, featured, cover_image, excerpt,
         author, author_role, category, tags, read_time, publish_date,
         meta_title, meta_description, content, faqs, created_at, updated_at
       ) VALUES (
-        ${created.id}, ${created.title}, ${created.slug}, ${created.status},
-        ${created.featured}, ${created.coverImage}, ${created.excerpt},
-        ${created.author}, ${created.authorRole}, ${created.category},
-        ${JSON.stringify(created.tags)}::jsonb, ${created.readTime},
-        ${created.publishDate}, ${created.metaTitle}, ${created.metaDescription},
-        ${created.content}, ${JSON.stringify(created.faqs)}::jsonb,
-        ${created.createdAt}, ${created.updatedAt}
+        $1, $2, $3, $4, $5,
+        $6, $7, $8, $9, $10,
+        $11::jsonb, $12, $13, $14, $15,
+        $16, $17::jsonb, $18, $19
       )
-    `;
-  } else if (mode === "vercel-blob") {
-    await writeBlobBlogs(sortBlogs([created, ...existing]));
+      `,
+      [
+        created.id,
+        created.title,
+        created.slug,
+        created.status,
+        created.featured,
+        created.coverImage,
+        created.excerpt,
+        created.author,
+        created.authorRole,
+        created.category,
+        JSON.stringify(created.tags),
+        created.readTime,
+        created.publishDate,
+        created.metaTitle,
+        created.metaDescription,
+        created.content,
+        JSON.stringify(created.faqs),
+        created.createdAt,
+        created.updatedAt,
+      ]
+    );
   } else {
     await writeLocalBlogs(sortBlogs([created, ...existing]));
   }
@@ -431,35 +451,53 @@ export async function updateBlogPost(
     updatedAt: new Date().toISOString(),
   };
 
-  const mode = getStorageMode();
-  if (mode === "neon-postgres") {
+  if (getStorageMode() === "postgresql") {
     await ensurePostgresTable();
-    const sql = getSqlClient();
-    await sql`
+    const pool = getPool();
+    await pool.query(
+      `
       UPDATE flexwealth_blogs
       SET
-        title = ${updated.title},
-        slug = ${updated.slug},
-        status = ${updated.status},
-        featured = ${updated.featured},
-        cover_image = ${updated.coverImage},
-        excerpt = ${updated.excerpt},
-        author = ${updated.author},
-        author_role = ${updated.authorRole},
-        category = ${updated.category},
-        tags = ${JSON.stringify(updated.tags)}::jsonb,
-        read_time = ${updated.readTime},
-        publish_date = ${updated.publishDate},
-        meta_title = ${updated.metaTitle},
-        meta_description = ${updated.metaDescription},
-        content = ${updated.content},
-        faqs = ${JSON.stringify(updated.faqs)}::jsonb,
-        updated_at = ${updated.updatedAt}
-      WHERE id = ${id}
-    `;
-  } else if (mode === "vercel-blob") {
-    const next = sortBlogs(existing.map((p) => (p.id === id ? updated : p)));
-    await writeBlobBlogs(next);
+        title = $1,
+        slug = $2,
+        status = $3,
+        featured = $4,
+        cover_image = $5,
+        excerpt = $6,
+        author = $7,
+        author_role = $8,
+        category = $9,
+        tags = $10::jsonb,
+        read_time = $11,
+        publish_date = $12,
+        meta_title = $13,
+        meta_description = $14,
+        content = $15,
+        faqs = $16::jsonb,
+        updated_at = $17
+      WHERE id = $18
+      `,
+      [
+        updated.title,
+        updated.slug,
+        updated.status,
+        updated.featured,
+        updated.coverImage,
+        updated.excerpt,
+        updated.author,
+        updated.authorRole,
+        updated.category,
+        JSON.stringify(updated.tags),
+        updated.readTime,
+        updated.publishDate,
+        updated.metaTitle,
+        updated.metaDescription,
+        updated.content,
+        JSON.stringify(updated.faqs),
+        updated.updatedAt,
+        id,
+      ]
+    );
   } else {
     const next = sortBlogs(existing.map((p) => (p.id === id ? updated : p)));
     await writeLocalBlogs(next);
@@ -469,20 +507,19 @@ export async function updateBlogPost(
   return updated;
 }
 
-export async function deleteBlogPost(id: string): Promise<{ deletedSlug: string }> {
+export async function deleteBlogPost(
+  id: string
+): Promise<{ deletedSlug: string }> {
   const existing = await listAllBlogsUncached();
   const target = existing.find((p) => p.id === id);
   if (!target) {
     throw new Error("Blog post not found.");
   }
 
-  const mode = getStorageMode();
-  if (mode === "neon-postgres") {
+  if (getStorageMode() === "postgresql") {
     await ensurePostgresTable();
-    const sql = getSqlClient();
-    await sql`DELETE FROM flexwealth_blogs WHERE id = ${id}`;
-  } else if (mode === "vercel-blob") {
-    await writeBlobBlogs(existing.filter((p) => p.id !== id));
+    const pool = getPool();
+    await pool.query("DELETE FROM flexwealth_blogs WHERE id = $1", [id]);
   } else {
     await writeLocalBlogs(existing.filter((p) => p.id !== id));
   }

@@ -1,7 +1,3 @@
-export const dynamicParams = true;
+export const dynamic = "force-dynamic";
 
-export {
-  default,
-  generateMetadata,
-  generateStaticParams,
-} from "@/app/blogs/[slug]/page";
+export { default, generateMetadata } from "@/app/blogs/[slug]/page";

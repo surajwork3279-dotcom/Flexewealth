@@ -10,6 +10,8 @@ import {
 } from "@/data/content";
 import { getPublishedBlogs } from "@/lib/blogs/storage";
 
+export const dynamic = "force-dynamic";
+
 export default async function HomePage() {
   const publishedBlogs = await getPublishedBlogs();
 

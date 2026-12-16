@@ -6,15 +6,10 @@ import {
   getPublishedBlogs,
 } from "@/lib/blogs/storage";
 
-export const dynamicParams = true;
+export const dynamic = "force-dynamic";
 
 interface BlogPageProps {
   params: Promise<{ slug: string }>;
-}
-
-export async function generateStaticParams() {
-  const posts = await getPublishedBlogs();
-  return posts.map((post) => ({ slug: post.slug }));
 }
 
 export async function generateMetadata({
