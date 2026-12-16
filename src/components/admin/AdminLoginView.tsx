@@ -1,5 +1,6 @@
 "use client";
 
+import { FlexewealthLogo } from "@/components/FlexewealthLogo";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { FormEvent, useState } from "react";
@@ -42,14 +43,7 @@ export function AdminLoginView() {
       <header className="bg-light-surface border-b border-light-outline-variant">
         <div className="max-w-7xl mx-auto px-5 md:px-page-margin h-20 flex items-center justify-between">
           <Link href="/" className="flex items-center gap-3">
-            <span className="w-9 h-9 rounded bg-light-primary text-light-on-primary flex items-center justify-center shrink-0">
-              <span
-                className="material-symbols-outlined text-[20px]"
-                aria-hidden="true"
-              >
-                account_balance
-              </span>
-            </span>
+            <FlexewealthLogo className="h-8 sm:h-9 w-auto shrink-0" />
             <span className="flex flex-col">
               <span className="font-headline text-title-lg font-semibold tracking-tight leading-none text-light-on-surface">
                 FLEXEWEALTH

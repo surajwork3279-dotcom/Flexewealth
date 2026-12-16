@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useCallback, useMemo, useState } from "react";
 import { BlogArticleView } from "@/components/BlogArticleView";
+import { FlexewealthLogo } from "@/components/FlexewealthLogo";
 import { BlogEditorView } from "./BlogEditorView";
 import type { StorageMode } from "@/lib/blogs/storage";
 import {
@@ -154,14 +155,7 @@ export function AdminDashboardClient({
               onClick={() => setView("list")}
               className="flex items-center gap-3 text-left focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-light-primary rounded-sm"
             >
-              <span className="w-9 h-9 rounded bg-light-primary text-light-on-primary flex items-center justify-center shrink-0">
-                <span
-                  className="material-symbols-outlined text-[20px]"
-                  aria-hidden="true"
-                >
-                  account_balance
-                </span>
-              </span>
+              <FlexewealthLogo className="h-8 sm:h-9 w-auto shrink-0" />
               <span className="flex flex-col">
                 <span className="font-headline text-title-lg font-semibold tracking-tight leading-none text-light-on-surface">
                   FLEXEWEALTH

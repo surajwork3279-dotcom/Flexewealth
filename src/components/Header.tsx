@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useState } from "react";
+import { FlexewealthLogo } from "@/components/FlexewealthLogo";
 import { WHATSAPP_URL } from "@/data/content";
 
 const NAV_LINKS = [
@@ -33,19 +34,12 @@ export function Header() {
   return (
     <header className="sticky top-0 z-40 bg-light-surface border-b border-light-outline-variant">
       <div className="max-w-7xl mx-auto px-4 sm:px-5 md:px-page-margin h-20 flex items-center justify-between gap-2 sm:gap-4 lg:gap-6">
-        {/* Brand Wordmark & Icon Tile */}
+        {/* Brand Wordmark & SVG Logo */}
         <Link
           href="/#top"
-          className="flex items-center gap-2 sm:gap-3 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-light-primary rounded-sm shrink-0"
+          className="flex items-center gap-2.5 sm:gap-3 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-light-primary rounded-sm shrink-0"
         >
-          <span className="w-9 h-9 rounded bg-light-primary text-light-on-primary flex items-center justify-center shrink-0">
-            <span
-              className="material-symbols-outlined text-[20px]"
-              aria-hidden="true"
-            >
-              account_balance
-            </span>
-          </span>
+          <FlexewealthLogo className="h-8 sm:h-9 w-auto shrink-0" />
           <span className="flex flex-col">
             <span
               className="font-headline text-[15px] leading-none sm:text-title-lg font-semibold tracking-tight sm:leading-none text-light-on-surface"
