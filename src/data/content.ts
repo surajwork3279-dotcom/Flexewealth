@@ -13,6 +13,7 @@ export interface ServiceSubItem {
 }
 
 export interface ServicePillar {
+  slug: string;
   badge: string;
   title: string;
   subtitle: string;
@@ -21,6 +22,7 @@ export interface ServicePillar {
 }
 
 export interface AssetClassItem {
+  slug: string;
   title: string;
   image: string;
   alt: string;
@@ -112,6 +114,7 @@ export const CLIENT_MANDATES: MandateCard[] = [
 
 export const SERVICE_PILLARS: ServicePillar[] = [
   {
+    slug: "real-estate-investments",
     badge: "PILLAR 01",
     title: "Real Estate Investments",
     subtitle: "Strategic Transactions, Disciplined Entry & Structured Exit",
@@ -140,6 +143,7 @@ export const SERVICE_PILLARS: ServicePillar[] = [
     ],
   },
   {
+    slug: "property-monetization",
     badge: "PILLAR 02",
     title: "Property Monetization",
     subtitle: "Turning Static Holdings into High-Performing Cash-Flow Engines",
@@ -167,6 +171,7 @@ export const SERVICE_PILLARS: ServicePillar[] = [
     ],
   },
   {
+    slug: "property-management",
     badge: "PILLAR 03",
     title: "Property Management",
     subtitle: "Protecting Asset Value & Representing Occupancy Interests",
@@ -191,16 +196,19 @@ export const SERVICE_PILLARS: ServicePillar[] = [
 
 export const ASSET_CLASSES: AssetClassItem[] = [
   {
+    slug: "commercial-office-institutional",
     title: "Commercial Office & Institutional",
     image: "/images/commercial-office.jpg",
     alt: "Commercial Office and Institutional real estate",
   },
   {
+    slug: "residential-plots-land",
     title: "Residential Plots & Land",
     image: "/images/residential-plots.jpg",
     alt: "Residential Plots and Land",
   },
   {
+    slug: "farms-resorts",
     title: "Farms & Resorts",
     image: "/images/farms-resorts.jpg",
     alt: "Farms and Resorts",

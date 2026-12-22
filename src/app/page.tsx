@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { ClientMandatesSection } from "@/components/ClientMandatesSection";
 import { ConsultationBookingWidget } from "@/components/ConsultationBookingWidget";
 import { JournalSection } from "@/components/JournalSection";
@@ -116,31 +117,54 @@ export default async function HomePage() {
                 key={pillar.badge}
                 className="rounded-lg border border-light-outline-variant bg-light-surface p-6 md:p-10 grid grid-cols-1 lg:grid-cols-12 gap-8"
               >
-                <div className="lg:col-span-5 flex flex-col gap-3">
-                  <span
-                    className="inline-flex w-fit items-center rounded-full bg-light-primary-container text-light-on-primary-container px-3 py-1 font-label text-label-md tabular-nums"
-                    data-design-text-token="label-md"
-                  >
-                    {pillar.badge}
-                  </span>
-                  <h3
-                    className="font-headline text-headline-md text-light-on-surface"
-                    data-design-text-token="headline-md"
-                  >
-                    {pillar.title}
-                  </h3>
-                  <p
-                    className="font-title text-title-md text-light-primary"
-                    data-design-text-token="title-md"
-                  >
-                    {pillar.subtitle}
-                  </p>
-                  <p
-                    className="font-body text-body-md text-light-on-surface-variant text-pretty mt-1"
-                    data-design-text-token="body-md"
-                  >
-                    {pillar.description}
-                  </p>
+                <div className="lg:col-span-5 flex flex-col justify-between gap-5">
+                  <div className="flex flex-col gap-3">
+                    <span
+                      className="inline-flex w-fit items-center rounded-full bg-light-primary-container text-light-on-primary-container px-3 py-1 font-label text-label-md tabular-nums"
+                      data-design-text-token="label-md"
+                    >
+                      {pillar.badge}
+                    </span>
+                    <h3
+                      className="font-headline text-headline-md text-light-on-surface"
+                      data-design-text-token="headline-md"
+                    >
+                      <Link
+                        href={`/services/${pillar.slug}`}
+                        className="hover:text-light-primary transition-colors duration-state-change"
+                      >
+                        {pillar.title}
+                      </Link>
+                    </h3>
+                    <p
+                      className="font-title text-title-md text-light-primary"
+                      data-design-text-token="title-md"
+                    >
+                      {pillar.subtitle}
+                    </p>
+                    <p
+                      className="font-body text-body-md text-light-on-surface-variant text-pretty mt-1"
+                      data-design-text-token="body-md"
+                    >
+                      {pillar.description}
+                    </p>
+                  </div>
+                  <div className="pt-4 border-t border-light-outline-variant">
+                    <Link
+                      href={`/services/${pillar.slug}`}
+                      className="inline-flex items-center gap-1.5 min-h-[44px] font-label text-label-lg text-light-primary hover:text-light-primary-hover transition-colors duration-state-change"
+                    >
+                      <span data-design-text-token="label-lg">
+                        View more services
+                      </span>
+                      <span
+                        className="material-symbols-outlined text-[18px]"
+                        aria-hidden="true"
+                      >
+                        arrow_forward
+                      </span>
+                    </Link>
+                  </div>
                 </div>
                 <div className="lg:col-span-7 grid grid-cols-1 gap-4">
                   {pillar.items.map((item) => (
@@ -204,11 +228,12 @@ export default async function HomePage() {
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6 items-stretch">
             {ASSET_CLASSES.map((asset) => (
-              <article
-                key={asset.title}
-                className="rounded-lg border border-light-outline-variant bg-light-surface overflow-hidden flex flex-col h-full"
+              <Link
+                key={asset.slug}
+                href={`/properties/${asset.slug}`}
+                className="group rounded-lg border border-light-outline-variant hover:border-light-primary bg-light-surface overflow-hidden flex flex-col justify-between h-full transition-colors duration-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary"
               >
-                <div className="bg-light-surface-container-low">
+                <div className="bg-light-surface-container-low overflow-hidden">
                   <img
                     src={asset.image}
                     alt={asset.alt}
@@ -219,15 +244,21 @@ export default async function HomePage() {
                     className="w-full aspect-[4/3] object-cover"
                   />
                 </div>
-                <div className="p-6 border-t border-light-outline-variant">
+                <div className="p-6 border-t border-light-outline-variant flex items-center justify-between gap-3">
                   <h3
-                    className="font-headline text-headline-sm text-light-on-surface"
+                    className="font-headline text-headline-sm text-light-on-surface group-hover:text-light-primary transition-colors duration-state-change"
                     data-design-text-token="headline-sm"
                   >
                     {asset.title}
                   </h3>
+                  <span
+                    className="material-symbols-outlined text-[20px] text-light-primary shrink-0"
+                    aria-hidden="true"
+                  >
+                    arrow_forward
+                  </span>
                 </div>
-              </article>
+              </Link>
             ))}
           </div>
         </div>

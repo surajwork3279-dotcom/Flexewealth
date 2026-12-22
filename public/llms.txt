@@ -6,23 +6,30 @@ Flexewealth (A Flexettle Initiative · Gangaur Realtech and Relocations Pvt Ltd)
 
 ## Core Service Pillars
 
-- **Real Estate Investments:** Institutional Deal Structuring & Closing, Strategic Entry Advisory, and Planned Exit Strategy grounded in micro-market benchmarks, cap-rate analysis, and legal title hygiene.
-- **Property Monetization:** Full-cycle yield optimization through our signature Invest to Lease, Leased to Divest, and Divest to Reinvest frameworks.
-- **Property Management & Asset Stewardship:** Proactive Property Upkeep (preventive maintenance, inspections, vendor supervision, compliance) and strictly separated, conflict-free Corporate Tenant Representation.
+- **Real Estate Investments** (https://flexewealth.com/services/real-estate-investments): Institutional Deal Structuring & Closing, Strategic Entry Advisory, and Planned Exit Strategy grounded in micro-market benchmarks, cap-rate analysis, and legal title hygiene.
+- **Property Monetization** (https://flexewealth.com/services/property-monetization): Full-cycle yield optimization through our signature Invest to Lease, Leased to Divest, and Divest to Reinvest frameworks.
+- **Property Management & Asset Stewardship** (https://flexewealth.com/services/property-management): Proactive Property Upkeep (preventive maintenance, inspections, vendor supervision, compliance) and strictly separated, conflict-free Corporate Tenant Representation.
+
+## Managed Asset Classes
+
+- [Commercial Office & Institutional](https://flexewealth.com/properties/commercial-office-institutional): Grade-A workspaces, pre-leased commercial floors, and corporate assets across Gurugram & Delhi NCR.
+- [Residential Plots & Land](https://flexewealth.com/properties/residential-plots-land): Title-verified freehold residential plots, gated plotted enclaves, and strategic land parcels.
+- [Farms & Resorts](https://flexewealth.com/properties/farms-resorts): Private luxury farmhouse estates, Aravalli retreats, and boutique hospitality land.
 
 ## Key URLs
 
 - [Home](https://flexewealth.com/): Overview of client mandates, three service pillars, managed asset classes, principal note, live 1-on-1 video consultation booking, and FAQs.
+- [About Us](https://flexewealth.com/about): Principal profile, Founder's Note, Vision & Mission, operating principles, and the Flex Family Ecosystem.
 - [Flexewealth Journal & Blogs](https://flexewealth.com/blogs): Institutional insights on Gurugram commercial real estate, rental yields, title due diligence, and asset care.
 - [Careers](https://flexewealth.com/careers): Advisory, underwriting, tenant representation, and property operations opportunities in Gurugram.
 - [Privacy Policy](https://flexewealth.com/privacy-policy): Confidentiality protocols and client data governance.
 - [Terms & Conditions](https://flexewealth.com/terms-and-conditions): Advisory engagement and conflict-free representation terms.
 - [Sitemap](https://flexewealth.com/sitemap.xml): Full XML sitemap of public pages and published journal articles.
 
-## Contact & Offices
+## Offices & Consultations
 
 - **Principal:** Suraj Sharma, Founder & Principal Portfolio Manager
-- **Phone / WhatsApp:** +91 98995 57876 (https://wa.me/919899557876)
+- **Consultations:** Schedule a confidential 1-on-1 video consultation at https://flexewealth.com/#book-call
 - **Corporate Office:** 1st Floor, Plot No 44, Sector 44, near HUDA City Centre, Gurugram, Haryana, India 122003
 - **Registered Office:** 505, 5th Floor, Eros City Square, Sector 49, Rosewood City, Gurugram, Haryana, India 122018
 

@@ -7,12 +7,12 @@ import { FlexewealthLogo } from "@/components/FlexewealthLogo";
 import { WHATSAPP_URL } from "@/data/content";
 
 const NAV_LINKS = [
+  { href: "/about", label: "About Us" },
   { href: "/#who-we-serve", label: "Clients" },
   { href: "/#services", label: "Services" },
   { href: "/#why-flexwealth", label: "Approach" },
-  { href: "/#principal", label: "Principal" },
-  { href: "/#faqs", label: "FAQs" },
   { href: "/blogs", label: "Blogs" },
+  { href: "/#faqs", label: "FAQs" },
 ];
 
 export function Header() {
@@ -20,6 +20,12 @@ export function Header() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
   const isRouteActive = (href: string) => {
+    if (href === "/about") {
+      return pathname === "/about";
+    }
+    if (href === "/#services") {
+      return pathname?.startsWith("/services/");
+    }
     if (href === "/blogs") {
       return (
         pathname === "/blogs" ||
@@ -147,7 +153,7 @@ export function Header() {
             href={WHATSAPP_URL}
             target="_blank"
             rel="noopener noreferrer"
-            className="mt-2 inline-flex items-center justify-center gap-2 rounded px-4 py-2.5 min-h-10 font-label text-label-lg text-light-on-surface border border-light-outline-variant bg-light-surface hover:border-light-primary hover:text-light-primary transition-colors duration-state-change"
+            className="mt-2 inline-flex items-center justify-center gap-2 rounded px-4 py-2.5 min-h-11 font-label text-label-lg text-light-on-surface border border-light-outline-variant bg-light-surface hover:border-light-primary hover:text-light-primary transition-colors duration-state-change"
           >
             <span
               className="material-symbols-outlined text-[18px] text-light-primary"
@@ -155,9 +161,7 @@ export function Header() {
             >
               chat
             </span>
-            <span data-design-text-token="label-lg">
-              WhatsApp Direct (+91 98995 57876)
-            </span>
+            <span data-design-text-token="label-lg">Chat on WhatsApp</span>
           </a>
         </nav>
       </div>

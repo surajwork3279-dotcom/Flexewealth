@@ -67,7 +67,7 @@ export function ConsultationBookingWidget() {
           >
             chat
           </span>
-          <span data-design-text-token="label-lg">+91 98995 57876</span>
+          <span data-design-text-token="label-lg">Chat on WhatsApp</span>
         </a>
       </div>
     </div>

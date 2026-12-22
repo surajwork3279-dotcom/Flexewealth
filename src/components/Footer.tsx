@@ -1,7 +1,12 @@
+"use client";
+
 import Link from "next/link";
+import { useInquiryModal } from "@/components/InquiryModalProvider";
 import { ECOSYSTEM_URLS, WHATSAPP_URL } from "@/data/content";
 
 export function Footer() {
+  const { openInquiryModal } = useInquiryModal();
+
   return (
     <footer className="bg-light-surface text-light-on-surface border-t border-light-outline-variant">
       <div className="max-w-7xl mx-auto px-5 md:px-page-margin pt-16 pb-24 sm:pb-12">
@@ -16,13 +21,14 @@ export function Footer() {
             </h3>
             <ul className="flex flex-col gap-3">
               <li>
-                <Link
-                  href="/#book-call"
-                  className="font-body text-body-sm text-light-on-surface-variant hover:text-light-primary transition-colors duration-state-change"
+                <button
+                  type="button"
+                  onClick={() => openInquiryModal("partner")}
+                  className="text-left font-body text-body-sm text-light-on-surface-variant hover:text-light-primary transition-colors duration-state-change"
                   data-design-text-token="body-sm"
                 >
                   Partner With Us (Family Offices &amp; HNIs)
-                </Link>
+                </button>
               </li>
               <li>
                 <Link
@@ -35,7 +41,7 @@ export function Footer() {
               </li>
               <li>
                 <Link
-                  href="/#services"
+                  href="/services/property-monetization"
                   className="font-body text-body-sm text-light-on-surface-variant hover:text-light-primary transition-colors duration-state-change"
                   data-design-text-token="body-sm"
                 >
@@ -43,13 +49,14 @@ export function Footer() {
                 </Link>
               </li>
               <li>
-                <Link
-                  href="/careers"
-                  className="font-body text-body-sm text-light-on-surface-variant hover:text-light-primary transition-colors duration-state-change"
+                <button
+                  type="button"
+                  onClick={() => openInquiryModal("careers")}
+                  className="text-left font-body text-body-sm text-light-on-surface-variant hover:text-light-primary transition-colors duration-state-change"
                   data-design-text-token="body-sm"
                 >
                   Careers
-                </Link>
+                </button>
               </li>
             </ul>
           </div>
@@ -70,6 +77,15 @@ export function Footer() {
                   data-design-text-token="body-sm"
                 >
                   Home
+                </Link>
+              </li>
+              <li>
+                <Link
+                  href="/about"
+                  className="font-body text-body-sm text-light-on-surface-variant hover:text-light-primary transition-colors duration-state-change"
+                  data-design-text-token="body-sm"
+                >
+                  About Us
                 </Link>
               </li>
               <li>
@@ -106,15 +122,6 @@ export function Footer() {
                   data-design-text-token="body-sm"
                 >
                   Approach
-                </Link>
-              </li>
-              <li>
-                <Link
-                  href="/#principal"
-                  className="font-body text-body-sm text-light-on-surface-variant hover:text-light-primary transition-colors duration-state-change"
-                  data-design-text-token="body-sm"
-                >
-                  Principal
                 </Link>
               </li>
               <li>
@@ -259,9 +266,15 @@ export function Footer() {
                   href={WHATSAPP_URL}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="font-label text-label-md text-light-primary hover:text-light-primary-hover hover:underline tabular-nums transition-colors duration-state-change"
+                  className="inline-flex items-center gap-1.5 font-label text-label-md text-light-primary hover:text-light-primary-hover hover:underline transition-colors duration-state-change"
                 >
-                  WhatsApp: +91 98995 57876
+                  <span
+                    className="material-symbols-outlined text-[16px]"
+                    aria-hidden="true"
+                  >
+                    chat
+                  </span>
+                  <span>Chat on WhatsApp</span>
                 </a>
               </p>
             </div>

@@ -76,7 +76,6 @@ const JSON_LD = {
   logo: `${SITE_URL}/icon.svg`,
   image: `${SITE_URL}/images/commercial-office.jpg`,
   description: SITE_DESCRIPTION,
-  telephone: "+91-98995-57876",
   founder: {
     "@type": "Person",
     name: "Suraj Sharma",

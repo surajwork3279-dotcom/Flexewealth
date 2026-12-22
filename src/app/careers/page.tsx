@@ -1,13 +1,12 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { InquiryTriggerButton } from "@/components/InquiryTriggerButton";
 
 export const metadata: Metadata = {
   title: "Careers — Flexewealth | Real Estate Portfolio Management",
   description:
     "Explore institutional real estate advisory, asset management, and underwriting roles with Flexewealth in Gurugram, Delhi NCR.",
 };
-
-const WHATSAPP_NUMBER = "919899557876";
 
 const OPEN_TRACKS = [
   {
@@ -35,13 +34,6 @@ const OPEN_TRACKS = [
       "Oversee preventive maintenance, vendor SLAs, technical audits, and tenant renewals across our managed commercial and luxury residential portfolio.",
   },
 ];
-
-function buildRoleWhatsAppHref(roleTitle: string): string {
-  const message = `Hi, I would like to express interest in the ${roleTitle} opportunity at Flexewealth.`;
-  return `https://api.whatsapp.com/send?phone=${WHATSAPP_NUMBER}&text=${encodeURIComponent(
-    message
-  )}`;
-}
 
 export default function CareersPage() {
   return (
@@ -124,11 +116,10 @@ export default function CareersPage() {
                   </p>
                 </div>
                 <div className="pt-4 border-t border-light-outline-variant">
-                  <a
-                    href={buildRoleWhatsAppHref(role.title)}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1.5 font-label text-label-lg text-light-primary hover:text-light-primary-hover transition-colors duration-state-change"
+                  <InquiryTriggerButton
+                    type="careers"
+                    context={role.title}
+                    className="inline-flex items-center gap-1.5 min-h-[44px] font-label text-label-lg text-light-primary hover:text-light-primary-hover transition-colors duration-state-change"
                   >
                     <span>Express Interest</span>
                     <span
@@ -137,7 +128,7 @@ export default function CareersPage() {
                     >
                       arrow_forward
                     </span>
-                  </a>
+                  </InquiryTriggerButton>
                 </div>
               </article>
             ))}

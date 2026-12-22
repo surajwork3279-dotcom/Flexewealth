@@ -6,6 +6,7 @@ out
 next-env.d.ts
 .env*.local
 data/blogs.json
+data/inquiries.json
 public/images/uploads/
 stitch_flexwealth_portfolio_management/
 stitch_flexwealth_portfolio_management.zip
