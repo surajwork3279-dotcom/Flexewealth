@@ -120,9 +120,9 @@ export const SERVICE_PILLARS: ServicePillar[] = [
     items: [
       {
         icon: "gavel",
-        title: "Transaction Structuring & Execution",
+        title: "Institutional Deal Structuring & Closing",
         description:
-          "End-to-end deal management covering commercial negotiation, legal and technical due diligence coordination, regulatory compliance, and seamless closing.",
+          "From initial term-sheet negotiation to final registration, we manage every stage of the transaction—coordinating legal title verification, technical audits, and regulatory compliance for a clean, frictionless close.",
       },
       {
         icon: "target",
