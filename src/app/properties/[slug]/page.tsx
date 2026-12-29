@@ -2,46 +2,76 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { InquiryTriggerButton } from "@/components/InquiryTriggerButton";
-import { PROPERTY_DETAILS, getPropertyBySlug } from "@/data/details";
+import { SectionRenderer } from "@/components/sections/SectionRenderer";
+import { JsonLdScripts } from "@/components/seo/JsonLdScripts";
+import { getPageBySlugUncached } from "@/lib/db/pages";
+import { getAllSettingsUncached } from "@/lib/db/settings";
+import { buildPageMetadata } from "@/lib/seo/metadata";
+import { resolveRenderedPageSchemas } from "@/lib/seo/schema-validator";
+
+export const dynamic = "force-dynamic";
 
 interface PropertyPageProps {
   params: Promise<{ slug: string }>;
-}
-
-export function generateStaticParams() {
-  return PROPERTY_DETAILS.map((item) => ({ slug: item.slug }));
 }
 
 export async function generateMetadata({
   params,
 }: PropertyPageProps): Promise<Metadata> {
   const { slug } = await params;
-  const property = getPropertyBySlug(slug);
+  const [settings, page] = await Promise.all([
+    getAllSettingsUncached(),
+    getPageBySlugUncached(`/properties/${slug}`),
+  ]);
+  const property = settings.offerings_catalog.properties.find(
+    (item) => item.slug === slug
+  );
   if (!property) {
     return { title: "Asset Class Not Found — Flexewealth" };
   }
-  return {
-    title: property.metaTitle,
-    description: property.metaDescription,
-  };
+  return buildPageMetadata({
+    title: page?.seo.metaTitle || property.metaTitle || property.title,
+    description:
+      page?.seo.metaDescription ||
+      property.metaDescription ||
+      property.heroDescription,
+    slug: `/properties/${slug}`,
+    seo: {
+      ...(page?.seo || {}),
+      ogImage: page?.seo?.ogImage || property.image,
+      ogImageAlt: page?.seo?.ogImageAlt || property.alt,
+    },
+    globalSettings: settings.site_global,
+    trackingSettings: settings.tracking,
+  });
 }
 
 export default async function PropertyDetailPage({
   params,
 }: PropertyPageProps) {
   const { slug } = await params;
-  const property = getPropertyBySlug(slug);
+  const [settings, page] = await Promise.all([
+    getAllSettingsUncached(),
+    getPageBySlugUncached(`/properties/${slug}`),
+  ]);
+  const allProperties = settings.offerings_catalog.properties;
+  const property = allProperties.find((item) => item.slug === slug);
 
   if (!property) {
     notFound();
   }
 
-  const otherProperties = PROPERTY_DETAILS.filter(
+  const otherProperties = allProperties.filter(
     (item) => item.slug !== property.slug
   );
+  const schemas = page
+    ? resolveRenderedPageSchemas(page, settings.global_faqs)
+    : [];
 
   return (
     <main className="flex-1 bg-light-surface">
+      <JsonLdScripts schemas={schemas} />
+
       {/* Hero Band */}
       <section className="bg-light-surface py-section-sm lg:py-section-lg border-b border-light-outline-variant">
         <div className="max-w-7xl mx-auto px-5 md:px-page-margin grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
@@ -181,7 +211,6 @@ export default async function PropertyDetailPage({
       {/* Lifecycle Approach & Due-Diligence Checklist */}
       <section className="bg-light-surface-container-low py-section-sm lg:py-section-lg border-b border-light-outline-variant">
         <div className="max-w-7xl mx-auto px-5 md:px-page-margin grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
-          {/* Lifecycle */}
           <div className="lg:col-span-6 flex flex-col gap-6">
             <div className="flex flex-col gap-2">
               <p className="font-label text-label-md tracking-wider uppercase text-light-primary">
@@ -212,7 +241,6 @@ export default async function PropertyDetailPage({
             </div>
           </div>
 
-          {/* Due-Diligence Checklist */}
           <div className="lg:col-span-6 rounded-lg bg-light-surface border border-light-outline-variant p-6 md:p-8 flex flex-col gap-5">
             <div className="flex flex-col gap-1.5 border-b border-light-outline-variant pb-4">
               <p className="font-label text-label-md tracking-wider uppercase text-light-primary">
@@ -276,6 +304,15 @@ export default async function PropertyDetailPage({
           </div>
         </div>
       </section>
+
+      {page && page.content.sections.length > 0 && (
+        <SectionRenderer
+          sections={page.content.sections}
+          globalTestimonials={settings.global_testimonials}
+          globalFaqs={settings.global_faqs}
+          whatsappUrl={settings.site_global.whatsappUrl}
+        />
+      )}
 
       {/* Other Property Types */}
       <section className="bg-light-surface-container-low py-section-sm lg:py-section-lg">

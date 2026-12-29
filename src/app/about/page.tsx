@@ -1,33 +1,61 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { InquiryTriggerButton } from "@/components/InquiryTriggerButton";
+import { SectionRenderer } from "@/components/sections/SectionRenderer";
+import { JsonLdScripts } from "@/components/seo/JsonLdScripts";
 import { ECOSYSTEM_PILLARS, WHY_FLEXWEALTH } from "@/data/content";
+import { getPageBySlugUncached } from "@/lib/db/pages";
+import { getAllSettingsUncached } from "@/lib/db/settings";
+import { buildPageMetadata } from "@/lib/seo/metadata";
+import { resolveRenderedPageSchemas } from "@/lib/seo/schema-validator";
 
-export const metadata: Metadata = {
-  title: "About Us — Flexewealth | Real Estate Portfolio Management",
-  description:
-    "Learn about Flexewealth, Founder & Principal Portfolio Manager Suraj Sharma, our institutional investment philosophy, Vision & Mission, and the Flex Family Ecosystem in Gurugram & Delhi NCR.",
-};
+export const dynamic = "force-dynamic";
 
-export default function AboutPage() {
+export async function generateMetadata(): Promise<Metadata> {
+  const [page, settings] = await Promise.all([
+    getPageBySlugUncached("/about"),
+    getAllSettingsUncached(),
+  ]);
+  return buildPageMetadata({
+    title: page?.title || "About Us",
+    description:
+      page?.content.intro ||
+      "Learn about Flexewealth, Founder & Principal Portfolio Manager Suraj Sharma, our institutional investment philosophy, Vision & Mission, and the Flex Family Ecosystem in Gurugram & Delhi NCR.",
+    slug: "/about",
+    seo: page?.seo,
+    globalSettings: settings.site_global,
+    trackingSettings: settings.tracking,
+  });
+}
+
+export default async function AboutPage() {
+  const [page, settings] = await Promise.all([
+    getPageBySlugUncached("/about"),
+    getAllSettingsUncached(),
+  ]);
+  const schemas = page
+    ? resolveRenderedPageSchemas(page, settings.global_faqs)
+    : [];
+
   return (
     <main className="flex-1 bg-light-surface">
+      <JsonLdScripts schemas={schemas} />
+
       {/* Hero Band */}
       <section className="bg-light-surface py-section-sm lg:py-section-lg border-b border-light-outline-variant">
         <div className="max-w-7xl mx-auto px-5 md:px-page-margin">
           <div className="max-w-3xl flex flex-col gap-4">
             <span className="inline-flex w-fit items-center px-3 py-1 rounded-full bg-light-primary-container text-light-on-primary-container font-label text-label-md">
-              About Flexewealth · Gurugram &amp; Delhi NCR
+              {page?.content.eyebrow ||
+                "About Flexewealth · Gurugram & Delhi NCR"}
             </span>
             <h1 className="font-headline text-display-lg-mobile md:text-display-lg text-light-on-surface text-balance">
-              Built on Alignment, Clarity, and Long-Term Stewardship.
+              {page?.content.h1 ||
+                "Built on Alignment, Clarity, and Long-Term Stewardship."}
             </h1>
             <p className="font-body text-body-lg text-light-on-surface-variant text-pretty">
-              Flexewealth is a boutique real estate portfolio management
-              practice advising Family Offices, HNIs, Private Investors, and
-              Corporates across Gurugram and Delhi NCR—replacing transactional
-              brokerage friction with institutional underwriting and hands-free
-              asset care.
+              {page?.content.intro ||
+                "Flexewealth is a boutique real estate portfolio management practice advising Family Offices, HNIs, Private Investors, and Corporates across Gurugram and Delhi NCR—replacing transactional brokerage friction with institutional underwriting and hands-free asset care."}
             </p>
             <div className="flex flex-wrap items-center gap-3 pt-2">
               <Link
@@ -57,13 +85,18 @@ export default function AboutPage() {
       <section className="bg-light-surface-container-low py-section-sm lg:py-section-lg border-b border-light-outline-variant">
         <div className="max-w-7xl mx-auto px-5 md:px-page-margin">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
-            {/* Portrait Card */}
             <div className="lg:col-span-5">
               <article className="rounded-lg bg-light-surface border border-light-outline-variant overflow-hidden">
                 <div className="bg-light-surface-container-low p-3 pb-0">
                   <img
-                    src="/images/principal-suraj-sharma.jpg"
-                    alt="Suraj Sharma, Founder and Principal Portfolio Manager at Flexewealth"
+                    src={
+                      page?.content.heroImage ||
+                      "/images/principal-suraj-sharma.jpg"
+                    }
+                    alt={
+                      page?.content.heroImageAlt ||
+                      "Suraj Sharma, Founder and Principal Portfolio Manager at Flexewealth"
+                    }
                     width={900}
                     height={1200}
                     decoding="async"
@@ -103,10 +136,7 @@ export default function AboutPage() {
                       </span>
                       <span>Connect on LinkedIn</span>
                     </a>
-                    <span
-                      className="text-light-outline-variant"
-                      aria-hidden="true"
-                    >
+                    <span className="text-light-outline-variant" aria-hidden="true">
                       |
                     </span>
                     <Link
@@ -120,7 +150,6 @@ export default function AboutPage() {
               </article>
             </div>
 
-            {/* Founder's Note + Vision & Mission */}
             <div className="lg:col-span-7 flex flex-col gap-6">
               <div className="flex flex-col gap-2">
                 <p className="font-label text-label-md tracking-wider uppercase text-light-primary">
@@ -140,15 +169,14 @@ export default function AboutPage() {
                   signed.
                 </p>
                 <p className="font-body text-body-lg text-light-on-surface text-pretty">
-                  I started{" "}
-                  <strong className="font-semibold">Flexewealth</strong> to
-                  bring institutional discipline and personal accountability to
-                  private and corporate real estate portfolios. Whether we are
-                  evaluating your very first commercial acquisition, structuring
-                  a &apos;Leased-to-Divest&apos; exit, or overseeing the
-                  day-to-day upkeep of a prime asset, my commitment is simple: I
-                  treat every square foot in your portfolio with the exact
-                  rigor, caution, and ambition I apply to my own capital.
+                  I started <strong className="font-semibold">Flexewealth</strong>{" "}
+                  to bring institutional discipline and personal accountability
+                  to private and corporate real estate portfolios. Whether we
+                  are evaluating your very first commercial acquisition,
+                  structuring a &apos;Leased-to-Divest&apos; exit, or overseeing
+                  the day-to-day upkeep of a prime asset, my commitment is
+                  simple: I treat every square foot in your portfolio with the
+                  exact rigor, caution, and ambition I apply to my own capital.
                 </p>
                 <p className="font-body text-body-lg text-light-on-surface text-pretty">
                   No noise, no sales pressure—just transparent underwriting and
@@ -333,6 +361,15 @@ export default function AboutPage() {
         </div>
       </section>
 
+      {page && page.content.sections.length > 0 && (
+        <SectionRenderer
+          sections={page.content.sections}
+          globalTestimonials={settings.global_testimonials}
+          globalFaqs={settings.global_faqs}
+          whatsappUrl={settings.site_global.whatsappUrl}
+        />
+      )}
+
       {/* Gurugram Presence & Consultation CTA */}
       <section className="bg-light-surface py-section-sm lg:py-section-lg">
         <div className="max-w-7xl mx-auto px-5 md:px-page-margin">
@@ -349,19 +386,13 @@ export default function AboutPage() {
                   <p className="font-label text-label-md text-light-on-surface mb-1">
                     Corporate Office
                   </p>
-                  <p>
-                    1st Floor, Plot No 44, Sector 44, near HUDA City Centre,
-                    Gurugram, Haryana, India 122003
-                  </p>
+                  <p>{settings.site_global.corporateOfficeAddress}</p>
                 </div>
                 <div className="rounded-md bg-light-surface border border-light-outline-variant p-4">
                   <p className="font-label text-label-md text-light-on-surface mb-1">
                     Registered Office
                   </p>
-                  <p>
-                    505, 5th Floor, Eros City Square, Sector 49, Rosewood City,
-                    Gurugram, Haryana, India 122018
-                  </p>
+                  <p>{settings.site_global.registeredOfficeAddress}</p>
                 </div>
               </div>
             </div>

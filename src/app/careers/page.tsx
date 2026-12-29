@@ -1,12 +1,31 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { InquiryTriggerButton } from "@/components/InquiryTriggerButton";
+import { SectionRenderer } from "@/components/sections/SectionRenderer";
+import { JsonLdScripts } from "@/components/seo/JsonLdScripts";
+import { getPageBySlugUncached } from "@/lib/db/pages";
+import { getAllSettingsUncached } from "@/lib/db/settings";
+import { buildPageMetadata } from "@/lib/seo/metadata";
+import { resolveRenderedPageSchemas } from "@/lib/seo/schema-validator";
 
-export const metadata: Metadata = {
-  title: "Careers — Flexewealth | Real Estate Portfolio Management",
-  description:
-    "Explore institutional real estate advisory, asset management, and underwriting roles with Flexewealth in Gurugram, Delhi NCR.",
-};
+export const dynamic = "force-dynamic";
+
+export async function generateMetadata(): Promise<Metadata> {
+  const [page, settings] = await Promise.all([
+    getPageBySlugUncached("/careers"),
+    getAllSettingsUncached(),
+  ]);
+  return buildPageMetadata({
+    title: page?.title || "Careers",
+    description:
+      page?.content.intro ||
+      "Explore institutional real estate advisory, asset management, and underwriting roles with Flexewealth in Gurugram, Delhi NCR.",
+    slug: "/careers",
+    seo: page?.seo,
+    globalSettings: settings.site_global,
+    trackingSettings: settings.tracking,
+  });
+}
 
 const OPEN_TRACKS = [
   {
@@ -35,9 +54,18 @@ const OPEN_TRACKS = [
   },
 ];
 
-export default function CareersPage() {
+export default async function CareersPage() {
+  const [page, settings] = await Promise.all([
+    getPageBySlugUncached("/careers"),
+    getAllSettingsUncached(),
+  ]);
+  const schemas = page
+    ? resolveRenderedPageSchemas(page, settings.global_faqs)
+    : [];
+
   return (
     <main className="flex-1 bg-light-surface">
+      <JsonLdScripts schemas={schemas} />
       <section className="bg-light-surface py-section-sm lg:py-section-lg border-b border-light-outline-variant">
         <div className="max-w-7xl mx-auto px-5 md:px-page-margin">
           <div className="max-w-3xl flex flex-col gap-3">
@@ -54,15 +82,15 @@ export default function CareersPage() {
               <span>Back to Home</span>
             </Link>
             <p className="font-label text-label-md tracking-wider uppercase text-light-primary">
-              CAREERS AT FLEXEWEALTH
+              {page?.content.eyebrow || "CAREERS AT FLEXEWEALTH"}
             </p>
             <h1 className="font-headline text-display-lg-mobile md:text-display-lg text-light-on-surface text-balance">
-              Build an Institutional Career in Private Real Estate Stewardship.
+              {page?.content.h1 ||
+                "Build an Institutional Career in Private Real Estate Stewardship."}
             </h1>
             <p className="font-body text-body-lg text-light-on-surface-variant text-pretty">
-              We operate a lean, principal-led practice in Gurugram where rigor,
-              discretion, and long-term client alignment matter far more than
-              transactional volume.
+              {page?.content.intro ||
+                "We operate a lean, principal-led practice in Gurugram where rigor, discretion, and long-term client alignment matter far more than transactional volume."}
             </p>
           </div>
         </div>
@@ -135,6 +163,15 @@ export default function CareersPage() {
           </div>
         </div>
       </section>
+
+      {page && page.content.sections.length > 0 && (
+        <SectionRenderer
+          sections={page.content.sections}
+          globalTestimonials={settings.global_testimonials}
+          globalFaqs={settings.global_faqs}
+          whatsappUrl={settings.site_global.whatsappUrl}
+        />
+      )}
     </main>
   );
 }

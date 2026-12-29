@@ -2,10 +2,84 @@
 
 import Link from "next/link";
 import { useInquiryModal } from "@/components/InquiryModalProvider";
-import { ECOSYSTEM_URLS, WHATSAPP_URL } from "@/data/content";
+import type {
+  FooterColumnLink,
+  NavigationSettings,
+  SiteGlobalSettings,
+} from "@/lib/cms/types";
 
-export function Footer() {
+interface FooterProps {
+  siteGlobal: SiteGlobalSettings;
+  navigation: NavigationSettings;
+}
+
+export function Footer({ siteGlobal, navigation }: FooterProps) {
   const { openInquiryModal } = useInquiryModal();
+
+  const renderFooterLink = (item: FooterColumnLink) => {
+    if (item.action === "partner_modal") {
+      return (
+        <button
+          type="button"
+          onClick={() => openInquiryModal("partner")}
+          className="text-left font-body text-body-sm text-light-on-surface-variant hover:text-light-primary transition-colors duration-state-change"
+          data-design-text-token="body-sm"
+        >
+          {item.label}
+        </button>
+      );
+    }
+    if (item.action === "careers_modal") {
+      return (
+        <button
+          type="button"
+          onClick={() => openInquiryModal("careers")}
+          className="text-left font-body text-body-sm text-light-on-surface-variant hover:text-light-primary transition-colors duration-state-change"
+          data-design-text-token="body-sm"
+        >
+          {item.label}
+        </button>
+      );
+    }
+    if (item.openInNewTab || /^https?:\/\//i.test(item.href)) {
+      return (
+        <a
+          href={item.href}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="inline-flex items-center gap-1 font-body text-body-sm text-light-on-surface-variant hover:text-light-primary transition-colors duration-state-change"
+          data-design-text-token="body-sm"
+        >
+          <span>{item.label}</span>
+          <span
+            className="material-symbols-outlined text-[14px]"
+            aria-hidden="true"
+          >
+            open_in_new
+          </span>
+        </a>
+      );
+    }
+    return (
+      <Link
+        href={item.href}
+        className="font-body text-body-sm text-light-on-surface-variant hover:text-light-primary transition-colors duration-state-change"
+        data-design-text-token="body-sm"
+      >
+        {item.label}
+      </Link>
+    );
+  };
+
+  const associateLinks = (navigation.footerAssociateLinks || []).filter(
+    (l) => l.enabled
+  );
+  const relevantLinks = (navigation.footerRelevantLinks || []).filter(
+    (l) => l.enabled
+  );
+  const otherVerticals = (navigation.footerOtherVerticals || []).filter(
+    (l) => l.enabled
+  );
 
   return (
     <footer className="bg-light-surface text-light-on-surface border-t border-light-outline-variant">
@@ -20,44 +94,9 @@ export function Footer() {
               ASSOCIATE WITH US
             </h3>
             <ul className="flex flex-col gap-3">
-              <li>
-                <button
-                  type="button"
-                  onClick={() => openInquiryModal("partner")}
-                  className="text-left font-body text-body-sm text-light-on-surface-variant hover:text-light-primary transition-colors duration-state-change"
-                  data-design-text-token="body-sm"
-                >
-                  Partner With Us (Family Offices &amp; HNIs)
-                </button>
-              </li>
-              <li>
-                <Link
-                  href="/#who-we-serve"
-                  className="font-body text-body-sm text-light-on-surface-variant hover:text-light-primary transition-colors duration-state-change"
-                  data-design-text-token="body-sm"
-                >
-                  Institutional &amp; Corporate Mandates
-                </Link>
-              </li>
-              <li>
-                <Link
-                  href="/services/property-monetization"
-                  className="font-body text-body-sm text-light-on-surface-variant hover:text-light-primary transition-colors duration-state-change"
-                  data-design-text-token="body-sm"
-                >
-                  Asset Monetization Inquiries
-                </Link>
-              </li>
-              <li>
-                <button
-                  type="button"
-                  onClick={() => openInquiryModal("careers")}
-                  className="text-left font-body text-body-sm text-light-on-surface-variant hover:text-light-primary transition-colors duration-state-change"
-                  data-design-text-token="body-sm"
-                >
-                  Careers
-                </button>
-              </li>
+              {associateLinks.map((item) => (
+                <li key={item.id}>{renderFooterLink(item)}</li>
+              ))}
             </ul>
           </div>
 
@@ -70,87 +109,9 @@ export function Footer() {
               RELEVANT LINKS
             </h3>
             <ul className="flex flex-col gap-3">
-              <li>
-                <Link
-                  href="/#top"
-                  className="font-body text-body-sm text-light-on-surface-variant hover:text-light-primary transition-colors duration-state-change"
-                  data-design-text-token="body-sm"
-                >
-                  Home
-                </Link>
-              </li>
-              <li>
-                <Link
-                  href="/about"
-                  className="font-body text-body-sm text-light-on-surface-variant hover:text-light-primary transition-colors duration-state-change"
-                  data-design-text-token="body-sm"
-                >
-                  About Us
-                </Link>
-              </li>
-              <li>
-                <Link
-                  href="/#who-we-serve"
-                  className="font-body text-body-sm text-light-on-surface-variant hover:text-light-primary transition-colors duration-state-change"
-                  data-design-text-token="body-sm"
-                >
-                  Clients
-                </Link>
-              </li>
-              <li>
-                <Link
-                  href="/#services"
-                  className="font-body text-body-sm text-light-on-surface-variant hover:text-light-primary transition-colors duration-state-change"
-                  data-design-text-token="body-sm"
-                >
-                  Services
-                </Link>
-              </li>
-              <li>
-                <Link
-                  href="/#asset-classes"
-                  className="font-body text-body-sm text-light-on-surface-variant hover:text-light-primary transition-colors duration-state-change"
-                  data-design-text-token="body-sm"
-                >
-                  Asset Classes
-                </Link>
-              </li>
-              <li>
-                <Link
-                  href="/#why-flexwealth"
-                  className="font-body text-body-sm text-light-on-surface-variant hover:text-light-primary transition-colors duration-state-change"
-                  data-design-text-token="body-sm"
-                >
-                  Approach
-                </Link>
-              </li>
-              <li>
-                <Link
-                  href="/blogs"
-                  className="font-body text-body-sm text-light-on-surface-variant hover:text-light-primary transition-colors duration-state-change"
-                  data-design-text-token="body-sm"
-                >
-                  Blogs
-                </Link>
-              </li>
-              <li>
-                <Link
-                  href="/#faqs"
-                  className="font-body text-body-sm text-light-on-surface-variant hover:text-light-primary transition-colors duration-state-change"
-                  data-design-text-token="body-sm"
-                >
-                  FAQs
-                </Link>
-              </li>
-              <li>
-                <Link
-                  href="/#book-call"
-                  className="font-body text-body-sm text-light-on-surface-variant hover:text-light-primary transition-colors duration-state-change"
-                  data-design-text-token="body-sm"
-                >
-                  Book a Video Call
-                </Link>
-              </li>
+              {relevantLinks.map((item) => (
+                <li key={item.id}>{renderFooterLink(item)}</li>
+              ))}
             </ul>
           </div>
 
@@ -163,78 +124,23 @@ export function Footer() {
               OTHER VERTICALS
             </h3>
             <ul className="flex flex-col gap-3">
-              <li>
-                <a
-                  href={ECOSYSTEM_URLS.flexettle}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1 font-body text-body-sm text-light-on-surface-variant hover:text-light-primary transition-colors duration-state-change"
-                  data-design-text-token="body-sm"
-                >
-                  <span>Corporate Real Estate Advisory — Flexettle</span>
-                  <span
-                    className="material-symbols-outlined text-[14px]"
-                    aria-hidden="true"
-                  >
-                    open_in_new
-                  </span>
-                </a>
-              </li>
-              <li>
-                <a
-                  href={ECOSYSTEM_URLS.flexespace}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1 font-body text-body-sm text-light-on-surface-variant hover:text-light-primary transition-colors duration-state-change"
-                  data-design-text-token="body-sm"
-                >
-                  <span>Managed Coworking &amp; Coliving — Flexespaces</span>
-                  <span
-                    className="material-symbols-outlined text-[14px]"
-                    aria-hidden="true"
-                  >
-                    open_in_new
-                  </span>
-                </a>
-              </li>
+              {otherVerticals.map((item) => (
+                <li key={item.id}>{renderFooterLink(item)}</li>
+              ))}
             </ul>
             <div className="flex flex-wrap items-center gap-4 pt-3">
-              <a
-                href="https://www.linkedin.com/company/flexettle"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="font-label text-label-md text-light-on-surface hover:text-light-primary transition-colors duration-state-change"
-                data-design-text-token="label-md"
-              >
-                LinkedIn
-              </a>
-              <a
-                href="https://www.facebook.com/flexettle"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="font-label text-label-md text-light-on-surface hover:text-light-primary transition-colors duration-state-change"
-                data-design-text-token="label-md"
-              >
-                Facebook
-              </a>
-              <a
-                href="https://www.instagram.com/flexettle"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="font-label text-label-md text-light-on-surface hover:text-light-primary transition-colors duration-state-change"
-                data-design-text-token="label-md"
-              >
-                Instagram
-              </a>
-              <a
-                href="https://www.twitter.com/flexettle"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="font-label text-label-md text-light-on-surface hover:text-light-primary transition-colors duration-state-change"
-                data-design-text-token="label-md"
-              >
-                X
-              </a>
+              {(siteGlobal.socialLinks || []).map((social) => (
+                <a
+                  key={social.id}
+                  href={social.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="font-label text-label-md text-light-on-surface hover:text-light-primary transition-colors duration-state-change"
+                  data-design-text-token="label-md"
+                >
+                  {social.label}
+                </a>
+              ))}
             </div>
           </div>
 
@@ -251,19 +157,17 @@ export function Footer() {
                 <strong className="font-semibold text-light-on-surface">
                   Corporate Office:
                 </strong>{" "}
-                1st Floor, Plot No 44, Sector 44, near HUDA City Centre,
-                Gurugram, Haryana, India 122003
+                {siteGlobal.corporateOfficeAddress}
               </p>
               <p data-design-text-token="body-sm">
                 <strong className="font-semibold text-light-on-surface">
                   Registered Office:
                 </strong>{" "}
-                505, 5th Floor, Eros City Square, Sector 49, Rosewood City,
-                Gurugram, Haryana, India 122018
+                {siteGlobal.registeredOfficeAddress}
               </p>
               <p data-design-text-token="body-sm">
                 <a
-                  href={WHATSAPP_URL}
+                  href={siteGlobal.whatsappUrl}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="inline-flex items-center gap-1.5 font-label text-label-md text-light-primary hover:text-light-primary-hover hover:underline transition-colors duration-state-change"
@@ -283,10 +187,7 @@ export function Footer() {
 
         {/* Bottom Legal Bar */}
         <div className="pt-8 sm:pr-20 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 font-body text-body-sm text-light-on-surface-variant">
-          <p data-design-text-token="body-sm">
-            © 2026 Flexewealth (A Flexettle Initiative · Gangaur Realtech and
-            Relocations Pvt Ltd). All rights reserved.
-          </p>
+          <p data-design-text-token="body-sm">{siteGlobal.copyrightText}</p>
           <div className="flex items-center gap-6">
             <Link
               href="/privacy-policy"

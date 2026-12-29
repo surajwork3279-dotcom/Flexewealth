@@ -1,11 +1,30 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { SectionRenderer } from "@/components/sections/SectionRenderer";
+import { JsonLdScripts } from "@/components/seo/JsonLdScripts";
+import { getPageBySlugUncached } from "@/lib/db/pages";
+import { getAllSettingsUncached } from "@/lib/db/settings";
+import { buildPageMetadata } from "@/lib/seo/metadata";
+import { resolveRenderedPageSchemas } from "@/lib/seo/schema-validator";
 
-export const metadata: Metadata = {
-  title: "Terms & Conditions — Flexewealth | Real Estate Portfolio Management",
-  description:
-    "Terms governing the use of Flexewealth advisory materials, consultation scheduling, and real estate portfolio management engagements.",
-};
+export const dynamic = "force-dynamic";
+
+export async function generateMetadata(): Promise<Metadata> {
+  const [page, settings] = await Promise.all([
+    getPageBySlugUncached("/terms-and-conditions"),
+    getAllSettingsUncached(),
+  ]);
+  return buildPageMetadata({
+    title: page?.title || "Terms & Conditions",
+    description:
+      page?.content.intro ||
+      "Terms governing the use of Flexewealth advisory materials, consultation scheduling, and real estate portfolio management engagements.",
+    slug: "/terms-and-conditions",
+    seo: page?.seo,
+    globalSettings: settings.site_global,
+    trackingSettings: settings.tracking,
+  });
+}
 
 const TERMS_SECTIONS = [
   {
@@ -30,9 +49,18 @@ const TERMS_SECTIONS = [
   },
 ];
 
-export default function TermsAndConditionsPage() {
+export default async function TermsAndConditionsPage() {
+  const [page, settings] = await Promise.all([
+    getPageBySlugUncached("/terms-and-conditions"),
+    getAllSettingsUncached(),
+  ]);
+  const schemas = page
+    ? resolveRenderedPageSchemas(page, settings.global_faqs)
+    : [];
+
   return (
     <main className="flex-1 bg-light-surface">
+      <JsonLdScripts schemas={schemas} />
       <section className="bg-light-surface py-section-sm lg:py-section-lg border-b border-light-outline-variant">
         <div className="max-w-4xl mx-auto px-5 md:px-page-margin flex flex-col gap-3">
           <Link
@@ -48,10 +76,10 @@ export default function TermsAndConditionsPage() {
             <span>Back to Home</span>
           </Link>
           <p className="font-label text-label-md tracking-wider uppercase text-light-primary">
-            LEGAL &amp; ENGAGEMENT TERMS
+            {page?.content.eyebrow || "LEGAL & ENGAGEMENT TERMS"}
           </p>
           <h1 className="font-headline text-display-lg-mobile md:text-headline-lg text-light-on-surface">
-            Terms &amp; Conditions
+            {page?.content.h1 || "Terms & Conditions"}
           </h1>
           <p className="font-mono text-label-sm text-light-on-surface-variant tabular-nums">
             Last Updated: December 2026 • Flexewealth (A Flexettle Initiative)
@@ -76,6 +104,15 @@ export default function TermsAndConditionsPage() {
           ))}
         </div>
       </section>
+
+      {page && page.content.sections.length > 0 && (
+        <SectionRenderer
+          sections={page.content.sections}
+          globalTestimonials={settings.global_testimonials}
+          globalFaqs={settings.global_faqs}
+          whatsappUrl={settings.site_global.whatsappUrl}
+        />
+      )}
     </main>
   );
 }

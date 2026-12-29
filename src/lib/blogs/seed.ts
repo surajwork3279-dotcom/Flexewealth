@@ -1,6 +1,6 @@
-import type { BlogPost } from "./types";
+import type { LegacySeedBlogPost } from "./types";
 
-export const SEED_BLOG_POSTS: BlogPost[] = [
+export const SEED_BLOG_POSTS: LegacySeedBlogPost[] = [
   {
     id: "fw-post-leased-to-divest",
     title: 'Why "Leased-to-Divest" Beats Selling a Vacant Property',

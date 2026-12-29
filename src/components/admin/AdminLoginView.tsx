@@ -86,8 +86,8 @@ export function AdminLoginView() {
               Sign in to Admin Console
             </h1>
             <p className="font-body text-body-md text-light-on-surface-variant">
-              Authenticate to manage Flexewealth Journal posts, drafts, and live
-              publishing.
+              Sign in with your Admin, SEO Manager, or Editor credentials to
+              manage Flexewealth pages, SEO, schemas, blogs, and settings.
             </p>
           </div>
 
@@ -163,8 +163,8 @@ export function AdminLoginView() {
           </form>
 
           <p className="font-body text-body-sm text-light-on-surface-variant pt-4 border-t border-light-outline-variant">
-            Protected by signed HttpOnly session cookies. All administrative API
-            endpoints enforce server-side session verification.
+            Protected by salted scrypt authentication, DB-backed HttpOnly
+            sessions, and server-side RBAC enforcement.
           </p>
         </div>
       </main>

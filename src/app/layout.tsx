@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { headers } from "next/headers";
 import {
   Instrument_Sans,
   Red_Hat_Text,
@@ -6,6 +7,19 @@ import {
 } from "next/font/google";
 import "./globals.css";
 import { SiteChrome } from "@/components/SiteChrome";
+import {
+  CustomFooterTags,
+  CustomHeadTags,
+} from "@/components/seo/CustomHeadTags";
+import {
+  TrackingBodyEndScripts,
+  TrackingBodyStartScripts,
+  TrackingHeadScripts,
+} from "@/components/seo/TrackingScripts";
+import { getBlogBySlugUncached } from "@/lib/db/blogs";
+import { getPageBySlugUncached } from "@/lib/db/pages";
+import { getAllSettingsUncached } from "@/lib/db/settings";
+import { buildPageMetadata } from "@/lib/seo/metadata";
 
 const redHatText = Red_Hat_Text({
   subsets: ["latin"],
@@ -28,89 +42,93 @@ const sourceCodePro = Source_Code_Pro({
   display: "swap",
 });
 
-const SITE_URL = (
-  process.env.NEXT_PUBLIC_SITE_URL?.trim() || "https://flexewealth.com"
-).replace(/\/+$/, "");
+export async function generateMetadata(): Promise<Metadata> {
+  const settings = await getAllSettingsUncached();
+  return buildPageMetadata({
+    title:
+      "Flexewealth — Real Estate Portfolio Management | Gurugram & Delhi NCR",
+    description: settings.site_global.defaultMetaDescription,
+    slug: "/",
+    globalSettings: settings.site_global,
+    trackingSettings: settings.tracking,
+  });
+}
 
-const SITE_TITLE =
-  "Flexewealth — Real Estate Portfolio Management | Gurugram & Delhi NCR";
-const SITE_DESCRIPTION =
-  "Flexewealth advises Family Offices, HNIs, Private Investors, and Corporates on strategic real estate investments, yield monetization, and end-to-end asset stewardship in Gurugram and Delhi NCR.";
-
-export const metadata: Metadata = {
-  metadataBase: new URL(SITE_URL),
-  alternates: {
-    canonical: "./",
-  },
-  title: SITE_TITLE,
-  description: SITE_DESCRIPTION,
-  openGraph: {
-    title: SITE_TITLE,
-    description: SITE_DESCRIPTION,
-    url: SITE_URL,
-    siteName: "Flexewealth",
-    type: "website",
-    images: [
-      {
-        url: "/images/commercial-office.jpg",
-        width: 1200,
-        height: 800,
-        alt: "Flexewealth Real Estate Portfolio Management — Gurugram & Delhi NCR",
-      },
-    ],
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: SITE_TITLE,
-    description: SITE_DESCRIPTION,
-    images: ["/images/commercial-office.jpg"],
-  },
-};
-
-const JSON_LD = {
-  "@context": "https://schema.org",
-  "@type": ["FinancialService", "Organization"],
-  name: "Flexewealth",
-  alternateName: "Flexewealth Real Estate Portfolio Management",
-  url: SITE_URL,
-  logo: `${SITE_URL}/icon.svg`,
-  image: `${SITE_URL}/images/commercial-office.jpg`,
-  description: SITE_DESCRIPTION,
-  founder: {
-    "@type": "Person",
-    name: "Suraj Sharma",
-    jobTitle: "Founder & Principal Portfolio Manager",
-  },
-  parentOrganization: {
-    "@type": "Organization",
-    name: "Gangaur Realtech and Relocations Pvt Ltd",
-  },
-  areaServed: [
-    { "@type": "City", name: "Gurugram" },
-    { "@type": "AdministrativeArea", name: "Delhi NCR" },
-  ],
-  address: {
-    "@type": "PostalAddress",
-    streetAddress:
-      "1st Floor, Plot No 44, Sector 44, near HUDA City Centre",
-    addressLocality: "Gurugram",
-    addressRegion: "Haryana",
-    postalCode: "122003",
-    addressCountry: "IN",
-  },
-  sameAs: [
-    "https://www.linkedin.com/company/flexettle",
-    "https://www.facebook.com/flexettle",
-    "https://www.instagram.com/flexettle",
-    "https://www.twitter.com/flexettle",
-  ],
-};
-
-export default function RootLayout({
+export default async function RootLayout({
   children,
 }: Readonly<{
   children: React.ReactNode;
 }>) {
+  const [hdrs, settings] = await Promise.all([
+    headers(),
+    getAllSettingsUncached(),
+  ]);
+
+  const rawPathname = hdrs.get("x-pathname") || "/";
+  const isAdminRoute =
+    rawPathname === "/admin" || rawPathname.startsWith("/admin/");
+
+  // Resolve per-page or per-blog custom head/footer snippets for SSR on public routes ONLY
+  const headSnippets: Array<{ id: string; code: string }> = [];
+  const footerSnippets: Array<{ id: string; code: string }> = [];
+
+  if (!isAdminRoute) {
+    if (settings.site_global.customGlobalHead?.trim()) {
+      headSnippets.push({
+        id: "global-head",
+        code: settings.site_global.customGlobalHead,
+      });
+    }
+    if (settings.site_global.customGlobalFooter?.trim()) {
+      footerSnippets.push({
+        id: "global-footer",
+        code: settings.site_global.customGlobalFooter,
+      });
+    }
+
+    try {
+      const normalizedPath =
+        rawPathname.length > 1 ? rawPathname.replace(/\/+$/, "") : "/";
+      if (
+        normalizedPath.startsWith("/blogs/") ||
+        normalizedPath.startsWith("/journal/")
+      ) {
+        const blogSlug = normalizedPath.split("/")[2];
+        if (blogSlug) {
+          const blog = await getBlogBySlugUncached(blogSlug);
+          if (blog?.customHead?.trim()) {
+            headSnippets.push({
+              id: `blog-head-${blog.id}`,
+              code: blog.customHead,
+            });
+          }
+          if (blog?.customFooter?.trim()) {
+            footerSnippets.push({
+              id: `blog-footer-${blog.id}`,
+              code: blog.customFooter,
+            });
+          }
+        }
+      } else {
+        const page = await getPageBySlugUncached(normalizedPath);
+        if (page?.customHead?.trim()) {
+          headSnippets.push({
+            id: `page-head-${page.id}`,
+            code: page.customHead,
+          });
+        }
+        if (page?.customFooter?.trim()) {
+          footerSnippets.push({
+            id: `page-footer-${page.id}`,
+            code: page.customFooter,
+          });
+        }
+      }
+    } catch {
+      // Non-fatal fallback
+    }
+  }
+
   return (
     <html
       lang="en"
@@ -121,13 +139,29 @@ export default function RootLayout({
           href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap"
           rel="stylesheet"
         />
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(JSON_LD) }}
-        />
+        {!isAdminRoute && (
+          <>
+            <TrackingHeadScripts tracking={settings.tracking} />
+            <CustomHeadTags snippets={headSnippets} />
+          </>
+        )}
       </head>
       <body className="bg-light-surface text-light-on-surface font-body antialiased min-h-screen flex flex-col selection:bg-light-primary-container selection:text-light-on-primary-container">
-        <SiteChrome>{children}</SiteChrome>
+        {!isAdminRoute && (
+          <TrackingBodyStartScripts tracking={settings.tracking} />
+        )}
+        <SiteChrome
+          siteGlobal={settings.site_global}
+          navigation={settings.navigation}
+        >
+          {children}
+        </SiteChrome>
+        {!isAdminRoute && (
+          <>
+            <TrackingBodyEndScripts tracking={settings.tracking} />
+            <CustomFooterTags snippets={footerSnippets} />
+          </>
+        )}
       </body>
     </html>
   );

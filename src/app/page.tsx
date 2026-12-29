@@ -1,33 +1,108 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import { ClientMandatesSection } from "@/components/ClientMandatesSection";
 import { ConsultationBookingWidget } from "@/components/ConsultationBookingWidget";
 import { JournalSection } from "@/components/JournalSection";
+import { SectionRenderer } from "@/components/sections/SectionRenderer";
+import { JsonLdScripts } from "@/components/seo/JsonLdScripts";
 import {
   ASSET_CLASSES,
   ECOSYSTEM_PILLARS,
-  FAQ_ITEMS,
   SERVICE_PILLARS,
   WHY_FLEXWEALTH,
 } from "@/data/content";
-import { getPublishedBlogs } from "@/lib/blogs/storage";
+import { getPublishedBlogs } from "@/lib/db/blogs";
+import { getPageBySlugUncached } from "@/lib/db/pages";
+import { getAllSettingsUncached } from "@/lib/db/settings";
+import { buildPageMetadata } from "@/lib/seo/metadata";
+import { resolveRenderedPageSchemas } from "@/lib/seo/schema-validator";
 
 export const dynamic = "force-dynamic";
 
+export async function generateMetadata(): Promise<Metadata> {
+  const [page, settings] = await Promise.all([
+    getPageBySlugUncached("/"),
+    getAllSettingsUncached(),
+  ]);
+  return buildPageMetadata({
+    title:
+      page?.title ||
+      "Flexewealth — Real Estate Portfolio Management | Gurugram & Delhi NCR",
+    description:
+      page?.content.intro || settings.site_global.defaultMetaDescription,
+    slug: "/",
+    seo: page?.seo,
+    globalSettings: settings.site_global,
+    trackingSettings: settings.tracking,
+  });
+}
+
 export default async function HomePage() {
-  const publishedBlogs = await getPublishedBlogs();
+  const [publishedBlogs, homePage, settings] = await Promise.all([
+    getPublishedBlogs(),
+    getPageBySlugUncached("/"),
+    getAllSettingsUncached(),
+  ]);
+
+  const schemas = homePage
+    ? resolveRenderedPageSchemas(homePage, settings.global_faqs)
+    : [];
+
+  const heroEyebrow =
+    homePage?.content.eyebrow ||
+    "Real Estate Portfolio Management · Gurugram & Delhi NCR";
+  const heroH1 =
+    homePage?.content.h1 ||
+    "Institutional Discipline for Private & Corporate Real Estate Portfolios.";
+  const heroIntro =
+    homePage?.content.intro ||
+    "Flexewealth advises Family Offices, HNIs, Private Investors, and Corporates on strategic real estate investments, yield monetization, and end-to-end asset stewardship—turning physical real estate into a compounding, hands-free financial asset.";
+  const heroBgImage = homePage?.content.heroImage || "/images/hero-bg.webp";
+
+  // Sync live service titles/subtitles/deliverables from offerings_catalog while keeping Pillar card visuals
+  const servicePillars =
+    settings.offerings_catalog.services.length > 0
+      ? settings.offerings_catalog.services.map((svc) => ({
+          slug: svc.slug,
+          badge: svc.badge,
+          title: svc.title,
+          subtitle: svc.subtitle,
+          description: svc.heroDescription,
+          items: svc.deliverables.map((d) => ({
+            icon: d.icon,
+            title: d.title,
+            description: d.summary,
+            textBalance: false,
+          })),
+        }))
+      : SERVICE_PILLARS;
+
+  const assetClasses =
+    settings.offerings_catalog.properties.length > 0
+      ? settings.offerings_catalog.properties.map((p) => ({
+          slug: p.slug,
+          title: p.title,
+          image: p.image,
+          alt: p.alt,
+        }))
+      : ASSET_CLASSES;
+
+  const faqs = settings.global_faqs || [];
 
   return (
     <main id="top" className="flex-1">
+      <JsonLdScripts schemas={schemas} />
+
       {/* Section 1: Hero Section */}
       <section className="relative w-full md:min-h-[calc(100svh-7.25rem)] flex items-center justify-center overflow-hidden bg-light-surface pt-10 pb-24 md:py-24 border-b border-light-outline-variant">
         <img
-          src="/images/hero-bg.webp"
-          alt=""
+          src={heroBgImage}
+          alt={homePage?.content.heroImageAlt || ""}
           width={1376}
           height={768}
           fetchPriority="high"
           decoding="async"
-          aria-hidden="true"
+          aria-hidden={!homePage?.content.heroImageAlt}
           className="absolute inset-0 w-full h-full object-cover object-center opacity-25 pointer-events-none"
         />
         <div className="relative z-10 w-full max-w-5xl mx-auto px-5 md:px-page-margin text-center flex flex-col items-center gap-6">
@@ -35,34 +110,26 @@ export default async function HomePage() {
             className="inline-flex items-center px-3 py-1 rounded-full bg-light-primary-container text-light-on-primary-container font-label text-label-md"
             data-design-text-token="label-md"
           >
-            Real Estate Portfolio Management · Gurugram &amp; Delhi NCR
+            {heroEyebrow}
           </span>
 
           <h1
             className="font-headline text-display-lg-mobile md:text-display-lg text-light-on-surface text-balance max-w-4xl"
             data-design-text-token="display-lg"
           >
-            Institutional Discipline for Private &amp; Corporate Real Estate
-            Portfolios.
+            {heroH1}
           </h1>
 
           <p
             className="font-body text-body-lg text-light-on-surface-variant max-w-2xl text-pretty"
             data-design-text-token="body-lg"
           >
-            Flexewealth advises Family Offices, HNIs, Private Investors, and
-            Corporates on strategic real estate investments, yield monetization,
-            and end-to-end asset stewardship—turning physical real estate into a
-            compounding, hands-free financial asset.
+            {heroIntro}
           </p>
 
           <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-center gap-4 pt-2">
-            {/* COMPONENT: button-with-icon */}
             <a
               href="#book-call"
-              data-component-id="button-with-icon"
-              data-component-type="button"
-              data-component-variant="with-icon"
               className="inline-flex items-center justify-center gap-2 rounded bg-light-primary hover:bg-light-primary-hover text-light-on-primary px-6 py-3 min-h-11 font-label text-label-lg transition-colors duration-state-change ease-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary"
             >
               <span
@@ -112,9 +179,9 @@ export default async function HomePage() {
           </div>
 
           <div className="flex flex-col gap-8">
-            {SERVICE_PILLARS.map((pillar) => (
+            {servicePillars.map((pillar) => (
               <article
-                key={pillar.badge}
+                key={pillar.slug}
                 className="rounded-lg border border-light-outline-variant bg-light-surface p-6 md:p-10 grid grid-cols-1 lg:grid-cols-12 gap-8"
               >
                 <div className="lg:col-span-5 flex flex-col justify-between gap-5">
@@ -188,9 +255,7 @@ export default async function HomePage() {
                           {item.title}
                         </h4>
                         <p
-                          className={`font-body text-body-md text-light-on-surface-variant ${
-                            item.textBalance ? "text-balance" : ""
-                          }`}
+                          className="font-body text-body-md text-light-on-surface-variant"
                           data-design-text-token="body-md"
                         >
                           {item.description}
@@ -227,7 +292,7 @@ export default async function HomePage() {
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6 items-stretch">
-            {ASSET_CLASSES.map((asset) => (
+            {assetClasses.map((asset) => (
               <Link
                 key={asset.slug}
                 href={`/properties/${asset.slug}`}
@@ -349,14 +414,8 @@ export default async function HomePage() {
       >
         <div className="max-w-7xl mx-auto px-5 md:px-page-margin">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
-            {/* Left Column: Executive Portrait Card */}
             <div className="lg:col-span-5">
-              <article
-                data-component-id="card-action"
-                data-component-type="card"
-                data-component-variant="action"
-                className="rounded-lg bg-light-surface border border-light-outline-variant overflow-hidden"
-              >
+              <article className="rounded-lg bg-light-surface border border-light-outline-variant overflow-hidden">
                 <div className="bg-light-surface-container-low p-3 pb-0">
                   <img
                     src="/images/principal-suraj-sharma.jpg"
@@ -370,22 +429,13 @@ export default async function HomePage() {
                 </div>
                 <div className="p-6 flex flex-col gap-4">
                   <div className="flex flex-col gap-1">
-                    <h3
-                      className="font-headline text-headline-sm text-light-on-surface"
-                      data-design-text-token="headline-sm"
-                    >
+                    <h3 className="font-headline text-headline-sm text-light-on-surface">
                       Suraj Sharma
                     </h3>
-                    <p
-                      className="font-title text-title-md text-light-primary"
-                      data-design-text-token="title-md"
-                    >
+                    <p className="font-title text-title-md text-light-primary">
                       Founder &amp; Principal Portfolio Manager, Flexewealth
                     </p>
-                    <p
-                      className="font-body text-body-sm text-light-on-surface-variant flex items-center gap-1.5 mt-1"
-                      data-design-text-token="body-sm"
-                    >
+                    <p className="font-body text-body-sm text-light-on-surface-variant flex items-center gap-1.5 mt-1">
                       <span
                         className="material-symbols-outlined text-[16px]"
                         aria-hidden="true"
@@ -408,84 +458,57 @@ export default async function HomePage() {
                       >
                         open_in_new
                       </span>
-                      <span data-design-text-token="label-lg">
-                        Connect on LinkedIn
-                      </span>
+                      <span>Connect on LinkedIn</span>
                     </a>
-                    <span
-                      className="text-light-outline-variant"
-                      aria-hidden="true"
-                    >
+                    <span className="text-light-outline-variant" aria-hidden="true">
                       |
                     </span>
                     <a
                       href="#book-call"
                       className="inline-flex items-center gap-1.5 font-label text-label-lg text-light-primary hover:text-light-primary-hover transition-colors duration-state-change"
                     >
-                      <span data-design-text-token="label-lg">
-                        Book a Video Call with Suraj
-                      </span>
+                      <span>Book a Video Call with Suraj</span>
                     </a>
                   </div>
                 </div>
               </article>
             </div>
 
-            {/* Right Column: Founder's Note */}
             <div className="lg:col-span-7 flex flex-col gap-6">
               <div className="flex flex-col gap-3">
-                <p
-                  className="font-label text-label-md tracking-wider uppercase text-light-primary"
-                  data-design-text-token="label-md"
-                >
+                <p className="font-label text-label-md tracking-wider uppercase text-light-primary">
                   MEET YOUR PORTFOLIO PARTNER
                 </p>
-                <h2
-                  className="font-headline text-headline-lg-mobile md:text-headline-lg text-light-on-surface text-balance"
-                  data-design-text-token="headline-lg"
-                >
+                <h2 className="font-headline text-headline-lg-mobile md:text-headline-lg text-light-on-surface text-balance">
                   Built on Alignment, Clarity, and Long-Term Stewardship.
                 </h2>
               </div>
 
               <blockquote className="rounded-md bg-light-surface border border-light-outline-variant p-7 flex flex-col gap-5">
-                <p
-                  className="font-body text-body-lg text-light-on-surface text-pretty"
-                  data-design-text-token="body-lg"
-                >
+                <p className="font-body text-body-lg text-light-on-surface text-pretty">
                   “Across India, discerning investors, business families, and
                   corporates hold extraordinary wealth in real estate—yet most
                   are underserved by a fragmented market of transactional
                   brokers who disappear the moment a sale deed or lease is
                   signed.
                 </p>
-                <p
-                  className="font-body text-body-lg text-light-on-surface text-pretty"
-                  data-design-text-token="body-lg"
-                >
-                  I started{" "}
-                  <strong className="font-semibold">Flexewealth</strong> to
-                  bring institutional discipline and personal accountability to
-                  private and corporate real estate portfolios. Whether we are
-                  evaluating your very first commercial acquisition, structuring
-                  a &apos;Leased-to-Divest&apos; exit, or overseeing the
-                  day-to-day upkeep of a prime asset, my commitment is simple: I
-                  treat every square foot in your portfolio with the exact
-                  rigor, caution, and ambition I apply to my own capital.
+                <p className="font-body text-body-lg text-light-on-surface text-pretty">
+                  I started <strong className="font-semibold">Flexewealth</strong>{" "}
+                  to bring institutional discipline and personal accountability
+                  to private and corporate real estate portfolios. Whether we
+                  are evaluating your very first commercial acquisition,
+                  structuring a &apos;Leased-to-Divest&apos; exit, or overseeing
+                  the day-to-day upkeep of a prime asset, my commitment is
+                  simple: I treat every square foot in your portfolio with the
+                  exact rigor, caution, and ambition I apply to my own capital.
                 </p>
-                <p
-                  className="font-body text-body-lg text-light-on-surface text-pretty"
-                  data-design-text-token="body-lg"
-                >
+                <p className="font-body text-body-lg text-light-on-surface text-pretty">
                   No noise, no sales pressure—just transparent underwriting and
                   dedicated execution. I invite you to schedule a private video
                   call so we can discuss your portfolio goals directly.”
                 </p>
                 <div className="pt-3 border-t border-light-outline-variant">
-                  <p
-                    className="font-title text-title-md text-light-on-surface"
-                    data-design-text-token="title-md"
-                  >
+                  <p className="font-title text-title-md text-light-on-surface">
                     — Suraj Sharma,{" "}
                     <span className="font-normal text-light-on-surface-variant">
                       Founder, Flexewealth
@@ -494,7 +517,6 @@ export default async function HomePage() {
                 </div>
               </blockquote>
 
-              {/* Vision & Mission Side-by-Side Cards */}
               <div className="grid grid-cols-1 md:grid-cols-2 gap-6 pt-2 items-stretch">
                 <article className="rounded-lg bg-light-surface border border-light-outline-variant p-6 flex flex-col gap-3 h-full">
                   <div className="flex items-center gap-3">
@@ -506,17 +528,11 @@ export default async function HomePage() {
                         visibility
                       </span>
                     </div>
-                    <h3
-                      className="font-title text-title-lg text-light-on-surface"
-                      data-design-text-token="title-lg"
-                    >
+                    <h3 className="font-title text-title-lg text-light-on-surface">
                       Our Vision
                     </h3>
                   </div>
-                  <p
-                    className="font-body text-body-md text-light-on-surface-variant text-pretty"
-                    data-design-text-token="body-md"
-                  >
+                  <p className="font-body text-body-md text-light-on-surface-variant text-pretty">
                     To become India’s most trusted boutique real estate
                     portfolio partner for Family Offices, HNIs, Investors, and
                     Corporates—redefining property ownership from fragmented,
@@ -535,17 +551,11 @@ export default async function HomePage() {
                         compass_calibration
                       </span>
                     </div>
-                    <h3
-                      className="font-title text-title-lg text-light-on-surface"
-                      data-design-text-token="title-lg"
-                    >
+                    <h3 className="font-title text-title-lg text-light-on-surface">
                       Our Mission
                     </h3>
                   </div>
-                  <p
-                    className="font-body text-body-md text-light-on-surface-variant text-pretty"
-                    data-design-text-token="body-md"
-                  >
+                  <p className="font-body text-body-md text-light-on-surface-variant text-pretty">
                     To protect and compound our clients’ real estate wealth
                     across every market cycle through disciplined entry and exit
                     advisory, creative yield monetization, and meticulous
@@ -557,26 +567,16 @@ export default async function HomePage() {
             </div>
           </div>
 
-          {/* The Flex Family Ecosystem */}
           <div className="mt-14 pt-12 border-t border-light-outline-variant">
             <div className="max-w-3xl mb-8 flex flex-col gap-2.5">
-              <p
-                className="font-label text-label-md tracking-wider uppercase text-light-primary"
-                data-design-text-token="label-md"
-              >
+              <p className="font-label text-label-md tracking-wider uppercase text-light-primary">
                 THE FLEX FAMILY ECOSYSTEM
               </p>
-              <h3
-                className="font-headline text-headline-md text-light-on-surface text-balance"
-                data-design-text-token="headline-md"
-              >
+              <h3 className="font-headline text-headline-md text-light-on-surface text-balance">
                 Grounded in Real-World Operating Experience Across Three
                 Pillars.
               </h3>
-              <p
-                className="font-body text-body-md text-light-on-surface-variant text-pretty"
-                data-design-text-token="body-md"
-              >
+              <p className="font-body text-body-md text-light-on-surface-variant text-pretty">
                 Led by Suraj Sharma, Flexewealth draws institutional market
                 intelligence and operational rigor from two established sister
                 businesses in the Flex Family.
@@ -587,9 +587,6 @@ export default async function HomePage() {
               {ECOSYSTEM_PILLARS.map((pillar) => (
                 <article
                   key={pillar.title}
-                  data-component-id="card-elevated"
-                  data-component-type="card"
-                  data-component-variant="elevated"
                   className={`rounded-lg p-6 flex flex-col justify-between gap-4 h-full border bg-light-surface ${
                     pillar.featured
                       ? "border-light-primary"
@@ -612,21 +609,14 @@ export default async function HomePage() {
                             ? "bg-light-primary-container text-light-on-primary-container"
                             : "bg-light-surface-container-low border border-light-outline-variant text-light-on-surface-variant"
                         }`}
-                        data-design-text-token="label-md"
                       >
                         {pillar.badge}
                       </span>
                     </div>
-                    <h4
-                      className="font-headline text-headline-sm text-light-on-surface"
-                      data-design-text-token="headline-sm"
-                    >
+                    <h4 className="font-headline text-headline-sm text-light-on-surface">
                       {pillar.title}
                     </h4>
-                    <p
-                      className="font-body text-body-md text-light-on-surface-variant text-pretty"
-                      data-design-text-token="body-md"
-                    >
+                    <p className="font-body text-body-md text-light-on-surface-variant text-pretty">
                       {pillar.description}
                     </p>
                   </div>
@@ -637,9 +627,7 @@ export default async function HomePage() {
                       rel={pillar.featured ? undefined : "noopener noreferrer"}
                       className="inline-flex items-center gap-1.5 font-label text-label-lg text-light-primary hover:text-light-primary-hover transition-colors duration-state-change"
                     >
-                      <span data-design-text-token="label-lg">
-                        {pillar.linkLabel}
-                      </span>
+                      <span>{pillar.linkLabel}</span>
                       <span
                         className="material-symbols-outlined text-[16px]"
                         aria-hidden="true"
@@ -662,26 +650,16 @@ export default async function HomePage() {
       >
         <div className="max-w-7xl mx-auto px-5 md:px-page-margin">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
-            {/* Left Side: Consultation Details */}
             <div className="lg:col-span-6 flex flex-col gap-6">
               <div className="flex flex-col gap-3">
-                <p
-                  className="font-label text-label-md tracking-wider uppercase text-light-primary"
-                  data-design-text-token="label-md"
-                >
+                <p className="font-label text-label-md tracking-wider uppercase text-light-primary">
                   PRIVATE CONSULTATION
                 </p>
-                <h2
-                  className="font-headline text-headline-lg-mobile md:text-headline-lg text-light-on-surface text-balance"
-                  data-design-text-token="headline-lg"
-                >
+                <h2 className="font-headline text-headline-lg-mobile md:text-headline-lg text-light-on-surface text-balance">
                   Let’s Discuss Your Real Estate Portfolio Over a Private Video
                   Call.
                 </h2>
-                <p
-                  className="font-body text-body-lg text-light-on-surface-variant text-pretty"
-                  data-design-text-token="body-lg"
-                >
+                <p className="font-body text-body-lg text-light-on-surface-variant text-pretty">
                   Schedule a confidential, 30-minute 1-on-1 video consultation
                   directly with Suraj Sharma. Whether you are looking to deploy
                   fresh capital, unlock higher yield from an existing property,
@@ -690,57 +668,41 @@ export default async function HomePage() {
                 </p>
               </div>
 
-              <p
-                className="font-body text-body-sm text-light-on-surface-variant italic"
-                data-design-text-token="body-sm"
-              >
+              <p className="font-body text-body-sm text-light-on-surface-variant italic">
                 Strictly confidential • Zero obligation • Direct conversation
                 with the Principal
               </p>
             </div>
 
-            {/* Right Side: Interactive Booking Widget + WhatsApp Fallback */}
             <ConsultationBookingWidget />
           </div>
         </div>
       </section>
 
-      {/* Section 8: Frequently Asked Questions */}
+      {/* Section 8: Frequently Asked Questions (CMS Managed) */}
       <section
         id="faqs"
         className="bg-light-surface-container-low py-section-sm lg:py-section-lg border-b border-light-outline-variant"
       >
         <div className="max-w-4xl mx-auto px-5 md:px-page-margin">
           <div className="mb-10 flex flex-col gap-3">
-            <p
-              className="font-label text-label-md tracking-wider uppercase text-light-primary"
-              data-design-text-token="label-md"
-            >
+            <p className="font-label text-label-md tracking-wider uppercase text-light-primary">
               CLARITY &amp; GOVERNANCE
             </p>
-            <h2
-              className="font-headline text-headline-lg-mobile md:text-headline-lg text-light-on-surface"
-              data-design-text-token="headline-lg"
-            >
+            <h2 className="font-headline text-headline-lg-mobile md:text-headline-lg text-light-on-surface">
               Frequently Asked Questions
             </h2>
           </div>
 
-          {/* COMPONENT: accordion-group */}
-          <div
-            data-component-id="accordion-group"
-            data-component-type="accordion"
-            data-component-variant="group"
-            className="flex flex-col divide-y divide-light-outline-variant rounded-md border border-light-outline-variant bg-light-surface"
-          >
-            {FAQ_ITEMS.map((faq) => (
+          <div className="flex flex-col divide-y divide-light-outline-variant rounded-md border border-light-outline-variant bg-light-surface">
+            {faqs.map((faq, idx) => (
               <details
-                key={faq.question}
+                key={faq.id || idx}
                 className="group"
-                open={faq.defaultOpen}
+                open={faq.defaultOpen ?? idx === 0}
               >
                 <summary className="flex items-center justify-between gap-4 p-6 cursor-pointer list-none font-title text-title-md text-light-on-surface hover:bg-light-surface-container-low transition-colors duration-state-change">
-                  <span data-design-text-token="title-md">{faq.question}</span>
+                  <span>{faq.question}</span>
                   <span
                     className="material-symbols-outlined text-light-on-surface-variant shrink-0 transition-transform duration-state-change group-open:rotate-180"
                     aria-hidden="true"
@@ -749,22 +711,8 @@ export default async function HomePage() {
                   </span>
                 </summary>
                 <div className="px-6 pb-6">
-                  <p
-                    className="font-body text-body-md text-light-on-surface-variant text-pretty"
-                    data-design-text-token="body-md"
-                  >
-                    {faq.answerParts.map((part, idx) =>
-                      part.strong ? (
-                        <strong
-                          key={idx}
-                          className="font-semibold text-light-on-surface"
-                        >
-                          {part.text}
-                        </strong>
-                      ) : (
-                        <span key={idx}>{part.text}</span>
-                      )
-                    )}
+                  <p className="font-body text-body-md text-light-on-surface-variant text-pretty">
+                    {faq.answer}
                   </p>
                 </div>
               </details>
@@ -772,6 +720,16 @@ export default async function HomePage() {
           </div>
         </div>
       </section>
+
+      {/* Optional Additional Page Builder Sections configured on Home */}
+      {homePage && homePage.content.sections.length > 0 && (
+        <SectionRenderer
+          sections={homePage.content.sections}
+          globalTestimonials={settings.global_testimonials}
+          globalFaqs={settings.global_faqs}
+          whatsappUrl={settings.site_global.whatsappUrl}
+        />
+      )}
 
       {/* Section 9: Blog / Insights */}
       <JournalSection posts={publishedBlogs} />

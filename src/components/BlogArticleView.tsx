@@ -17,6 +17,11 @@ export function BlogArticleView({
   isPreview = false,
 }: BlogArticleViewProps) {
   const formattedDate = formatPublishDate(post.publishDate);
+  const updatedIso = "updatedAt" in post ? post.updatedAt : "";
+  const formattedUpdated =
+    updatedIso && updatedIso.slice(0, 10) !== post.publishDate
+      ? formatPublishDate(updatedIso)
+      : "";
   const validFaqs = (post.faqs || []).filter(
     (item) => item.question.trim() && item.answer.trim()
   );
@@ -71,7 +76,8 @@ export function BlogArticleView({
                 </span>
               )}
               <span className="font-mono text-label-sm text-light-on-surface-variant tabular-nums">
-                {formattedDate || "Draft"}
+                Published {formattedDate || "Draft"}
+                {formattedUpdated ? ` • Updated ${formattedUpdated}` : ""}
                 {post.readTime ? ` • ${post.readTime}` : ""}
               </span>
             </div>
@@ -132,16 +138,21 @@ export function BlogArticleView({
         {/* Cover Image + Rich Editorial Content */}
         <div className="max-w-4xl mx-auto px-5 md:px-page-margin py-12 md:py-16 flex flex-col gap-10">
           {post.coverImage && (
-            <div className="rounded-lg overflow-hidden border border-light-outline-variant bg-light-surface-container-low">
+            <figure className="rounded-lg overflow-hidden border border-light-outline-variant bg-light-surface-container-low">
               <img
                 src={post.coverImage}
-                alt={post.title || "Blog cover"}
+                alt={post.featuredImageAlt || post.title || "Blog cover"}
                 width={1280}
                 height={720}
                 decoding="async"
                 className="w-full aspect-[16/9] object-cover"
               />
-            </div>
+              {post.featuredImageCaption && (
+                <figcaption className="px-4 py-2.5 border-t border-light-outline-variant bg-light-surface font-body text-body-sm text-light-on-surface-variant">
+                  {post.featuredImageCaption}
+                </figcaption>
+              )}
+            </figure>
           )}
 
           {/* Rich TipTap Content */}

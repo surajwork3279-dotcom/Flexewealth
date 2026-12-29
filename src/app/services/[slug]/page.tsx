@@ -2,42 +2,68 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { InquiryTriggerButton } from "@/components/InquiryTriggerButton";
-import { SERVICE_DETAILS, getServiceBySlug } from "@/data/details";
+import { SectionRenderer } from "@/components/sections/SectionRenderer";
+import { JsonLdScripts } from "@/components/seo/JsonLdScripts";
+import { getPageBySlugUncached } from "@/lib/db/pages";
+import { getAllSettingsUncached } from "@/lib/db/settings";
+import { buildPageMetadata } from "@/lib/seo/metadata";
+import { resolveRenderedPageSchemas } from "@/lib/seo/schema-validator";
+
+export const dynamic = "force-dynamic";
 
 interface ServicePageProps {
   params: Promise<{ slug: string }>;
-}
-
-export function generateStaticParams() {
-  return SERVICE_DETAILS.map((service) => ({ slug: service.slug }));
 }
 
 export async function generateMetadata({
   params,
 }: ServicePageProps): Promise<Metadata> {
   const { slug } = await params;
-  const service = getServiceBySlug(slug);
+  const [settings, page] = await Promise.all([
+    getAllSettingsUncached(),
+    getPageBySlugUncached(`/services/${slug}`),
+  ]);
+  const service = settings.offerings_catalog.services.find(
+    (s) => s.slug === slug
+  );
   if (!service) {
     return { title: "Service Not Found — Flexewealth" };
   }
-  return {
-    title: service.metaTitle,
-    description: service.metaDescription,
-  };
+  return buildPageMetadata({
+    title: page?.seo.metaTitle || service.metaTitle || service.title,
+    description:
+      page?.seo.metaDescription ||
+      service.metaDescription ||
+      service.heroDescription,
+    slug: `/services/${slug}`,
+    seo: page?.seo,
+    globalSettings: settings.site_global,
+    trackingSettings: settings.tracking,
+  });
 }
 
 export default async function ServiceDetailPage({ params }: ServicePageProps) {
   const { slug } = await params;
-  const service = getServiceBySlug(slug);
+  const [settings, page] = await Promise.all([
+    getAllSettingsUncached(),
+    getPageBySlugUncached(`/services/${slug}`),
+  ]);
+  const allServices = settings.offerings_catalog.services;
+  const service = allServices.find((s) => s.slug === slug);
 
   if (!service) {
     notFound();
   }
 
-  const otherServices = SERVICE_DETAILS.filter((s) => s.slug !== service.slug);
+  const otherServices = allServices.filter((s) => s.slug !== service.slug);
+  const schemas = page
+    ? resolveRenderedPageSchemas(page, settings.global_faqs)
+    : [];
 
   return (
     <main className="flex-1 bg-light-surface">
+      <JsonLdScripts schemas={schemas} />
+
       {/* Hero Band */}
       <section className="bg-light-surface py-section-sm lg:py-section-lg border-b border-light-outline-variant">
         <div className="max-w-7xl mx-auto px-5 md:px-page-margin">
@@ -256,6 +282,15 @@ export default async function ServiceDetailPage({ params }: ServicePageProps) {
           </div>
         </div>
       </section>
+
+      {page && page.content.sections.length > 0 && (
+        <SectionRenderer
+          sections={page.content.sections}
+          globalTestimonials={settings.global_testimonials}
+          globalFaqs={settings.global_faqs}
+          whatsappUrl={settings.site_global.whatsappUrl}
+        />
+      )}
 
       {/* Explore Other Service Pillars */}
       <section className="bg-light-surface-container-low py-section-sm lg:py-section-lg">

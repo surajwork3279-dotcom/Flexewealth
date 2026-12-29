@@ -1,3 +1,3 @@
 export const dynamic = "force-dynamic";
 
-export { default, metadata } from "@/app/blogs/page";
+export { default, generateMetadata } from "@/app/blogs/page";
