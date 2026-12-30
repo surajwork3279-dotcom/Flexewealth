@@ -1,5 +1,6 @@
 import Link from "next/link";
 import {
+  DEFAULT_BLOG_FAQS,
   type BlogPost,
   type BlogPostInput,
   formatPublishDate,
@@ -25,6 +26,7 @@ export function BlogArticleView({
   const validFaqs = (post.faqs || []).filter(
     (item) => item.question.trim() && item.answer.trim()
   );
+  const displayFaqs = validFaqs.length > 0 ? validFaqs : DEFAULT_BLOG_FAQS;
 
   return (
     <div className="bg-light-surface">
@@ -166,39 +168,37 @@ export function BlogArticleView({
             }}
           />
 
-          {/* Article FAQs Accordion Group */}
-          {validFaqs.length > 0 && (
-            <section className="pt-6 border-t border-light-outline-variant flex flex-col gap-5">
-              <div className="flex flex-col gap-1.5">
-                <p className="font-label text-label-md tracking-wider uppercase text-light-primary">
-                  FREQUENTLY ASKED QUESTIONS
-                </p>
-                <h2 className="font-headline text-headline-md text-light-on-surface">
-                  Key Questions Answered
-                </h2>
-              </div>
-              <div className="flex flex-col divide-y divide-light-outline-variant rounded-md border border-light-outline-variant bg-light-surface">
-                {validFaqs.map((faq, idx) => (
-                  <details key={idx} className="group" open={idx === 0}>
-                    <summary className="flex items-center justify-between gap-4 p-5 cursor-pointer list-none font-title text-title-md text-light-on-surface hover:bg-light-surface-container-low transition-colors duration-state-change">
-                      <span>{faq.question}</span>
-                      <span
-                        className="material-symbols-outlined text-light-on-surface-variant shrink-0 transition-transform duration-state-change group-open:rotate-180"
-                        aria-hidden="true"
-                      >
-                        expand_more
-                      </span>
-                    </summary>
-                    <div className="px-5 pb-5">
-                      <p className="font-body text-body-md text-light-on-surface-variant text-pretty">
-                        {faq.answer}
-                      </p>
-                    </div>
-                  </details>
-                ))}
-              </div>
-            </section>
-          )}
+          {/* Article FAQs Accordion Group (Always Rendered) */}
+          <section className="pt-6 border-t border-light-outline-variant flex flex-col gap-5">
+            <div className="flex flex-col gap-1.5">
+              <p className="font-label text-label-md tracking-wider uppercase text-light-primary">
+                FREQUENTLY ASKED QUESTIONS
+              </p>
+              <h2 className="font-headline text-headline-md text-light-on-surface">
+                Key Questions Answered
+              </h2>
+            </div>
+            <div className="flex flex-col divide-y divide-light-outline-variant rounded-md border border-light-outline-variant bg-light-surface">
+              {displayFaqs.map((faq, idx) => (
+                <details key={idx} className="group" open={idx === 0}>
+                  <summary className="flex items-center justify-between gap-4 p-5 cursor-pointer list-none font-title text-title-md text-light-on-surface hover:bg-light-surface-container-low transition-colors duration-state-change">
+                    <span>{faq.question}</span>
+                    <span
+                      className="material-symbols-outlined text-light-on-surface-variant shrink-0 transition-transform duration-state-change group-open:rotate-180"
+                      aria-hidden="true"
+                    >
+                      expand_more
+                    </span>
+                  </summary>
+                  <div className="px-5 pb-5">
+                    <p className="font-body text-body-md text-light-on-surface-variant text-pretty">
+                      {faq.answer}
+                    </p>
+                  </div>
+                </details>
+              ))}
+            </div>
+          </section>
 
           {/* Tags Strip */}
           {post.tags && post.tags.length > 0 && (

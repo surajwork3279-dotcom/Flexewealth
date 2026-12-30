@@ -86,6 +86,27 @@ export function isBlogPubliclyLive(
   return false;
 }
 
+export const DEFAULT_BLOG_FAQS: BlogFaq[] = [
+  {
+    question:
+      "How does Flexewealth advise Family Offices, HNIs, and Corporates on real estate portfolios?",
+    answer:
+      "Flexewealth provides institutional-grade advisory across Real Estate Investments, Property Monetization, and end-to-end Property Management in Gurugram and Delhi NCR—structuring every mandate around capital preservation, risk-adjusted yield, and clean exit liquidity.",
+  },
+  {
+    question:
+      "Can Flexewealth assist with both acquisition due diligence and post-purchase asset stewardship?",
+    answer:
+      "Yes. Our mandate spans the full asset lifecycle, from title and technical due diligence and transaction structuring through corporate tenant placement, proactive upkeep, and strategic divestment.",
+  },
+  {
+    question:
+      "How can I schedule a confidential portfolio consultation with the Flexewealth team?",
+    answer:
+      "You can book a 1-on-1 video consultation directly from our homepage or reach out via the Partner With Us inquiry form to discuss your specific real estate holdings and investment objectives.",
+  },
+];
+
 export function createEmptyBlogDraft(): BlogPostInput {
   const today = new Date().toISOString().slice(0, 10);
   return {
@@ -114,6 +135,6 @@ export function createEmptyBlogDraft(): BlogPostInput {
     customHead: "",
     customFooter: "",
     content: "<p></p>",
-    faqs: [],
+    faqs: [{ question: "", answer: "" }],
   };
 }
