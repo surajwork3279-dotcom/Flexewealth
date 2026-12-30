@@ -12,8 +12,8 @@ interface HeroBackgroundVideoProps {
 export function HeroBackgroundVideo({
   desktopVideoSrc = "/videos/hero-desktop.mp4",
   mobileVideoSrc = "/videos/hero-mobile.mp4",
-  desktopPosterSrc = "/images/hero-desktop-cover.jpg",
-  mobilePosterSrc = "/images/hero-mobile-cover.jpg",
+  desktopPosterSrc = "/images/hero-desktop-cover.webp",
+  mobilePosterSrc = "/images/hero-mobile-cover.webp",
 }: HeroBackgroundVideoProps) {
   const [isDesktop, setIsDesktop] = useState<boolean | null>(null);
   const [isPlaying, setIsPlaying] = useState(false);
@@ -64,19 +64,21 @@ export function HeroBackgroundVideo({
           <img
             src={mobilePosterSrc}
             alt=""
-            width={1080}
-            height={1920}
+            width={720}
+            height={1280}
+            loading="eager"
             fetchPriority="high"
-            decoding="async"
+            decoding="sync"
             className="block md:hidden absolute inset-0 w-full h-full object-cover object-center"
           />
           <img
             src={desktopPosterSrc}
             alt=""
-            width={1920}
-            height={1080}
+            width={1280}
+            height={720}
+            loading="eager"
             fetchPriority="high"
-            decoding="async"
+            decoding="sync"
             className="hidden md:block absolute inset-0 w-full h-full object-cover object-center"
           />
         </>

@@ -135,6 +135,26 @@ export default async function RootLayout({
       className={`scroll-smooth ${redHatText.variable} ${instrumentSans.variable} ${sourceCodePro.variable}`}
     >
       <head>
+        {rawPathname === "/" && (
+          <>
+            <link
+              rel="preload"
+              as="image"
+              type="image/webp"
+              href="/images/hero-mobile-cover.webp"
+              media="(max-width: 767px)"
+              fetchPriority="high"
+            />
+            <link
+              rel="preload"
+              as="image"
+              type="image/webp"
+              href="/images/hero-desktop-cover.webp"
+              media="(min-width: 768px)"
+              fetchPriority="high"
+            />
+          </>
+        )}
         <link
           href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap"
           rel="stylesheet"
