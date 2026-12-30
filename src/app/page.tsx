@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { ClientMandatesSection } from "@/components/ClientMandatesSection";
 import { ConsultationBookingWidget } from "@/components/ConsultationBookingWidget";
+import { HeroBackgroundVideo } from "@/components/HeroBackgroundVideo";
 import { JournalSection } from "@/components/JournalSection";
 import { SectionRenderer } from "@/components/sections/SectionRenderer";
 import { JsonLdScripts } from "@/components/seo/JsonLdScripts";
@@ -57,7 +58,6 @@ export default async function HomePage() {
   const heroIntro =
     homePage?.content.intro ||
     "Flexewealth advises Family Offices, HNIs, Private Investors, and Corporates on strategic real estate investments, yield monetization, and end-to-end asset stewardship—turning physical real estate into a compounding, hands-free financial asset.";
-  const heroBgImage = homePage?.content.heroImage || "/images/hero-bg.webp";
 
   // Sync live service titles/subtitles/deliverables from offerings_catalog while keeping Pillar card visuals
   const servicePillars =
@@ -94,17 +94,8 @@ export default async function HomePage() {
       <JsonLdScripts schemas={schemas} />
 
       {/* Section 1: Hero Section */}
-      <section className="relative w-full md:min-h-[calc(100svh-7.25rem)] flex items-center justify-center overflow-hidden bg-light-surface pt-10 pb-24 md:py-24 border-b border-light-outline-variant">
-        <img
-          src={heroBgImage}
-          alt={homePage?.content.heroImageAlt || ""}
-          width={1376}
-          height={768}
-          fetchPriority="high"
-          decoding="async"
-          aria-hidden={!homePage?.content.heroImageAlt}
-          className="absolute inset-0 w-full h-full object-cover object-center opacity-25 pointer-events-none"
-        />
+      <section className="relative w-full min-h-[calc(100svh-5rem)] md:min-h-[calc(100svh-7.25rem)] flex items-center justify-center overflow-hidden bg-light-surface pt-10 pb-24 md:py-24 border-b border-light-outline-variant">
+        <HeroBackgroundVideo />
         <div className="relative z-10 w-full max-w-5xl mx-auto px-5 md:px-page-margin text-center flex flex-col items-center gap-6">
           <span
             className="inline-flex items-center px-3 py-1 rounded-full bg-light-primary-container text-light-on-primary-container font-label text-label-md"
