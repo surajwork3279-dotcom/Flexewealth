@@ -141,6 +141,37 @@ export function InquiryModalProvider({
         throw new Error(data.error || "Unable to submit your inquiry.");
       }
 
+      // Client-side Web3Forms delivery (free plan requires browser-originated POST)
+      const web3FormsKey =
+        process.env.NEXT_PUBLIC_WEB3FORMS_ACCESS_KEY?.trim() ||
+        "faff2ab1-f375-4341-82d6-5bf35509632b";
+      const typeLabel =
+        inquiryType === "partner"
+          ? "Partner With Us"
+          : inquiryType === "careers"
+            ? "Careers"
+            : "General Inquiry";
+
+      await fetch("https://api.web3forms.com/submit", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          Accept: "application/json",
+        },
+        body: JSON.stringify({
+          access_key: web3FormsKey,
+          subject: `New Flexewealth ${typeLabel} Submission — ${name.trim()}`,
+          from_name: "Flexewealth Website",
+          replyto: email.trim(),
+          name: name.trim(),
+          email: email.trim(),
+          phone: phone.trim(),
+          inquiry_type: typeLabel,
+          context: contextLabel || typeLabel,
+          message: notes.trim() || "(No additional notes provided)",
+        }),
+      }).catch(() => undefined);
+
       setSubmitted(true);
     } catch (err) {
       setError(
